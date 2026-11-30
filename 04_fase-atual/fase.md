@@ -83,6 +83,7 @@ tarefas que já têm um.
 - [/] Rodar as leituras reais do Omie, uma por vez, quando a chave for liberada @"American Goodies"
   > Depois do aviso do dono de que o Omie liberou a chave, catálogo, 90 dias, fornecedores, pedidos de compra, entregas, clientes e históricos são lidos um por vez e conferidos. SPEC-4-007 · CA-4-27.
   > Resultado parcial (30/11/2026): chave liberada e trocada; a primeira consulta, de um produto (M011001), respondeu sem bloqueio. Faltam as demais leituras da ordem. Registro em `05_entregas/fase-4/spec-4-007/leituras.md`.
+  > Resultado parcial (30/11/2026, 18:19): catálogo real completo (1057 códigos) e em uso, sem bloqueio. Faltam a conferência de 3 produtos e da lista de faltantes e as leituras 2 a 8.
 - [ ] Conferir no servidor todas as telas e rotas com o usuário de teste @"American Goodies"
   > Com os usuários de teste criados pelo dono, as rotas das fases 3 e 4 são chamadas no servidor, com tudo marcado como demonstração, e as provas de todas as fases rodam. SPEC-4-007 · CA-4-28.
 - [/] Preparar a sessão final: provas de ponta a ponta e roteiro de cada área @"American Goodies"
