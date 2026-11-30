@@ -2,6 +2,7 @@
 
 ## 2026-11-30
 
+- 2026-11-30 · [MCC/Claude] · **Leitura do catálogo do Omie em lotes de 20 pela tela (Skip v0.0.239, ref 81f81af).** Cartão no Catálogo para quem pode atualizar as fontes; usa a rota existente (continua de onde parou, guarda o bloqueio); trava depois de bloqueio ou erro. Nenhuma chamada feita pelo Maestro.
 - 2026-11-30 · [MCC/Claude] · **Omie liberado (aviso do dono) e teste de um produto no Catálogo (Skip v0.0.238, ref 65ddfd3).** Cartão "Testar a leitura do Omie (1 produto)" para quem pode atualizar as fontes; só leitura; espera 60 s e não repete depois de bloqueio. A rota de consulta por código agora reconhece bloqueio e credencial recusada pelo texto da falha e grava a hora do bloqueio (guarda de 12 h). Nenhuma chamada ao Omie foi feita pelo Maestro. Chave trocada no Skip pelo dono.
 
 ## 2026-11-11
