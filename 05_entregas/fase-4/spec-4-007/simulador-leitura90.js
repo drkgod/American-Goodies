@@ -77,4 +77,34 @@ novoBanco(true); respostas = [{ statusCode: 200, json: { pedido_venda_produto: [
 r = chamar('vendas_90d').o
 ok(r.parou === 'sem_total_de_paginas' && lotes('vendas_90d')[0].getString('estado') === 'staging', 'sem total de paginas nao ativa')
 
+const leitura = handler
+var $apis = { requireAuth: () => null }
+load('pcp_numeros90.js')
+const numeros = handler
+Record.prototype.getStringSlice = function (k) { return this.d[k] || [] }
+const ver = (areas) => { banco.pcp_perfis[0].set('areas', areas); let s; numeros({ auth: { id: 'u1' }, json: (c, o) => (s = { s: c, o }), forbiddenError: (m) => (s = { s: 403, o: m }), unauthorizedError: (m) => (s = { s: 401, o: m }) }); return s }
+const gravar = (recurso, itens) => { const l = new Record('pcp_lotes'); $app.save(l); const f = new Record('pcp_fontes'); f.set('fonte', 'omie'); f.set('recurso', recurso); f.set('aplicativo_ref', 'app1'); f.set('lote_ativo', l.id); $app.save(f); for (const i of itens) { const d = new Record('pcp_dados'); d.set('lote', l.id); d.set('conteudo', JSON.stringify(i)); $app.save(d) } }
+const pv = (info, q, u) => ({ infoCadastro: info, det: [{ produto: { codigo_produto: '7', quantidade: q, unidade: u } }] })
+novoBanco(true)
+ok(ver([]).s === 403, 'numeros: sem a area do painel nega')
+ok(ver(['painel']).o.produtos.length === 0, 'numeros: sem leitura nao inventa produto')
+gravar('vendas_90d', [pv({ faturado: 'S' }, 90, 'UN'), pv({ autorizado: 'S' }, 90, 'UN'), pv({ faturado: 'S', cancelado: 'S' }, 500, 'UN'), pv({ faturado: 'S', devolvido_parcial: 'S' }, 7, 'UN'), pv({ faturado: 'S' }, 3, 'CX')])
+gravar('producao_90d', [{ identificacao: { nCodProduto: '7', nQtde: 10 }, outrasInf: { cConcluida: 'S', dConclusao: '01/11/2026' } }, { identificacao: { nCodProduto: '7', nQtde: 4, dDtPrevisao: '05/01/2026' }, outrasInf: { cConcluida: 'N' } }])
+gravar('compras_receber', [{ somente_abertos: true, produtos_consulta: [{ nCodProd: '7', cUnidade: 'KG', nQtde: 10, nQtdeRec: 4 }, { nCodProd: '7', cUnidade: 'KG', nQtde: 2, nQtdeRec: 5 }] }])
+gravar('produtos', [{ produto_id: '7', codigo: 'P7', descricao: 'Produto sete', unidade: 'UN' }])
+let n = ver(['painel']).o
+const p7 = n.produtos[0]
+ok(p7.codigo === 'P7' && JSON.stringify(p7.vendido) === '[{"unidade":"CX","quantidade":3},{"unidade":"UN","quantidade":180}]', 'numeros: soma por unidade, sem cancelado e sem devolucao parcial')
+ok(p7.media_dia[1].quantidade === 2 && n.leituras.vendas.itens_nao_somados === 1, 'numeros: media por dia e item nao somado contado')
+ok(p7.produzido === 10 && p7.em_aberto === 4 && n.leituras.producao.previsao_aberta_mais_antiga === '2026-01-05', 'numeros: produzido separado do que esta em aberto')
+ok(p7.a_chegar[0].quantidade === 6 && n.leituras.compras.itens_nao_somados === 1, 'numeros: a chegar e saldo inconsistente fora')
+novoBanco(true)
+gravar('compras_receber', [{ produtos_consulta: [{ nCodProd: '7', cUnidade: 'KG', nQtde: 10, nQtdeRec: 0 }] }])
+n = ver(['painel']).o
+ok(n.leituras.compras.precisa_reler === true && n.produtos.length === 0, 'numeros: leitura antiga de compras nao entra na conta')
+handler = leitura
+respostas = [pag([{ cabecalho_consulta: { nCodPed: 9 }, produtos_consulta: [] }], 'pedidos_pesquisa', 1, 'nTotalPaginas')]; enviados = []
+novoBanco(true); chamar('compras_receber')
+ok(enviados[0].param[0].lExibirPedidosCancelados === 'F' && enviados[0].param[0].lExibirPedidosPendentes === 'T' && banco.pcp_dados[0].getString('conteudo').indexOf('somente_abertos') >= 0, 'compras: le so em aberto e marca')
+
 print(total - falhas + '/' + total)

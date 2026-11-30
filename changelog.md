@@ -2,6 +2,7 @@
 
 ## 2026-11-30
 
+- 2026-11-30 · [MCC/Claude] · **Números reais por produto na tela de Sugestões (Skip v0.0.245, ref 2d1b6c0).** Vendido e média em 90 dias, produzido, ordens abertas e compras a chegar; sugestão pendente até o PCP enviar os parâmetros (CL-PEND-001). Correção: a leitura de compras passa a pedir só pedidos em aberto e precisa ser refeita. Texto do aviso de demonstração ajustado. Simulador 24 de 24; testes do projeto não rodaram.
 - 2026-11-30 · [MCC/Claude] · **Leitura dos 90 dias completa, disparada pelo dono:** vendas (8 páginas), produção (26) e compras a chegar (30), sem bloqueio. Falta conferir os números e ligar ao cálculo das sugestões.
 - 2026-11-30 · [MCC/Claude] · **Leitura dos 90 dias construída (Skip v0.0.244, ref 37b7cfd).** Rota `leitura90` (vendas, produção e compras a chegar), só leitura: uma página no primeiro clique, depois até 5; para no bloqueio; guarda só os campos do cálculo, sem cliente, fornecedor ou valor. Cartão na tela de Sugestões. Simulador local 16 de 16; testes do projeto não rodaram. As sugestões continuam em demonstração.
 - 2026-11-30 · [MCC/Claude] · **Catálogo real lido por completo (1057 códigos), disparado pelo dono às 18:19.** Catálogo novo em uso; sem bloqueio. Nada gravado no Omie.

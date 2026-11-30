@@ -14,4 +14,12 @@ ok nao repete antes de 60 s
 ok compra: conta linha sem quantidade recebida e nao guarda fornecedor
 ok producao: antiga concluida fica fora
 ok sem total de paginas nao ativa
-16/16
+ok numeros: sem a area do painel nega
+ok numeros: sem leitura nao inventa produto
+ok numeros: soma por unidade, sem cancelado e sem devolucao parcial
+ok numeros: media por dia e item nao somado contado
+ok numeros: produzido separado do que esta em aberto
+ok numeros: a chegar e saldo inconsistente fora
+ok numeros: leitura antiga de compras nao entra na conta
+ok compras: le so em aberto e marca
+24/24
