@@ -2,6 +2,7 @@
 
 ## 2026-11-30
 
+- 2026-11-30 · [MCC/Claude] · **Leitura dos 90 dias construída (Skip v0.0.244, ref 37b7cfd).** Rota `leitura90` (vendas, produção e compras a chegar), só leitura: uma página no primeiro clique, depois até 5; para no bloqueio; guarda só os campos do cálculo, sem cliente, fornecedor ou valor. Cartão na tela de Sugestões. Simulador local 16 de 16; testes do projeto não rodaram. As sugestões continuam em demonstração.
 - 2026-11-30 · [MCC/Claude] · **Catálogo real lido por completo (1057 códigos), disparado pelo dono às 18:19.** Catálogo novo em uso; sem bloqueio. Nada gravado no Omie.
 - 2026-11-30 · [MCC/Claude] · **Leitura do catálogo: produto não cadastrado no Omie deixa de travar a leitura (Skip v0.0.243, ref 6ff057b).** O Omie responde HTTP 500 para código inexistente; agora essa resposta específica conta como "sem cadastro" (hook e contrato `catalogo-sync.ts`). Outras falhas continuam parando a leitura. QA do Skip ok (testes não rodam no QA).
 - 2026-11-30 · [MCC/Claude] · **Leitura do catálogo parou em 1051 de 1057; a tela passa a mostrar o produto e a resposta (Skip v0.0.242, ref d8c15ae).** Só muda o que é devolvido quando a leitura para (sem a chave nem o segredo); a regra de leitura é a mesma. As chamadas de QA e a primeira publicação estouraram o tempo do Skip; a versão foi gravada e publicada nas tentativas seguintes. Espelho do hook de sincronização atualizado (estava anterior ao patch de 02/11).

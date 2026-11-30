@@ -22,7 +22,7 @@
 - **Ambiente:** projeto Skip 62774; última versão v0.0.208 (ref 02ed133).
 
 - **SPEC-4-002 (11/11):** o dono escolheu a proposta A e ela está no ar (Skip v0.0.218): tema nas cores do Mr. Cheney, logo oficial (v0.0.219), ícone, título e login. Faltam as capturas (usuário de teste).
-- **Ambiente atual:** projeto Skip 62774; última versão v0.0.243 (ref 6ff057b). Catálogo real lido por completo em 30/11 (1057 códigos). Falta conferir 3 produtos e a lista de faltantes, e seguir para os 90 dias.
+- **Ambiente atual:** projeto Skip 62774; última versão v0.0.244 (ref 37b7cfd). Catálogo real lido por completo em 30/11 (1057 códigos). Falta conferir 3 produtos e a lista de faltantes. A leitura dos 90 dias está publicada (v0.0.244), sem chamada real ainda; as sugestões seguem em demonstração.
 
 Próxima ação: SPEC-4-007 (depende dos usuários de teste e do aviso do Omie).
 

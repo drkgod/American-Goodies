@@ -1,0 +1,17 @@
+ok sem permissao nega sem chamar o Omie
+ok recurso desconhecido recusado
+ok primeira chamada le uma pagina
+ok filtro por data de faturamento
+ok janela de 90 datas
+ok valor nao e guardado
+ok lote incompleto nao ativa
+ok retoma da pagina 2 ate o fim
+ok sem duplicar e lote ativo
+ok 425 para na hora
+ok guarda de 12 h sem chamada
+ok erro mostra a resposta sem a chave
+ok nao repete antes de 60 s
+ok compra: conta linha sem quantidade recebida e nao guarda fornecedor
+ok producao: antiga concluida fica fora
+ok sem total de paginas nao ativa
+16/16

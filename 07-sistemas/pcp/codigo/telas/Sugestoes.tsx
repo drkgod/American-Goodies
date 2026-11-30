@@ -23,6 +23,7 @@ import {
 } from '@/lib/pcp/rascunho'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import Aviso from '@/components/Aviso'
+import LeituraNoventa from '@/components/LeituraNoventa'
 
 const CASOS: { rotulo: string; calcular: () => Sugestao }[] = [
   {
@@ -115,6 +116,8 @@ const Sugestoes = () => {
           uma sugestão não publica programação nem envia compra.
         </p>
       </ComoFunciona>
+
+      <LeituraNoventa />
 
       <Aviso nivel="info" topo>
         <strong>Dados de demonstração.</strong> Casos de exemplo. Os cálculos com os 90 dias reais
