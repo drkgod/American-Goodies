@@ -1,5 +1,9 @@
 # Changelog operacional
 
+## 2026-11-30
+
+- 2026-11-30 · [MCC/Claude] · **Omie liberado (aviso do dono) e teste de um produto no Catálogo (Skip v0.0.238, ref 65ddfd3).** Cartão "Testar a leitura do Omie (1 produto)" para quem pode atualizar as fontes; só leitura; espera 60 s e não repete depois de bloqueio. A rota de consulta por código agora reconhece bloqueio e credencial recusada pelo texto da falha e grava a hora do bloqueio (guarda de 12 h). Nenhuma chamada ao Omie foi feita pelo Maestro. Chave trocada no Skip pelo dono.
+
 ## 2026-11-11
 
 - 2026-11-11 · [MCC/Claude] · **Tela de Usuários no ar (Skip v0.0.226, ref 14bb9e1), rota `/usuarios`, sem item no menu** (o menu tem exatamente 25 entradas pela SPEC-4-003). Hook `pcp_usuarios` (lista, criar, perfil, senha) com as ações da matriz v3 e sem `autorizar_escrita_omie`; migration 0049 repara `acoes` e `pontos` de perfis quebrados sem apagar o que não entende e não concede `administrar_usuarios` a ninguém. A migration 0048 de `tela-usuarios/` foi substituída pela 0049 (o número 0048 já era a marca de teste). Pendente: o dono decide quem administra usuários.

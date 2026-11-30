@@ -11,6 +11,7 @@ import {
 import { obterPiloto, type RespostaPiloto } from '@/services/pcp-piloto'
 import { conciliarProduto } from '@/lib/pcp/conciliacao'
 import ComoFunciona from '@/components/ComoFunciona'
+import TesteOmie from '@/components/TesteOmie'
 import { mensagemDeErro, semInformacao, textoSeguro } from '@/lib/pcp/textos'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import Aviso from '@/components/Aviso'
@@ -94,6 +95,8 @@ const Catalogo = () => {
           técnica só aparece quando o Omie a entrega por esta conexão.
         </p>
       </ComoFunciona>
+
+      <TesteOmie />
 
       {piloto && piloto.disponivel && pilotoConciliado && (
         <Card className="mb-6">
