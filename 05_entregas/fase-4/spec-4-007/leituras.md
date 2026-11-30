@@ -12,3 +12,13 @@ Nenhuma chamada ao Omie foi feita antes do aviso do dono. Aviso de liberação: 
 ## Leitura 2 (90 dias) — preparação, 30/11/2026
 
 Construída e publicada (v0.0.244, ref 37b7cfd); nenhuma chamada feita ainda. Cartão "Ler os últimos 90 dias no Omie" na tela de Sugestões. Parâmetros e campos pela descrição oficial pública dos serviços (lida sem chave). Prova em simulador local, sem rede: `leitura90-simulador.txt` (16 de 16; para repetir, rodar `simulador-leitura90.js` com o `jsc` numa pasta que tenha o `pcp_leitura90.js`). A confirmar na primeira chamada real: formato das respostas, filtro por data de faturamento e total de páginas. Depois: ligar o lote lido às sugestões (CA-3-04).
+
+## Leitura 2 (90 dias) — feita pelo dono, 30/11/2026, entre 18:55 e 19:06 (horário de Brasília)
+
+| Tipo | Resultado | O que foi visto na tela |
+|---|---|---|
+| Vendas | Completa | 8 páginas. Na 1ª: 100 pedidos, 1031 itens, nenhum sem dado |
+| Produção | Completa | 26 páginas. Nas páginas 2 a 6: 250 ordens concluídas antes do período, nenhuma guardada. A mensagem final não foi enviada: o total de ordens do período está por conferir |
+| Compras a chegar | Completa | 30 páginas. No último clique: 154 pedidos, 220 itens, nenhum sem dado |
+
+Sem bloqueio. Nada gravado no Omie. Evidência: capturas enviadas pelo dono na conversa. Ainda não conferido: números contra o Omie (CA-3-03) e sugestões com estes dados (CA-3-04).
