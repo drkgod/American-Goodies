@@ -80,8 +80,9 @@ tarefas que já têm um.
 - [/] Aplicar o visual escolhido no tema, no login, na aba do navegador e na página de erro @"American Goodies"
   > Resultado parcial (11/11/2026, Skip v0.0.218, ref 5518a65): proposta A aplicada: tema (marrom, laranja escuro no botão, creme), marca com o logo oficial (v0.0.219) no login e no menu, ícone da aba, título "PCP American Goodies", `lang="pt-BR"`, login centralizado, página de erro em português, fonte Inter. Provas CA-4-07 (13 pares com 4,5:1 ou mais) a CA-4-10 verdes; regressão 289 de 289. Faltam as capturas e a medição do login em 360 px (usuário de teste, CL-PEND-016). Evidência em `05_entregas/fase-4/spec-4-002/`.
   > O sistema ganha as cores, a fonte e o logo da marca, o título "PCP American Goodies", o ícone, o idioma português e a página de erro em português. SPEC-4-002 · CA-4-07 a CA-4-10.
-- [ ] Rodar as leituras reais do Omie, uma por vez, quando a chave for liberada @"American Goodies"
+- [/] Rodar as leituras reais do Omie, uma por vez, quando a chave for liberada @"American Goodies"
   > Depois do aviso do dono de que o Omie liberou a chave, catálogo, 90 dias, fornecedores, pedidos de compra, entregas, clientes e históricos são lidos um por vez e conferidos. SPEC-4-007 · CA-4-27.
+  > Resultado parcial (30/11/2026): chave liberada e trocada; a primeira consulta, de um produto (M011001), respondeu sem bloqueio. Faltam as demais leituras da ordem. Registro em `05_entregas/fase-4/spec-4-007/leituras.md`.
 - [ ] Conferir no servidor todas as telas e rotas com o usuário de teste @"American Goodies"
   > Com os usuários de teste criados pelo dono, as rotas das fases 3 e 4 são chamadas no servidor, com tudo marcado como demonstração, e as provas de todas as fases rodam. SPEC-4-007 · CA-4-28.
 - [/] Preparar a sessão final: provas de ponta a ponta e roteiro de cada área @"American Goodies"
