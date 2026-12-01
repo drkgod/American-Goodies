@@ -127,6 +127,7 @@ n = ver(['painel']).o
 const c = n.produtos[0].por_cfop
 ok(n.leituras.vendas.com_cfop === true && c.length === 4 && n.produtos[0].vendido[0].quantidade === 34, 'cfop: separa sem mudar o total')
 ok(c.filter((x) => x.entra).reduce((s, x) => s + x.quantidade, 0) === 34 && c.some((x) => x.situacao === 'autorizado sem faturar') && c.some((x) => x.situacao === 'cancelado' && !x.entra), 'cfop: situacao e o que fica fora')
+ok(c.every((x) => x.pedidos >= 1 && x.meses.reduce((t, m) => t + m.pedidos, 0) === x.pedidos && Math.abs(x.meses.reduce((t, m) => t + m.quantidade, 0) - x.quantidade) < 0.001), 'cfop: pedidos e meses fecham com o total da linha')
 ok(n.leituras.vendas.periodo && /^\d{4}-/.test(n.leituras.vendas.periodo.de), 'vendas: mostra o periodo lido')
 const execAntiga = banco.pcp_execucoes.find((x) => x.getString('recurso') === 'leitura90_vendas_90d')
 execAntiga.set('cursor', '2026-01-01|2026-03-31')
@@ -138,5 +139,16 @@ ok(r.de === '2026-01-01' && r.ate === '2026-03-31', 'vendas sem CFOP: rele o mes
 respostas = [pag([comCfop({ faturado: 'S' }, 1, '5.101')], 'pedido_venda_produto', 1)]
 r = chamar('vendas_90d').o
 ok(r.de !== '2026-01-01', 'vendas ja com CFOP: periodo volta a ser o de hoje')
+
+// meses por CFOP, com um lote montado à mão (no fim, para não mexer nos casos de releitura)
+handler = leitura; novoBanco(true)
+gravar('vendas_90d', [
+  { com_cfop: true, infoCadastro: { faturado: 'S', dFat: '30/09/2026' }, det: [{ produto: { codigo_produto: '7', quantidade: 2, unidade: 'CX', cfop: '5.101' } }, { produto: { codigo_produto: '7', quantidade: 3, unidade: 'CX', cfop: '5.101' } }] },
+  { com_cfop: true, infoCadastro: { faturado: 'S', dFat: '01/10/2026' }, det: [{ produto: { codigo_produto: '7', quantidade: 4, unidade: 'CX', cfop: '5.101' } }] },
+  { com_cfop: true, infoCadastro: { faturado: 'S' }, det: [{ produto: { codigo_produto: '7', quantidade: 1, unidade: 'CX', cfop: '5.101' } }] },
+])
+banco.pcp_fontes = banco.pcp_fontes.filter((x) => x.getString('recurso') !== 'vendas_90d').concat(banco.pcp_fontes.filter((x) => x.getString('recurso') === 'vendas_90d').slice(-1))
+const m = ver(['painel']).o.produtos[0].por_cfop[0]
+ok(m.pedidos === 3 && m.quantidade === 10 && JSON.stringify(m.meses) === '[{"mes":"2026-09","quantidade":5,"pedidos":1},{"mes":"2026-10","quantidade":4,"pedidos":1},{"mes":"sem data","quantidade":1,"pedidos":1}]', 'cfop: mes do faturamento, pedido contado uma vez')
 
 print(total - falhas + '/' + total)

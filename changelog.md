@@ -2,6 +2,7 @@
 
 ## 2026-12-01
 
+- 2026-12-01 · [MCC/Claude] · **Pedidos e meses do vendido por CFOP (Skip v0.0.249, ref c1085f9),** a pedido do dono: o total do Omie por CFOP mostrou as 21 CX no 5.101 (7) e no 6.101 (14). Sem chamada ao Omie e sem mudar total ou regra. Simulador 36 de 36; testes do projeto não rodaram.
 - 2026-12-01 · [MCC/Claude] · **Quadro volta às vendas do período conferido (Skip v0.0.248, ref bc845d4, migration 0053),** com autorização do dono: as vendas tinham sido lidas duas vezes e a segunda trocara o período. Só muda o lote em uso; nada apagado e nenhuma chamada ao Omie. Teste local 6 de 6; falta confirmar na tela.
 - 2026-12-01 · [MCC/Claude] · **Vendas dos 90 dias abertas por CFOP e situação (Skip v0.0.247, ref ae690fa),** para conferir a diferença do M011001. Total e regra aprovada sem mudança; falta reler as vendas. Simulador 34 de 34; testes do projeto não rodaram.
 - 2026-12-01 · [MCC/Claude] · **Leitura dos fornecedores preparada (Skip v0.0.246, ref 5b5b530).** Botão no Catálogo e lista na tela de Fornecedores; só leitura; sem contato, endereço ou CPF guardados. Simulador 27 de 27; testes do projeto não rodaram.

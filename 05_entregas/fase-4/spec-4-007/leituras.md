@@ -96,3 +96,7 @@ Sem o 5.949 (as 10 de remessa que a empresa apontou) ficam 1.439 contra 1.418 no
 ## Fornecedores — primeira página, 01/12/2026
 
 Pela captura do dono: página 1 de 18, 50 fornecedores, nenhum sem dado, nenhum sem a marca Fornecedor. Leitura ainda não completa. Na mesma hora foi iniciada sem querer uma nova leitura do catálogo (20 de 1057); o catálogo lido em 30/11 continua em uso.
+
+## Pedidos e meses por CFOP — publicado em 01/12/2026
+
+v0.0.249 (ref c1085f9). Em "Ver o vendido por CFOP e situação", cada linha mostra o número de pedidos e o total por mês do faturamento, para comparar com o Omie (395 pedidos no 5.101 e 139 no 6.101). Usa os dados já lidos, sem chamada ao Omie; total e regra não mudaram. Simulador local: 36 de 36. A ver na tela.
