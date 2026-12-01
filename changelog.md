@@ -1,5 +1,9 @@
 # Changelog operacional
 
+## 2026-12-01
+
+- 2026-12-01 · [MCC/Claude] · **Números dos 90 dias vistos pelo dono no quadro:** 767 pedidos de venda, 392 ordens concluídas e 3 abertas, 8 pedidos de compra em aberto; nenhum item sem dado. Falta conferir 3 produtos contra o Omie.
+
 ## 2026-11-30
 
 - 2026-11-30 · [MCC/Claude] · **Números reais por produto na tela de Sugestões (Skip v0.0.245, ref 2d1b6c0).** Vendido e média em 90 dias, produzido, ordens abertas e compras a chegar; sugestão pendente até o PCP enviar os parâmetros (CL-PEND-001). Correção: a leitura de compras passa a pedir só pedidos em aberto e precisa ser refeita. Texto do aviso de demonstração ajustado. Simulador 24 de 24; testes do projeto não rodaram.

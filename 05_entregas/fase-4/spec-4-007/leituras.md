@@ -24,3 +24,12 @@ Construída e publicada (v0.0.244, ref 37b7cfd); nenhuma chamada feita ainda. Ca
 Sem bloqueio. Nada gravado no Omie. Evidência: capturas enviadas pelo dono na conversa. Ainda não conferido: números contra o Omie (CA-3-03) e sugestões com estes dados (CA-3-04).
 
 **Correção (30/11, v0.0.245, ref 2d1b6c0):** a leitura de compras trouxe também pedidos recebidos, cancelados e encerrados, sem campo para separar, e por isso não serve para "a chegar". O filtro oficial passou a pedir só os em aberto; **compras precisam ser lidas de novo**. Na tela de Sugestões entrou o quadro "Números reais dos últimos 90 dias" (vendido, média por dia, produzido, ordens abertas e compras a chegar), com a sugestão pendente. Simulador local: 24 de 24, agora também com `pcp_numeros90.js` na mesma pasta.
+
+## Leitura 2 — números vistos no quadro (captura enviada pelo dono em 01/12/2026)
+
+- Vendas (lidas em 30/11 18:58): 767 pedidos, 8499 itens somados, 0 sem confirmação.
+- Produção: 392 ordens concluídas no período, 3 em aberto (a mais antiga prevista para 19/11/2026), 0 sem dado.
+- Compras a chegar, relidas só em aberto: 8 pedidos, 12 itens, 0 sem dado.
+- 166 produtos com movimento. M011001: vendido 1.449 CX, média 16,1 CX por dia, produzido 1.683,44.
+- A conferir no Omie (CA-3-03): 3 produtos; no M011001, também a quantidade produzida com fração.
+
