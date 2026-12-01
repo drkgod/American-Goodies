@@ -2,6 +2,7 @@
 
 ## 2026-12-01
 
+- 2026-12-01 · [MCC/Claude] · **Leitura dos fornecedores preparada (Skip v0.0.246, ref 5b5b530).** Botão no Catálogo e lista na tela de Fornecedores; só leitura; sem contato, endereço ou CPF guardados. Simulador 27 de 27; testes do projeto não rodaram.
 - 2026-12-01 · [MCC/Claude] · **Números dos 90 dias vistos pelo dono no quadro:** 767 pedidos de venda, 392 ordens concluídas e 3 abertas, 8 pedidos de compra em aberto; nenhum item sem dado. Falta conferir 3 produtos contra o Omie.
 
 ## 2026-11-30

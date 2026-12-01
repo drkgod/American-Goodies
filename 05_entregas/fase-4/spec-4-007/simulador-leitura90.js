@@ -107,4 +107,13 @@ respostas = [pag([{ cabecalho_consulta: { nCodPed: 9 }, produtos_consulta: [] }]
 novoBanco(true); chamar('compras_receber')
 ok(enviados[0].param[0].lExibirPedidosCancelados === 'F' && enviados[0].param[0].lExibirPedidosPendentes === 'T' && banco.pcp_dados[0].getString('conteudo').indexOf('somente_abertos') >= 0, 'compras: le so em aberto e marca')
 
+novoBanco(true); enviados = []
+const cad = (id, tag, doc) => ({ codigo_cliente_omie: id, razao_social: 'Empresa ' + id, cnpj_cpf: doc, email: 'x@y.z', telefone1_numero: '999', tags: tag ? [{ tag: tag }] : [], inativo: 'N' })
+respostas = [pag([cad(1, 'Fornecedor', '00.000.000/0001-00'), cad(2, 'Cliente', ''), cad(3, 'Fornecedor', '000.000.000-00')], 'clientes_cadastro', 1)]
+r = chamar('fornecedores').o
+const guardado = banco.pcp_dados.map((d) => d.getString('conteudo')).join()
+ok(enviados[0].call === 'ListarClientes' && enviados[0].param[0].clientesFiltro.tags[0].tag === 'Fornecedor', 'fornecedores: pede so a marca Fornecedor')
+ok(r.documentos === 2 && r.fora_da_janela === 1 && r.parou === 'fim_da_lista', 'fornecedores: quem nao tem a marca nao e guardado')
+ok(guardado.indexOf('x@y.z') < 0 && guardado.indexOf('999') < 0 && guardado.indexOf('000.000.000-00') < 0 && guardado.indexOf('00.000.000/0001-00') >= 0, 'fornecedores: sem contato e sem CPF')
+
 print(total - falhas + '/' + total)

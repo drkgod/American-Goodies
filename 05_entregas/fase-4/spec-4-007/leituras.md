@@ -33,3 +33,7 @@ Sem bloqueio. Nada gravado no Omie. Evidência: capturas enviadas pelo dono na c
 - 166 produtos com movimento. M011001: vendido 1.449 CX, média 16,1 CX por dia, produzido 1.683,44.
 - A conferir no Omie (CA-3-03): 3 produtos; no M011001, também a quantidade produzida com fração.
 
+## Leitura 3 (fornecedores) — preparação, 01/12/2026
+
+Publicada (v0.0.246, ref 5b5b530); nenhuma chamada feita ainda. Botão "Ler fornecedores" no Catálogo (mesma rota dos 90 dias, `ListarClientes` filtrando a marca Fornecedor; campos pela descrição oficial pública). Guarda só código, razão social, nome fantasia, CNPJ de empresa e se está ativo: sem contato, endereço, banco ou CPF. A tela de Fornecedores mostra a lista com prazo e contatos do sistema. Simulador local: 27 de 27. A confirmar na primeira chamada: se a conta usa a marca "Fornecedor" no cadastro.
+
