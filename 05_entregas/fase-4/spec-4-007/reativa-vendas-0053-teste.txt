@@ -1,0 +1,11 @@
+log: 0053: periodo conferido em uso; antes=C agora=B
+ok usa a leitura do periodo conferido com CFOP
+ok mostra a hora dessa leitura e nao apaga nada
+log: 0053: o periodo conferido ja esta em uso
+ok rodar de novo nao muda
+ok down volta ao anterior
+log: 0053: leitura do periodo conferido nao encontrada; nada trocado
+ok sem a leitura certa nao troca
+log: 0053: sem leitura de vendas; nada trocado
+ok banco vazio nao quebra
+6/6

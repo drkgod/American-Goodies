@@ -61,3 +61,5 @@ Publicada (v0.0.247, ref ae690fa). A leitura de vendas passa a guardar o CFOP do
 - Quadro após a segunda (captura do dono): 777 pedidos, 8734 itens somados, 0 sem confirmação. M011001: 1.524 CX; M011002: 924 CX; M011003 não aparece na captura.
 - Esses totais não se comparam com a conferência feita para 02/09 a 30/11.
 
+**Reativação (01/12, autorizada pelo dono):** migration 0053 (v0.0.248, ref bc845d4), aplicada em produção, volta a usar a leitura de 02/09 a 30/11 com CFOP. Nada apagado, nenhuma chamada ao Omie. Teste local: 6 de 6 (`reativa-vendas-0053-teste.txt`). A confirmar na tela: período na linha "Vendas".
+
