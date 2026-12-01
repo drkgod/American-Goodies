@@ -7,3 +7,8 @@
 - O sistema segue o mapa aprovado: situação do pedido, sem filtro de CFOP.
 - Decidir: a venda dos 90 dias deve contar só CFOP de venda? Se sim, quais CFOPs, e o mapa ganha um adendo datado.
 - Para achar as 21 CX: separar o vendido por CFOP e por situação (faturado / só autorizado). O item do pedido tem o campo `cfop` na descrição pública do serviço; a leitura atual não o guarda, então as vendas precisam ser lidas de novo.
+
+## Atualização (01/12, depois da separação por CFOP)
+
+M011001 no sistema: 5.101 = 929, 6.101 = 482, 6.109 = 28, 5.949 = 10 (total 1.449), nenhum só autorizado. Tirando o 5.949 ficam 1.439 contra 1.418: o CFOP não explica as 21 CX restantes. Próximo passo: comparar com o total do Omie por CFOP.
+

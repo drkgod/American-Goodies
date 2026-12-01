@@ -63,3 +63,17 @@ Publicada (v0.0.247, ref ae690fa). A leitura de vendas passa a guardar o CFOP do
 
 **Reativação (01/12, autorizada pelo dono):** migration 0053 (v0.0.248, ref bc845d4), aplicada em produção, volta a usar a leitura de 02/09 a 30/11 com CFOP. Nada apagado, nenhuma chamada ao Omie. Teste local: 6 de 6 (`reativa-vendas-0053-teste.txt`). A confirmar na tela: período na linha "Vendas".
 
+## Abertura por CFOP — vista pelo dono, 01/12/2026 (02/09 a 30/11)
+
+Reativação confirmada na tela: 767 pedidos, 8499 itens, M011001 1.449 CX, M011002 892 CX (Omie: 875, diferença de 17).
+
+| M011001 | Faturado (no total) | Cancelado (fora do total) |
+|---|---|---|
+| CFOP 5.101 | 929 | 15 |
+| CFOP 6.101 | 482 | 9 |
+| CFOP 6.109 | 28 | 10 |
+| CFOP 5.949 | 10 | — |
+| Soma | 1.449 | 34 |
+
+Sem o 5.949 (as 10 de remessa que a empresa apontou) ficam 1.439 contra 1.418 no Omie: **21 CX seguem sem explicação**. Nenhum item apareceu só autorizado. Falta o total do Omie por CFOP para achar onde está a diferença.
+
