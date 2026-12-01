@@ -100,3 +100,17 @@ Pela captura do dono: página 1 de 18, 50 fornecedores, nenhum sem dado, nenhum 
 ## Pedidos e meses por CFOP — publicado em 01/12/2026
 
 v0.0.249 (ref c1085f9). Em "Ver o vendido por CFOP e situação", cada linha mostra o número de pedidos e o total por mês do faturamento, para comparar com o Omie (395 pedidos no 5.101 e 139 no 6.101). Usa os dados já lidos, sem chamada ao Omie; total e regra não mudaram. Simulador local: 36 de 36. A ver na tela.
+
+## M011001 por CFOP, pedidos e mês — vistos pelo dono no quadro, 01/12/2026 (02/09 a 30/11)
+
+| CFOP (faturado) | Sistema: CX / pedidos | Omie: CX / pedidos | Diferença |
+|---|---|---|---|
+| 5.101 | 929 / 399 | 922 / 395 | 7 CX / 4 pedidos |
+| 6.101 | 482 / 144 | 468 / 139 | 14 CX / 5 pedidos |
+| 6.109 | 28 / 4 | 28 / 4 | 0 |
+| 5.949 | 10 / 2 | 10 / 2 | 0 |
+
+- Por mês no sistema (CX / pedidos): 5.101 = set 356/146, out 300/135, nov 273/118; 6.101 = set 156/47, out 148/46, nov 178/51; 6.109 = out 18/3, nov 10/1; 5.949 = set 6/1, nov 4/1.
+- Cancelados (fora do total): 5.101 = 15 CX/5 pedidos; 6.101 = 9 CX/3; 6.109 = 10 CX/1.
+- A diferença são **9 pedidos inteiros** (4 no 5.101, 5 no 6.101; 21 CX) que o sistema soma e o relatório do Omie não. Quantidade por pedido não explica.
+- Próximo: o Omie por mês nos dois CFOPs, para achar o mês; depois a lista desses pedidos. O sistema não guarda o número do pedido; ver-lo exigiria nova leitura de vendas.
