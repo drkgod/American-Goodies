@@ -54,3 +54,10 @@ Publicada (v0.0.246, ref 5b5b530); nenhuma chamada feita ainda. Botão "Ler forn
 
 Publicada (v0.0.247, ref ae690fa). A leitura de vendas passa a guardar o CFOP do item; o quadro de Sugestões abre o vendido de cada produto por CFOP e situação, sem mudar o total nem a regra aprovada. Como o lote atual não tem CFOP, a próxima leitura de vendas repete o mesmo período (02/09 a 30/11), para a conferência continuar valendo. Simulador local: 34 de 34. Nenhuma chamada real ainda.
 
+## Vendas relidas com CFOP — feita pelo dono, 01/12/2026
+
+- Pelos registros do servidor, as vendas foram lidas por completo duas vezes (entre 12:38 e 12:42 e entre 12:42 e 12:47, horário de Brasília), sem bloqueio.
+- Pela regra publicada, a primeira repetiu o período 02/09 a 30/11; a segunda, já com CFOP guardado, usou 03/09 a 01/12 e substituiu a primeira. O lote substituído continua no banco.
+- Quadro após a segunda (captura do dono): 777 pedidos, 8734 itens somados, 0 sem confirmação. M011001: 1.524 CX; M011002: 924 CX; M011003 não aparece na captura.
+- Esses totais não se comparam com a conferência feita para 02/09 a 30/11.
+
