@@ -77,3 +77,22 @@ Reativação confirmada na tela: 767 pedidos, 8499 itens, M011001 1.449 CX, M011
 
 Sem o 5.949 (as 10 de remessa que a empresa apontou) ficam 1.439 contra 1.418 no Omie: **21 CX seguem sem explicação**. Nenhum item apareceu só autorizado. Falta o total do Omie por CFOP para achar onde está a diferença.
 
+
+## Total do Omie por CFOP — enviado pela empresa, 01/12/2026 (M011001, 02/09 a 30/11, faturado, não cancelado)
+
+| CFOP | Omie (CX) | Pedidos no Omie | Sistema (CX) | Sistema a mais |
+|---|---|---|---|---|
+| 5.101 | 922 | 395 | 929 | 7 |
+| 6.101 | 468 | 139 | 482 | 14 |
+| 6.109 | 28 | 4 | 28 | 0 |
+| 5.949 | 10 | 2 | 10 | 0 |
+| Soma | 1.428 | 540 | 1.449 | 21 |
+
+- Venda de produção própria (5.101, 6.101, 6.109): 1.418 no Omie. O 5.949 não é venda.
+- Dos 31 entre o quadro e o Omie, 10 são o 5.949, que o sistema soma pelo mapa aprovado. Os **21 sem explicação estão no 5.101 (7) e no 6.101 (14)**; 6.109 e 5.949 batem.
+- Conferido no código: o pedido é guardado uma vez só por lote (chave do pedido), então página repetida não soma em dobro.
+- Ainda não informado: relatório usado, se filtra pela data do faturamento ou da emissão da nota, e se abate devolução.
+
+## Fornecedores — primeira página, 01/12/2026
+
+Pela captura do dono: página 1 de 18, 50 fornecedores, nenhum sem dado, nenhum sem a marca Fornecedor. Leitura ainda não completa. Na mesma hora foi iniciada sem querer uma nova leitura do catálogo (20 de 1057); o catálogo lido em 30/11 continua em uso.

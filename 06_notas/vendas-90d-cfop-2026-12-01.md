@@ -12,3 +12,7 @@
 
 M011001 no sistema: 5.101 = 929, 6.101 = 482, 6.109 = 28, 5.949 = 10 (total 1.449), nenhum só autorizado. Tirando o 5.949 ficam 1.439 contra 1.418: o CFOP não explica as 21 CX restantes. Próximo passo: comparar com o total do Omie por CFOP.
 
+
+## Total do Omie por CFOP (01/12)
+
+Omie: 5.101 = 922, 6.101 = 468, 6.109 = 28, 5.949 = 10. O sistema tem 7 a mais no 5.101 e 14 a mais no 6.101 (21); os outros dois batem. Causa ainda não identificada. A decisão sobre contar o 5.949 (10 CX) continua com o consultor.
