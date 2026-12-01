@@ -37,3 +37,16 @@ Sem bloqueio. Nada gravado no Omie. Evidência: capturas enviadas pelo dono na c
 
 Publicada (v0.0.246, ref 5b5b530); nenhuma chamada feita ainda. Botão "Ler fornecedores" no Catálogo (mesma rota dos 90 dias, `ListarClientes` filtrando a marca Fornecedor; campos pela descrição oficial pública). Guarda só código, razão social, nome fantasia, CNPJ de empresa e se está ativo: sem contato, endereço, banco ou CPF. A tela de Fornecedores mostra a lista com prazo e contatos do sistema. Simulador local: 27 de 27. A confirmar na primeira chamada: se a conta usa a marca "Fornecedor" no cadastro.
 
+## Conferência dos 3 produtos contra o Omie — feita pela empresa, 01/12/2026 (02/09 a 30/11/2026)
+
+| Produto | Produzido (OPs concluídas) | Vendido no Omie (faturado, não cancelado, CFOP de venda) |
+|---|---|---|
+| M011001 | 1.683,44 | 1.418 (o quadro do sistema mostra 1.449) |
+| M011002 | 1.017,2 | 875 (valor do quadro ainda não informado) |
+| M011003 | 848,71 | 735 (valor do quadro ainda não informado) |
+
+- A produção do M011001 confere com o quadro (1.683,44). A fração é esperada: as ordens são lançadas com fração.
+- Vendas do M011001: diferença de 31 CX. A empresa encontrou 10 CX em CFOP de simples remessa; **21 CX sem explicação**.
+- O mapa aprovado em 21/10 (`07-sistemas/pcp/contratos-fase-2.md`) seleciona pedidos pela situação (faturado, autorizado, parcial; fora cancelado, denegado, devolvido) e não olha o CFOP. Contar só CFOP de venda muda o mapa: depende de decisão e de adendo, e a lista de CFOPs não pode ser inventada.
+- CA-3-03 segue aberto para vendas.
+
