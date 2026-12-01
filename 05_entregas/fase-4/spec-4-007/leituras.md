@@ -50,3 +50,7 @@ Publicada (v0.0.246, ref 5b5b530); nenhuma chamada feita ainda. Botão "Ler forn
 - O mapa aprovado em 21/10 (`07-sistemas/pcp/contratos-fase-2.md`) seleciona pedidos pela situação (faturado, autorizado, parcial; fora cancelado, denegado, devolvido) e não olha o CFOP. Contar só CFOP de venda muda o mapa: depende de decisão e de adendo, e a lista de CFOPs não pode ser inventada.
 - CA-3-03 segue aberto para vendas.
 
+## Vendas por CFOP e situação — preparação, 01/12/2026
+
+Publicada (v0.0.247, ref ae690fa). A leitura de vendas passa a guardar o CFOP do item; o quadro de Sugestões abre o vendido de cada produto por CFOP e situação, sem mudar o total nem a regra aprovada. Como o lote atual não tem CFOP, a próxima leitura de vendas repete o mesmo período (02/09 a 30/11), para a conferência continuar valendo. Simulador local: 34 de 34. Nenhuma chamada real ainda.
+

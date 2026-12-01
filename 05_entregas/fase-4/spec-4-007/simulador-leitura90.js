@@ -116,4 +116,27 @@ ok(enviados[0].call === 'ListarClientes' && enviados[0].param[0].clientesFiltro.
 ok(r.documentos === 2 && r.fora_da_janela === 1 && r.parou === 'fim_da_lista', 'fornecedores: quem nao tem a marca nao e guardado')
 ok(guardado.indexOf('x@y.z') < 0 && guardado.indexOf('999') < 0 && guardado.indexOf('000.000.000-00') < 0 && guardado.indexOf('00.000.000/0001-00') >= 0, 'fornecedores: sem contato e sem CPF')
 
+// CFOP: guardado, aberto por situação e relido no mesmo período
+handler = leitura
+novoBanco(true); enviados = []
+const comCfop = (info, q, cfop) => ({ cabecalho: { codigo_pedido: ++seq }, infoCadastro: info, det: [{ ide: { codigo_item: 1 }, produto: { codigo_produto: '7', quantidade: q, unidade: 'CX', cfop: cfop } }] })
+respostas = [pag([comCfop({ faturado: 'S' }, 20, '5.101'), comCfop({ faturado: 'S' }, 10, '5.949'), comCfop({ autorizado: 'S' }, 4, '5.101'), comCfop({ cancelado: 'S' }, 9, '5.101')], 'pedido_venda_produto', 1)]
+chamar('vendas_90d')
+ok(banco.pcp_dados[0].getString('conteudo').indexOf('"cfop":"5.101"') >= 0, 'vendas: guarda o CFOP do item')
+n = ver(['painel']).o
+const c = n.produtos[0].por_cfop
+ok(n.leituras.vendas.com_cfop === true && c.length === 4 && n.produtos[0].vendido[0].quantidade === 34, 'cfop: separa sem mudar o total')
+ok(c.filter((x) => x.entra).reduce((s, x) => s + x.quantidade, 0) === 34 && c.some((x) => x.situacao === 'autorizado sem faturar') && c.some((x) => x.situacao === 'cancelado' && !x.entra), 'cfop: situacao e o que fica fora')
+ok(n.leituras.vendas.periodo && /^\d{4}-/.test(n.leituras.vendas.periodo.de), 'vendas: mostra o periodo lido')
+const execAntiga = banco.pcp_execucoes.find((x) => x.getString('recurso') === 'leitura90_vendas_90d')
+execAntiga.set('cursor', '2026-01-01|2026-03-31')
+for (const d of banco.pcp_dados) d.set('conteudo', d.getString('conteudo').replace('"com_cfop":true,', ''))
+ok(ver(['painel']).o.produtos[0].por_cfop.length === 0, 'cfop: lote antigo nao abre por CFOP')
+handler = leitura; respostas = [pag([comCfop({ faturado: 'S' }, 1, '5.101')], 'pedido_venda_produto', 1)]
+r = chamar('vendas_90d').o
+ok(r.de === '2026-01-01' && r.ate === '2026-03-31', 'vendas sem CFOP: rele o mesmo periodo')
+respostas = [pag([comCfop({ faturado: 'S' }, 1, '5.101')], 'pedido_venda_produto', 1)]
+r = chamar('vendas_90d').o
+ok(r.de !== '2026-01-01', 'vendas ja com CFOP: periodo volta a ser o de hoje')
+
 print(total - falhas + '/' + total)

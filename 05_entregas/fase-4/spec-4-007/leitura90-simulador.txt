@@ -25,4 +25,11 @@ ok compras: le so em aberto e marca
 ok fornecedores: pede so a marca Fornecedor
 ok fornecedores: quem nao tem a marca nao e guardado
 ok fornecedores: sem contato e sem CPF
-27/27
+ok vendas: guarda o CFOP do item
+ok cfop: separa sem mudar o total
+ok cfop: situacao e o que fica fora
+ok vendas: mostra o periodo lido
+ok cfop: lote antigo nao abre por CFOP
+ok vendas sem CFOP: rele o mesmo periodo
+ok vendas ja com CFOP: periodo volta a ser o de hoje
+34/34
