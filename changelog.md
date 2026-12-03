@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- 2026-12-03 · [MCC/Claude] · **Leitura dos fornecedores completa (18 páginas), disparada pelo dono,** sem bloqueio. Falta a conferência.
 - 2026-12-03 · [MCC/Claude] · **Vendas do M011001 conferidas com o Omie:** a empresa confirmou o dia 30/11; o sistema estava certo. Resta decidir o CFOP 5.949.
 - 2026-12-03 · [MCC/Claude] · **Espelho dos hooks completado:** 76 copiados do repositório do projeto (retrato de 11/11); 95 no espelho. Três amostras iguais ao Skip; sem comparação um a um. Varredura sem e-mail, documento, telefone ou chave.
 - 2026-12-03 · [MCC/Claude] · **Diferença do M011001 explicada:** as 21 CX são os pedidos de 30/11, ausentes no relatório da empresa (a confirmar no Omie). Restam as 10 CX do CFOP 5.949 para decisão.

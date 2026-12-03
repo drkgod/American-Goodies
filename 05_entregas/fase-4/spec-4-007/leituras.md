@@ -147,3 +147,7 @@ v0.0.250 (ref 3c34cad). Em cada linha de CFOP, "Dia a dia" mostra quantidade e p
 ## M011001 conferido — confirmação da empresa no Omie, recebida em 03/12/2026
 
 30/11: 5.101 = 7 CX em 4 pedidos; 6.101 = 14 CX em 5 pedidos, iguais ao sistema. O relatório anterior da empresa tinha deixado o dia 30 fora pelo filtro de data. **As vendas do M011001 no sistema conferem com o Omie.** Resta só a decisão sobre o 5.949 (10 CX de remessa que o sistema soma como venda). M011002 e M011003 ainda a fechar nas vendas.
+
+## Leitura 3, fornecedores — completa, 03/12/2026 18:30 (disparada pelo dono)
+
+Pela captura: página 18 de 18, sem bloqueio; no último clique, 88 fornecedores, nenhum sem dado e nenhum sem a marca Fornecedor. Falta conferir um fornecedor contra o Omie (a tela de Fornecedores depende da matriz de acesso).
