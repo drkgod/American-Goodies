@@ -114,3 +114,17 @@ v0.0.249 (ref c1085f9). Em "Ver o vendido por CFOP e situação", cada linha mos
 - Cancelados (fora do total): 5.101 = 15 CX/5 pedidos; 6.101 = 9 CX/3; 6.109 = 10 CX/1.
 - A diferença são **9 pedidos inteiros** (4 no 5.101, 5 no 6.101; 21 CX) que o sistema soma e o relatório do Omie não. Quantidade por pedido não explica.
 - Próximo: o Omie por mês nos dois CFOPs, para achar o mês; depois a lista desses pedidos. O sistema não guarda o número do pedido; ver-lo exigiria nova leitura de vendas.
+
+## M011001 mês a mês no Omie — enviado pela empresa, recebido em 03/12/2026
+
+Relatório de **01/09** a 30/11 (o quadro é de 02/09 a 30/11), faturado e não cancelado (CX / pedidos):
+
+| Mês | 5.101 Omie | 5.101 sistema | 6.101 Omie | 6.101 sistema |
+|---|---|---|---|---|
+| set | 382 / 156 | 356 / 146 | 170 / 49 | 156 / 47 |
+| out | 300 / 135 | 300 / 135 | 148 / 46 | 148 / 46 |
+| nov | 266 / 114 | 273 / 118 | 164 / 46 | 178 / 51 |
+
+- Outubro bate.
+- Setembro: o relatório inclui o dia 01/09. Descontando dele o total anterior do Omie de 02/09 a 30/11 (922 e 468), o 01/09 fica com 26 CX/10 pedidos e 14 CX/2 pedidos, e o resto de setembro dá igual ao sistema. É conta a partir dos dois relatórios, não visto no Omie dia a dia.
+- **Novembro tem toda a diferença:** o sistema soma 9 pedidos a mais (5.101: 4 pedidos, 7 CX; 6.101: 5 pedidos, 14 CX). Causa ainda não identificada.
