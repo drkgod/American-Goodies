@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- 2026-12-03 · [MCC/Claude] · **Espelho dos hooks completado:** 76 copiados do repositório do projeto (retrato de 11/11); 95 no espelho. Três amostras iguais ao Skip; sem comparação um a um. Varredura sem e-mail, documento, telefone ou chave.
 - 2026-12-03 · [MCC/Claude] · **Diferença do M011001 explicada:** as 21 CX são os pedidos de 30/11, ausentes no relatório da empresa (a confirmar no Omie). Restam as 10 CX do CFOP 5.949 para decisão.
 - 2026-12-03 · [MCC/Claude] · **Vendido dia a dia por CFOP (Skip v0.0.250, ref 3c34cad),** a pedido do dono, para achar os 9 pedidos de novembro. Sem chamada ao Omie. Simulador 37 de 37; testes do projeto não rodaram.
 
