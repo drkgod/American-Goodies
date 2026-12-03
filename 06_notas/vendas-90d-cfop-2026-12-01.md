@@ -16,3 +16,7 @@ M011001 no sistema: 5.101 = 929, 6.101 = 482, 6.109 = 28, 5.949 = 10 (total 1.44
 ## Total do Omie por CFOP (01/12)
 
 Omie: 5.101 = 922, 6.101 = 468, 6.109 = 28, 5.949 = 10. O sistema tem 7 a mais no 5.101 e 14 a mais no 6.101 (21); os outros dois batem. Causa ainda não identificada. A decisão sobre contar o 5.949 (10 CX) continua com o consultor.
+
+## Atualização (03/12)
+
+As 21 CX são exatamente os pedidos de 30/11 (5.101: 7 CX/4 pedidos; 6.101: 14 CX/5), que o relatório da empresa não trouxe (a confirmar no Omie). Fica para decisão só o 5.949: 10 CX de remessa que o sistema soma como venda.

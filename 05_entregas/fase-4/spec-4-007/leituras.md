@@ -132,3 +132,14 @@ Relatório de **01/09** a 30/11 (o quadro é de 02/09 a 30/11), faturado e não 
 ## Dia a dia por CFOP — publicado em 03/12/2026
 
 v0.0.250 (ref 3c34cad). Em cada linha de CFOP, "Dia a dia" mostra quantidade e pedidos por data de faturamento. Sem chamada ao Omie; total e regra sem mudança. Simulador local: 37 de 37. A ver na tela.
+
+## M011001: diferença explicada pelo dia 30/11 — quadro visto pelo dono, 03/12/2026
+
+| 30/11, faturado | Sistema | Sobra no sistema contra o Omie em novembro |
+|---|---|---|
+| 5.101 | 7 CX / 4 pedidos | 7 CX / 4 pedidos |
+| 6.101 | 14 CX / 5 pedidos | 14 CX / 5 pedidos |
+
+- Os 9 pedidos e as 21 CX são exatamente o dia 30/11. Sem ele, novembro dá igual ao Omie nos dois CFOPs.
+- Conclusão: o relatório da empresa não trouxe o dia 30/11. **Falta a empresa confirmar no Omie** esse dia.
+- Dos 31 entre o quadro (1.449) e o primeiro número da empresa (1.418): 21 são o dia 30/11 e 10 são o CFOP 5.949 (remessa), que o sistema soma pela regra aprovada (decisão com o consultor).
