@@ -1,5 +1,9 @@
 # Changelog operacional
 
+## 2026-12-03
+
+- 2026-12-03 · [MCC/Claude] · **Vendido dia a dia por CFOP (Skip v0.0.250, ref 3c34cad),** a pedido do dono, para achar os 9 pedidos de novembro. Sem chamada ao Omie. Simulador 37 de 37; testes do projeto não rodaram.
+
 ## 2026-12-01
 
 - 2026-12-01 · [MCC/Claude] · **Pedidos e meses do vendido por CFOP (Skip v0.0.249, ref c1085f9),** a pedido do dono: o total do Omie por CFOP mostrou as 21 CX no 5.101 (7) e no 6.101 (14). Sem chamada ao Omie e sem mudar total ou regra. Simulador 36 de 36; testes do projeto não rodaram.

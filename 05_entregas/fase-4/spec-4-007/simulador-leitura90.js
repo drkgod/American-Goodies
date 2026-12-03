@@ -149,6 +149,7 @@ gravar('vendas_90d', [
 ])
 banco.pcp_fontes = banco.pcp_fontes.filter((x) => x.getString('recurso') !== 'vendas_90d').concat(banco.pcp_fontes.filter((x) => x.getString('recurso') === 'vendas_90d').slice(-1))
 const m = ver(['painel']).o.produtos[0].por_cfop[0]
-ok(m.pedidos === 3 && m.quantidade === 10 && JSON.stringify(m.meses) === '[{"mes":"2026-09","quantidade":5,"pedidos":1},{"mes":"2026-10","quantidade":4,"pedidos":1},{"mes":"sem data","quantidade":1,"pedidos":1}]', 'cfop: mes do faturamento, pedido contado uma vez')
+ok(m.pedidos === 3 && m.quantidade === 10 && JSON.stringify(m.meses.map((x) => [x.mes, x.quantidade, x.pedidos])) === '[["2026-09",5,1],["2026-10",4,1],["sem data",1,1]]', 'cfop: mes do faturamento, pedido contado uma vez')
+ok(JSON.stringify(m.meses.map((x) => x.dias.map((d) => [d.dia, d.quantidade, d.pedidos]))) === '[[["2026-09-30",5,1]],[["2026-10-01",4,1]],[["sem data",1,1]]]', 'cfop: dia a dia fecha com o mês')
 
 print(total - falhas + '/' + total)

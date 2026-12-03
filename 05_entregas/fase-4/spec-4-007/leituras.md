@@ -128,3 +128,7 @@ Relatório de **01/09** a 30/11 (o quadro é de 02/09 a 30/11), faturado e não 
 - Outubro bate.
 - Setembro: o relatório inclui o dia 01/09. Descontando dele o total anterior do Omie de 02/09 a 30/11 (922 e 468), o 01/09 fica com 26 CX/10 pedidos e 14 CX/2 pedidos, e o resto de setembro dá igual ao sistema. É conta a partir dos dois relatórios, não visto no Omie dia a dia.
 - **Novembro tem toda a diferença:** o sistema soma 9 pedidos a mais (5.101: 4 pedidos, 7 CX; 6.101: 5 pedidos, 14 CX). Causa ainda não identificada.
+
+## Dia a dia por CFOP — publicado em 03/12/2026
+
+v0.0.250 (ref 3c34cad). Em cada linha de CFOP, "Dia a dia" mostra quantidade e pedidos por data de faturamento. Sem chamada ao Omie; total e regra sem mudança. Simulador local: 37 de 37. A ver na tela.
