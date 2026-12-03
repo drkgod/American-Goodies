@@ -143,3 +143,7 @@ v0.0.250 (ref 3c34cad). Em cada linha de CFOP, "Dia a dia" mostra quantidade e p
 - Os 9 pedidos e as 21 CX são exatamente o dia 30/11. Sem ele, novembro dá igual ao Omie nos dois CFOPs.
 - Conclusão: o relatório da empresa não trouxe o dia 30/11. **Falta a empresa confirmar no Omie** esse dia.
 - Dos 31 entre o quadro (1.449) e o primeiro número da empresa (1.418): 21 são o dia 30/11 e 10 são o CFOP 5.949 (remessa), que o sistema soma pela regra aprovada (decisão com o consultor).
+
+## M011001 conferido — confirmação da empresa no Omie, recebida em 03/12/2026
+
+30/11: 5.101 = 7 CX em 4 pedidos; 6.101 = 14 CX em 5 pedidos, iguais ao sistema. O relatório anterior da empresa tinha deixado o dia 30 fora pelo filtro de data. **As vendas do M011001 no sistema conferem com o Omie.** Resta só a decisão sobre o 5.949 (10 CX de remessa que o sistema soma como venda). M011002 e M011003 ainda a fechar nas vendas.

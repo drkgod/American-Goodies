@@ -20,3 +20,7 @@ Omie: 5.101 = 922, 6.101 = 468, 6.109 = 28, 5.949 = 10. O sistema tem 7 a mais n
 ## Atualização (03/12)
 
 As 21 CX são exatamente os pedidos de 30/11 (5.101: 7 CX/4 pedidos; 6.101: 14 CX/5), que o relatório da empresa não trouxe (a confirmar no Omie). Fica para decisão só o 5.949: 10 CX de remessa que o sistema soma como venda.
+
+## Confirmado (03/12)
+
+A empresa confirmou o 30/11 no Omie: o sistema está certo e as 21 CX eram do relatório. Para o consultor fica só a pergunta: o 5.949 (remessa) deve sair da venda dos 90 dias? No M011001 são 10 CX de 1.449.
