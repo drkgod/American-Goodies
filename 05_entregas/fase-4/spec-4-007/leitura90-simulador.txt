@@ -35,4 +35,11 @@ ok vendas sem CFOP: rele o mesmo periodo
 ok vendas ja com CFOP: periodo volta a ser o de hoje
 ok cfop: mes do faturamento, pedido contado uma vez
 ok cfop: dia a dia fecha com o mês
-37/37
+ok pedidos: traz recebidos, sem cancelados
+ok pedidos: nada derivado antes do fim
+ok pedidos: preenche no fim e conta linha sem preco
+ok pedidos: codigo, fornecedor, preco e data
+ok pedidos: preco ausente fica vazio, nunca zero
+ok pedidos: entregas
+ok pedidos: releitura atualiza sem duplicar e mantem a classificacao
+44/44

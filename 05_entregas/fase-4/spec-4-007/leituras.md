@@ -151,3 +151,13 @@ v0.0.250 (ref 3c34cad). Em cada linha de CFOP, "Dia a dia" mostra quantidade e p
 ## Leitura 3, fornecedores — completa, 03/12/2026 18:30 (disparada pelo dono)
 
 Pela captura: página 18 de 18, sem bloqueio; no último clique, 88 fornecedores, nenhum sem dado e nenhum sem a marca Fornecedor. Falta conferir um fornecedor contra o Omie (a tela de Fornecedores depende da matriz de acesso).
+
+## M011002 — quadro visto pelo dono, 03/12/2026 (02/09 a 30/11)
+
+892 CX = 5.101 618 + 6.101 242 + 6.109 23 + 5.949 9. Venda sem o 5.949: 883. Dia 30/11: 5.101 4 CX + 6.101 4 CX = 8. 883 − 8 = **875, o número da empresa** (que não trazia o dia 30). Fecha pela conta; o dia 30 do M011002 não foi visto no Omie. M011003: quadro 751, empresa 735 (diferença 16), falta abrir por CFOP.
+
+## Leitura 4, pedidos de compra — preparação, 03/12/2026
+
+Publicada (v0.0.251, ref d26f225), botão no Catálogo. Pede todos os pedidos menos os cancelados; ao terminar a última página, preenche o histórico de preços e as entregas (serve também à leitura 5). Campos conferidos na descrição pública do serviço; a primeira página serve de amostra (linhas sem preço aparecem na mensagem). Simulador local: 44 de 44. Nenhuma chamada real ainda.
+
+Limites: pedido cancelado não é trazido (a marca de cancelado da SPEC-3-004 fica pendente); numa releitura, pedido cancelado depois continua nas entregas; o fornecedor entra pela razão social do cadastro lido.

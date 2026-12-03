@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- 2026-12-03 · [MCC/Claude] · **Leitura 4 (pedidos de compra) preparada (Skip v0.0.251, ref d26f225):** preenche histórico de preços e entregas; sem os cancelados. Simulador 44 de 44; testes do projeto não rodaram; sem chamada real.
+- 2026-12-03 · [MCC/Claude] · **M011002 fecha com o Omie pela conta:** a diferença é o dia 30/11 (8 CX) e o CFOP 5.949 (9 CX).
 - 2026-12-03 · [MCC/Claude] · **Leitura dos fornecedores completa (18 páginas), disparada pelo dono,** sem bloqueio. Falta a conferência.
 - 2026-12-03 · [MCC/Claude] · **Vendas do M011001 conferidas com o Omie:** a empresa confirmou o dia 30/11; o sistema estava certo. Resta decidir o CFOP 5.949.
 - 2026-12-03 · [MCC/Claude] · **Espelho dos hooks completado:** 76 copiados do repositório do projeto (retrato de 11/11); 95 no espelho. Três amostras iguais ao Skip; sem comparação um a um. Varredura sem e-mail, documento, telefone ou chave.

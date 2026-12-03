@@ -152,4 +152,24 @@ const m = ver(['painel']).o.produtos[0].por_cfop[0]
 ok(m.pedidos === 3 && m.quantidade === 10 && JSON.stringify(m.meses.map((x) => [x.mes, x.quantidade, x.pedidos])) === '[["2026-09",5,1],["2026-10",4,1],["sem data",1,1]]', 'cfop: mes do faturamento, pedido contado uma vez')
 ok(JSON.stringify(m.meses.map((x) => x.dias.map((d) => [d.dia, d.quantidade, d.pedidos]))) === '[[["2026-09-30",5,1]],[["2026-10-01",4,1]],[["sem data",1,1]]]', 'cfop: dia a dia fecha com o mês')
 
+// leitura 4: pedidos de compra preenchem preços e entregas só no fim
+handler = leitura; novoBanco(true); enviados = []
+gravar('fornecedores', [{ codigo: '55', razao_social: 'Fornecedor Teste' }])
+gravar('produtos', [{ produto_id: '7', codigo: 'INS7' }])
+const ped = (id, preco) => ({ cabecalho_consulta: { nCodPed: id, cNumero: 'N' + id, nCodFor: '55', dIncData: '10/11/2026', dDtPrevisao: '20/11/2026', cEtapa: '20' }, produtos_consulta: [{ nCodItem: 1, nCodProd: 7, cProduto: 'X', cUnidade: 'KG', nQtde: 10, nQtdeRec: 4, nValUnit: preco, nValTot: preco === null ? null : preco * 10 }] })
+respostas = [pag([ped(1, 3)], 'pedidos_pesquisa', 2, 'nTotalPaginas'), pag([ped(2, null)], 'pedidos_pesquisa', 2, 'nTotalPaginas')]
+chamar('pedidos_compra')
+ok(enviados[0].param[0].lExibirPedidosRecebidos === 'T' && enviados[0].param[0].lExibirPedidosCancelados === 'F', 'pedidos: traz recebidos, sem cancelados')
+ok((banco.pcp_precos_compra || []).length === 0, 'pedidos: nada derivado antes do fim')
+r = chamar('pedidos_compra').o
+ok(r.parou === 'fim_da_lista' && r.incompletas === 1 && banco.pcp_precos_compra.length === 2 && banco.pcp_entregas_compra.length === 2, 'pedidos: preenche no fim e conta linha sem preco')
+const pr = banco.pcp_precos_compra[0]
+ok(pr.getString('produto_id') === 'INS7' && pr.getString('fornecedor') === 'Fornecedor Teste' && pr.get('preco_unitario') === 3 && pr.getString('data') === '2026-11-10', 'pedidos: codigo, fornecedor, preco e data')
+ok(banco.pcp_precos_compra[1].get('preco_unitario') === null, 'pedidos: preco ausente fica vazio, nunca zero')
+ok(banco.pcp_entregas_compra[0].get('quantidade_recebida') === 4 && banco.pcp_entregas_compra[0].getString('numero') === 'N1', 'pedidos: entregas')
+pr.set('classificacao_compras', 'insumo')
+respostas = [pag([ped(1, 5)], 'pedidos_pesquisa', 1, 'nTotalPaginas')]
+chamar('pedidos_compra')
+ok(banco.pcp_precos_compra.length === 2 && pr.get('preco_unitario') === 5 && pr.getString('classificacao_compras') === 'insumo', 'pedidos: releitura atualiza sem duplicar e mantem a classificacao')
+
 print(total - falhas + '/' + total)
