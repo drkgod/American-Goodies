@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- 2026-12-03 · [MCC/Claude] · **Vendas do M011002 confirmadas no Omie** pela empresa; o sistema estava certo.
 - 2026-12-03 · [MCC/Claude] · **Leitura 4 (pedidos de compra) preparada (Skip v0.0.251, ref d26f225):** preenche histórico de preços e entregas; sem os cancelados. Simulador 44 de 44; testes do projeto não rodaram; sem chamada real.
 - 2026-12-03 · [MCC/Claude] · **M011002 fecha com o Omie pela conta:** a diferença é o dia 30/11 (8 CX) e o CFOP 5.949 (9 CX).
 - 2026-12-03 · [MCC/Claude] · **Leitura dos fornecedores completa (18 páginas), disparada pelo dono,** sem bloqueio. Falta a conferência.

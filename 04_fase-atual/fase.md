@@ -87,6 +87,7 @@ tarefas que já têm um.
   > Resultado parcial (30/11/2026, 19:06): 90 dias de vendas, produção e compras a chegar lidos por completo, sem bloqueio. Falta a conferência dos números e das sugestões reais; faltam as leituras 3 a 8.
   > Conferência 01/12: produzido do M011001 confere com o Omie; vendido difere em 31 CX (10 em CFOP de simples remessa, 21 sem explicação). Nota: 06_notas/vendas-90d-cfop-2026-12-01.md.
   > Conferência 03/12: vendas do M011001 conferem com o Omie (o dia 30/11 faltava no relatório). Resta decidir o CFOP 5.949 (10 CX).
+  > Conferência 03/12: vendas do M011002 também conferem com o Omie (5.949: 9 CX, mesma decisão).
   > Resultado parcial (03/12): leitura 3 (fornecedores) completa, sem bloqueio. Falta conferir; faltam as leituras 4 a 8.
 - [ ] Conferir no servidor todas as telas e rotas com o usuário de teste @"American Goodies"
   > Com os usuários de teste criados pelo dono, as rotas das fases 3 e 4 são chamadas no servidor, com tudo marcado como demonstração, e as provas de todas as fases rodam. SPEC-4-007 · CA-4-28.

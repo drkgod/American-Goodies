@@ -161,3 +161,7 @@ Pela captura: página 18 de 18, sem bloqueio; no último clique, 88 fornecedores
 Publicada (v0.0.251, ref d26f225), botão no Catálogo. Pede todos os pedidos menos os cancelados; ao terminar a última página, preenche o histórico de preços e as entregas (serve também à leitura 5). Campos conferidos na descrição pública do serviço; a primeira página serve de amostra (linhas sem preço aparecem na mensagem). Simulador local: 44 de 44. Nenhuma chamada real ainda.
 
 Limites: pedido cancelado não é trazido (a marca de cancelado da SPEC-3-004 fica pendente); numa releitura, pedido cancelado depois continua nas entregas; o fornecedor entra pela razão social do cadastro lido.
+
+## M011002 confirmado no Omie — recebido em 03/12/2026
+
+30/11: 5.101 = 4 CX/4 pedidos; 6.101 = 4 CX/4 pedidos. Novembro inteiro: 5.101 = 178/103; 6.101 = 97/46. Tudo igual ao sistema. **Vendas do M011002 conferem com o Omie**; fica só o 5.949 (9 CX), a mesma decisão do M011001.
