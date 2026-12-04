@@ -12,8 +12,7 @@ const CAMPOS_LISTA = ['acoes', 'pontos']
 
 // Converte qualquer formato já visto em lista de texto.
 function normalizarLista(valor) {
-  const lista = (v) =>
-    Array.isArray(v) ? v.map((x) => String(x)).filter((x) => x !== '') : null
+  const lista = (v) => (Array.isArray(v) ? v.map((x) => String(x)).filter((x) => x !== '') : null)
   if (Array.isArray(valor)) {
     // lista de bytes (o admin mostra [91,34,99,...]): decodifica e lê como JSON
     if (valor.length > 0 && valor.every((x) => typeof x === 'number')) {
