@@ -232,3 +232,4 @@ Pela captura: 10 incluídos, sem cadastro 0, faltam 0, sem bloqueio. Os códigos
 
 - Novembro de 2026: a tela informou "lido por inteiro", sem bloqueio nem falha. Quantidade de páginas e totais não aparecem na mensagem.
 - Falta conferir um produto contra o Omie e ler os demais meses.
+- Comparativo na tela: M011001 em 2026-11 = 465. Anos 2021 a 2025 ainda não lidos; "histórico insuficiente" porque a regra de suficiência do PCP não foi aprovada. Os 465 aguardam conferência no Omie.
