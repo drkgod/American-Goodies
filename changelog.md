@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- 2026-12-04 · [MCC/Claude] · **Pedido do dono registrado para o consultor:** entrada para a tela de Usuários dentro do sistema.
 - 2026-12-04 · [MCC/Claude] · **Reparo das permissões conferido no painel de preview** pelo dono. Falta conferir pela tela do sistema.
 - 2026-12-04 · [MCC/Claude] · **Segunda correção das permissões (Skip v0.0.254, ref 6cb509c):** a primeira não alcançou a lista que misturava códigos e nomes. Sem ação nova. Falta conferir; testes do projeto não rodaram.
 - 2026-12-04 · [MCC/Claude] · **Reparo das permissões gravadas como códigos (Skip v0.0.253, ref 29ad801),** autorizado pelo dono, sem conceder ação nova; /usuarios passa a ler a lista corretamente. Migration 0054 aplicada; falta conferir na tela. Testes do projeto não rodaram.
