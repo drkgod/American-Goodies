@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- E-mails de funcionários retirados de quatro registros da fase 2 (trocados pela função da conta). O histórico do repositório não foi alterado.
+
 - CA-4-35 (parcial): 32 de cerca de 165 arquivos do servidor lidos direto, sem chave ou senha no código; espelho ajustado e sem as listas de contas de pessoas nas migrações 0019 e 0021 a 0025.
 
 - Busca de chave e senha (CA-4-35) sem achados na cópia de 11/11 e no espelho; cópia dos arquivos do servidor completada, com a origem em `07-sistemas/pcp/codigo/LEIA-ME.md`. Critério continua aberto.

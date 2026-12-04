@@ -2,7 +2,7 @@
 
 - Data: 2026-10-14 · Executor: MCC (ETHOS) · Projeto Skip 62774 (v0.0.73, commit 016df6c)
 - Matriz v1.2 aplicada EXATAMENTE (task 51356fad concluída): 21 contas reais criadas
-  (nome.sobrenome@mccfranchising.com.br), Hellene e Renato sem conta (sem acesso na v1).
+  (nome.sobrenome no domínio da empresa), Hellene e Renato sem conta (sem acesso na v1).
 
 ## Provas executadas (HTTP real contra o backend gerenciado shrd00)
 

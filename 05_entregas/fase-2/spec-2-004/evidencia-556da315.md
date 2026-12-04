@@ -34,7 +34,7 @@ Conferências REAIS (etapas encerradas, pontos nominais, replay em produção) s
 
 ## Teste humano — roteiro (bloco: conferências sintéticas) — com a SUA conta (Keoma)
 
-1. Entrar normalmente com keoma.targino@mccfranchising.com.br (recarregar a página após login, se já estava aberta).
+1. Entrar normalmente com a sua conta de planejamento (recarregar a página após login, se já estava aberta).
 2. Menu **Conferências** (agora visível): a tela abre em modo visualização com nota explicativa — seu perfil não tem a ação de conferir, e é isso mesmo.
 3. A fila mostra produzido 100 / encaixotado 98 e as duas conferências ausentes (nada preenchido com 0), badge "Bloqueada".
 4. Botões "Conferir" desabilitados (modo visualização) — a conferência real é de Angela/Cristiano/Kevin.
@@ -43,7 +43,7 @@ Conferências REAIS (etapas encerradas, pontos nominais, replay em produção) s
 ### Alternativa: teste completo com os botões ativos
 
 Se quiser exercitar os botões (registrar expedição 97, câmara 96, 0 sem motivo → negado etc.), duas opções:
-- **a)** Entrar com a conta da Angela (angela.silva@mccfranchising.com.br) com a senha inicial do cofre PCP_INITIAL_PASSWORDS — se ela nunca trocou; ou
+- **a)** Entrar com a conta de expedição usada no teste com a senha inicial do cofre PCP_INITIAL_PASSWORDS — se ela nunca trocou; ou
 - **b)** Eu reseto a senha inicial da Angela para um valor novo (migração idempotente, como já feito na 49327a88) e te entrego no chat.
 
 Estado da task: no ar, aguardando teste do bloco.

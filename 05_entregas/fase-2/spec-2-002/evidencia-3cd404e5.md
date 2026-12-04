@@ -26,7 +26,7 @@ A publicação REAL (parâmetros aprovados pelo PCP, dados reais, corrida entre 
 
 ## Teste humano — roteiro (bloco: planejamento sintético)
 
-1. Abrir https://mcc-automacao-fabrica-98125.goskip.app e entrar com conta da área planejamento (ex.: keoma.targino@mccfranchising.com.br — tem consultar/editar/publicar).
+1. Abrir https://mcc-automacao-fabrica-98125.goskip.app e entrar com conta da área planejamento (a conta de planejamento, que tem consultar/editar/publicar).
 2. Menu **Planejamento**: ver o calendário (3 dias cookies + 2 exclusivos) e o banner de demonstração.
 3. Adicionar linha COOKIE-1 100 UN em 2026-10-13 → aceita; tentar 400 em um dia → recusa com explicação de capacidade; tentar COOKIE-1 em 2026-10-16 (exclusivo) → recusa explicando o calendário.
 4. Publicar → OP digital versionada (v2) com OPs de 100 UN, todas na mesma versão; confirmar que Catálogo/Painel/Qualidade continuam funcionando.

@@ -25,7 +25,7 @@ Ligar eventos à OP publicada REAL e acessos por ponto reais é a task 64ac4f85;
 
 ## Teste humano — roteiro (bloco: planejamento + apontamentos)
 
-1. Entrar com conta da área apontar_producao (ex.: arivaldo.missias@mccfranchising.com.br).
+1. Entrar com conta da área apontar_producao.
 2. Menu **Apontamentos**: registrar retirada 6 KG → consumo mostra líquido 6, previsto 5, diferença +1; registrar perda 0,5 → aparece SEPARADA.
 3. Registrar realizado 100 UN → previsto passa a 5; realizado 0 sem motivo → negado com explicação.
 4. Retificar a retirada 6 → 5,8 com motivo → original preservado na tabela, líquido passa a 5,8.
