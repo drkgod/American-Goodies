@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Tela de Usuários passa a oferecer as áreas Planejamento e parâmetros, Apontar produção e Conferir expedição (migration 0056, Skip v0.0.260, publicado). Nenhum acesso concedido.
+
 - Largura medida no ar com o usuário de teste (CA-4-26): corrigidos o Painel no celular e um botão de Sugestões no tablet (Skip v0.0.259, publicado). Medição parcial.
 
 - Catálogo deixou de consultar o Omie ao abrir: o produto de conferência só é consultado no clique (Skip v0.0.258, publicado; build aprovado, sem prova no ar).

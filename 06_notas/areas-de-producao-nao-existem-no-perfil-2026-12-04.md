@@ -3,7 +3,7 @@
 - As telas exigem as áreas `planejamento` e `apontar_producao`; Conferências aceita `conferir_expedicao` ou `painel` (SPEC-4-001).
 - No banco de produção, o campo `pcp_perfis.areas` só aceita: catalogo, estoque, producao, compras, pedidos, painel, recebimento e faturamento. A tela de Usuários e a rota `pcp_usuarios` usam a mesma lista.
 - Efeito: ninguém consegue entrar em /planejamento, /parametros, /parametros/alertas e /apontamentos. Trava o registro dos parâmetros do PCP (CL-PEND-001) e as provas dessas telas.
-- Proposta, aguardando o dono: acrescentar as três áreas às opções (migration 0056, hook e rótulos), sem conceder acesso a ninguém.
+- Corrigido em 04/12 com o aval do dono (Skip v0.0.260, publicado; as 11 opções conferidas no banco de produção). Nenhum acesso foi concedido. Proposta aprovada: acrescentar as três áreas às opções (migration 0056, hook e rótulos), sem conceder acesso a ninguém.
 
 ## Conta de teste com acesso amplo
 

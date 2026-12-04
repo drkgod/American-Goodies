@@ -19,7 +19,7 @@ routerAdd(
   'GET',
   '/backend/v1/pcp/usuarios',
   (e) => {
-    const AREAS = ['catalogo', 'estoque', 'producao', 'compras', 'pedidos', 'painel', 'recebimento', 'faturamento']
+    const AREAS = ['catalogo', 'estoque', 'producao', 'compras', 'pedidos', 'painel', 'recebimento', 'faturamento', 'planejamento', 'apontar_producao', 'conferir_expedicao']
     const ACOES = [
       'consultar_planejamento',
       'editar_programacao',
@@ -138,7 +138,7 @@ routerAdd(
   'POST',
   '/backend/v1/pcp/usuarios/{acao}',
   (e) => {
-    const AREAS = ['catalogo', 'estoque', 'producao', 'compras', 'pedidos', 'painel', 'recebimento', 'faturamento']
+    const AREAS = ['catalogo', 'estoque', 'producao', 'compras', 'pedidos', 'painel', 'recebimento', 'faturamento', 'planejamento', 'apontar_producao', 'conferir_expedicao']
     const ACOES = [
       'consultar_planejamento',
       'editar_programacao',
