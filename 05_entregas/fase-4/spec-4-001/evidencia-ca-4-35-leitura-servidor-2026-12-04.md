@@ -3,8 +3,8 @@
 ## O que foi lido
 Os 152 arquivos do servidor do projeto Skip 62774 (`pocketbase/hooks` e `pocketbase/migrations`):
 primeiro os que chamam o Omie ou mexem com senha e conta; depois os demais, em lotes: as 98 rotas
-(`pocketbase/hooks`) e as 54 migrações. A contagem "cerca de 165" dos registros anteriores estava errada. Da pasta `src/` (176 arquivos), 52 lidos até aqui: serviços, acesso, login,
-senha, usuários e parte das regras em `src/lib/pcp`, sem chave nem senha no código.
+(`pocketbase/hooks`) e as 54 migrações. A contagem "cerca de 165" dos registros anteriores estava errada. Da pasta `src/` (176 arquivos), 79 lidos até aqui: serviços, acesso, login,
+senha, usuários e regras em `src/lib/pcp` e parte dos componentes, sem chave nem senha no código.
 
 ## Resultado
 - Nenhuma chave, senha ou token escrito no código desses 152 arquivos.
@@ -25,4 +25,4 @@ senha, usuários e parte das regras em `src/lib/pcp`, sem chave nem senha no có
   continuam no histórico do repositório.
 
 ## O que falta
-Ler os 124 arquivos restantes de `src/`. O critério continua aberto.
+Ler os 97 arquivos restantes de `src/`. O critério continua aberto.

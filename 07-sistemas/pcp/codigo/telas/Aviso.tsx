@@ -6,11 +6,20 @@ export type NivelAviso = 'info' | 'atencao' | 'bloqueio'
 
 // Aviso padrão (SPEC-4-005): três níveis com cor e ícone do tema. `topo` marca o aviso do alto da tela
 // (no máximo um por tela); os outros ficam perto do campo ou do botão que afetam.
-const ESTILO: Record<NivelAviso, { classe: string; Icone: LucideIcon; papel: 'status' | 'alert' }> = {
-  info: { classe: 'border-info/30 bg-info/10 text-info', Icone: Info, papel: 'status' },
-  atencao: { classe: 'border-warning/30 bg-warning/10 text-warning', Icone: TriangleAlert, papel: 'status' },
-  bloqueio: { classe: 'border-destructive/30 bg-destructive/10 text-destructive', Icone: OctagonX, papel: 'alert' },
-}
+const ESTILO: Record<NivelAviso, { classe: string; Icone: LucideIcon; papel: 'status' | 'alert' }> =
+  {
+    info: { classe: 'border-info/30 bg-info/10 text-info', Icone: Info, papel: 'status' },
+    atencao: {
+      classe: 'border-warning/30 bg-warning/10 text-warning',
+      Icone: TriangleAlert,
+      papel: 'status',
+    },
+    bloqueio: {
+      classe: 'border-destructive/30 bg-destructive/10 text-destructive',
+      Icone: OctagonX,
+      papel: 'alert',
+    },
+  }
 
 export default function Aviso({
   nivel = 'info',

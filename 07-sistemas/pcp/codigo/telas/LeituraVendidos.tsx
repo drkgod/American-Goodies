@@ -52,7 +52,9 @@ const LeituraVendidos = () => {
           texto: `${hora}: ${incluidos.length} produto(s) incluído(s)${
             incluidos.length ? `: ${incluidos.join(', ')}` : ''
           }. Sem cadastro no Omie: ${r.sem_cadastro ?? 0}. Faltam consultar: ${r.restantes ?? 0}.${
-            conflitos.length ? ` Código repetido, não incluído: ${conflitos.join(', ')}. Avise.` : ''
+            conflitos.length
+              ? ` Código repetido, não incluído: ${conflitos.join(', ')}. Avise.`
+              : ''
           }`,
         })
       } else if (r.parou === 'bloqueio_omie' || r.parou === 'aguardando_guarda') {
@@ -81,12 +83,14 @@ const LeituraVendidos = () => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle className="text-base">Incluir produtos vendidos que faltam no catálogo</CardTitle>
+        <CardTitle className="text-base">
+          Incluir produtos vendidos que faltam no catálogo
+        </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         <p className="text-muted-foreground">
-          Consulta no Omie, um a um, os produtos que venderam nos últimos 90 dias lidos e não estão no
-          catálogo (até 20 por vez). Depois de ler o catálogo inteiro de novo, repita este passo.
+          Consulta no Omie, um a um, os produtos que venderam nos últimos 90 dias lidos e não estão
+          no catálogo (até 20 por vez). Depois de ler o catálogo inteiro de novo, repita este passo.
           Nada é gravado no Omie.
         </p>
         <Button onClick={ler} disabled={enviando || feito}>

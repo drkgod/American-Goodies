@@ -112,7 +112,10 @@ const lerPreferencia = (): Record<string, boolean> => {
 function Item({ item, pathname }: { item: ItemMenu; pathname: string }) {
   const { setOpenMobile } = useSidebar()
   const Icone = ICONES[item.icone] ?? House
-  const ativo = item.rota === '/' ? pathname === '/' : pathname === item.rota || pathname.startsWith(item.rota + '/')
+  const ativo =
+    item.rota === '/'
+      ? pathname === '/'
+      : pathname === item.rota || pathname.startsWith(item.rota + '/')
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild isActive={ativo} tooltip={item.rotulo}>
@@ -166,7 +169,11 @@ function Menu({ areas, pathname }: { areas: string[] | null; pathname: string })
                 <SidebarGroupLabel asChild>
                   <button type="button" className="w-full justify-between hover:bg-sidebar-accent">
                     <span>{grupo}</span>
-                    <ChevronDown className={aberto ? 'rotate-180 transition-transform' : 'transition-transform'} />
+                    <ChevronDown
+                      className={
+                        aberto ? 'rotate-180 transition-transform' : 'transition-transform'
+                      }
+                    />
                   </button>
                 </SidebarGroupLabel>
               </CollapsibleTrigger>

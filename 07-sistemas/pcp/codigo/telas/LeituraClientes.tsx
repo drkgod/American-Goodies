@@ -102,8 +102,9 @@ const LeituraClientes = () => {
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         <p className="text-muted-foreground">
-          O primeiro clique lê uma página, para conferir; os seguintes leem até 5 e continuam de onde
-          parou. Só empresas com CNPJ são guardadas, sem contatos e endereço. Nada é gravado no Omie.
+          O primeiro clique lê uma página, para conferir; os seguintes leem até 5 e continuam de
+          onde parou. Só empresas com CNPJ são guardadas, sem contatos e endereço. Nada é gravado no
+          Omie.
         </p>
         <Button onClick={ler} disabled={enviando || esperando || travado}>
           {enviando ? 'Lendo…' : esperando ? 'Aguarde alguns segundos' : 'Ler clientes'}

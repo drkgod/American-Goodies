@@ -33,9 +33,11 @@ import Exportacao from './pages/Exportacao'
 import LoopPerguntas from './pages/LoopPerguntas'
 import ParametrosAlerta from './pages/ParametrosAlerta'
 import Parametros from './pages/Parametros'
+import Usuarios from './pages/Usuarios'
 import NotFound from './pages/NotFound'
 import Layout from './components/Layout'
 import ProtectedArea from './components/ProtectedArea'
+
 import { AuthProvider } from './hooks/use-auth'
 
 // ONLY IMPORT AND RENDER WORKING PAGES, NEVER ADD PLACEHOLDER COMPONENTS OR PAGES IN THIS FILE
@@ -107,9 +109,30 @@ const App = () => (
                 </ProtectedArea>
               }
             />
-            <Route path="/assistente" element={<Assistente />} />
-            <Route path="/exportacao" element={<Exportacao />} />
-            <Route path="/assistente/loop" element={<LoopPerguntas />} />
+            <Route
+              path="/assistente"
+              element={
+                <ProtectedArea area="painel">
+                  <Assistente />
+                </ProtectedArea>
+              }
+            />
+            <Route
+              path="/exportacao"
+              element={
+                <ProtectedArea area="painel">
+                  <Exportacao />
+                </ProtectedArea>
+              }
+            />
+            <Route
+              path="/assistente/loop"
+              element={
+                <ProtectedArea area="painel">
+                  <LoopPerguntas />
+                </ProtectedArea>
+              }
+            />
             <Route
               path="/relatorios"
               element={
@@ -243,6 +266,14 @@ const App = () => (
               element={
                 <ProtectedArea area="painel">
                   <EnvioOmie />
+                </ProtectedArea>
+              }
+            />
+            <Route
+              path="/usuarios"
+              element={
+                <ProtectedArea area="painel">
+                  <Usuarios />
                 </ProtectedArea>
               }
             />

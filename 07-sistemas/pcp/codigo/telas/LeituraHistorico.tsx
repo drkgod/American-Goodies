@@ -81,7 +81,10 @@ const LeituraHistorico = () => {
             ? `${hora()}: ler o histórico exige a permissão de editar parâmetros.`
             : e?.status === 423
               ? `${hora()}: o Omie pediu para esperar; nada foi consultado. Avise.`
-              : textoSeguro(`${hora()}: ${mensagemDeErro(e)}`, 'Não foi possível ler agora. Avise.'),
+              : textoSeguro(
+                  `${hora()}: ${mensagemDeErro(e)}`,
+                  'Não foi possível ler agora. Avise.',
+                ),
       })
     } finally {
       setEnviando(false)
@@ -95,8 +98,8 @@ const LeituraHistorico = () => {
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         <p className="text-muted-foreground">
-          Um mês por vez. O primeiro clique do mês lê uma página, para conferir; os seguintes leem até
-          5. Só vendas faturadas. Nada é gravado no Omie.
+          Um mês por vez. O primeiro clique do mês lê uma página, para conferir; os seguintes leem
+          até 5. Só vendas faturadas. Nada é gravado no Omie.
         </p>
         <div className="flex flex-wrap items-end gap-2">
           <label className="block">

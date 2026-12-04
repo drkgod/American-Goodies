@@ -102,9 +102,9 @@ const LeituraPedidosCompra = () => {
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         <p className="text-muted-foreground">
-          Preenche o histórico de preços e as entregas quando a leitura termina. O primeiro clique lê
-          uma página, para conferir; os seguintes leem até 5. Pedidos cancelados não são trazidos.
-          Nada é gravado no Omie.
+          Preenche o histórico de preços e as entregas quando a leitura termina. O primeiro clique
+          lê uma página, para conferir; os seguintes leem até 5. Pedidos cancelados não são
+          trazidos. Nada é gravado no Omie.
         </p>
         <Button onClick={ler} disabled={enviando || esperando || travado}>
           {enviando ? 'Lendo…' : esperando ? 'Aguarde alguns segundos' : 'Ler pedidos de compra'}

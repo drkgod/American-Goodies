@@ -22,8 +22,7 @@ const FornecedoresOmie = ({
   const termo = busca.trim().toLowerCase()
   const achados = lista.filter(
     (f) =>
-      !termo ||
-      `${f.codigo} ${f.razao_social} ${f.nome_fantasia}`.toLowerCase().includes(termo),
+      !termo || `${f.codigo} ${f.razao_social} ${f.nome_fantasia}`.toLowerCase().includes(termo),
   )
 
   return (
