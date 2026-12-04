@@ -14,10 +14,19 @@ import ComoFunciona from '@/components/ComoFunciona'
 import TesteOmie from '@/components/TesteOmie'
 import LeituraCatalogo from '@/components/LeituraCatalogo'
 import LeituraFornecedores from '@/components/LeituraFornecedores'
-import { mensagemDeErro, semInformacao, textoSeguro } from '@/lib/pcp/textos'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import LeituraPedidosCompra from '@/components/LeituraPedidosCompra'
+import LeituraVendidos from '@/components/LeituraVendidos'
 import Aviso from '@/components/Aviso'
+import { mensagemDeErro, semInformacao, textoSeguro } from '@/lib/pcp/textos'
 import { dataEHora } from '@/lib/pcp/formato'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 
 const Catalogo = () => {
   const [piloto, setPiloto] = useState<RespostaPiloto | null>(null)
@@ -100,7 +109,9 @@ const Catalogo = () => {
 
       <TesteOmie />
       <LeituraCatalogo />
+      <LeituraVendidos />
       <LeituraFornecedores />
+      <LeituraPedidosCompra />
 
       {piloto && piloto.disponivel && pilotoConciliado && (
         <Card className="mb-6">
@@ -130,9 +141,7 @@ const Catalogo = () => {
             </div>
             {pilotoConciliado.bloqueios.length > 0 && (
               <Aviso nivel="atencao" topo>
-                <p className="font-medium">
-                  O que está faltando (nada é preenchido sozinho):
-                </p>
+                <p className="font-medium">O que está faltando (nada é preenchido sozinho):</p>
                 <ul className="mt-1 list-disc list-inside">
                   {pilotoConciliado.bloqueios.map((b) => (
                     <li key={b}>{textoSeguro(b, 'Falta um dado oficial.')}</li>
@@ -227,11 +236,7 @@ const Catalogo = () => {
         </CardContent>
       </Card>
 
-      {erro && (
-        <Aviso nivel="bloqueio">
-          {erro}
-        </Aviso>
-      )}
+      {erro && <Aviso nivel="bloqueio">{erro}</Aviso>}
 
       {dados && !dados.disponivel && (
         <Aviso nivel="atencao">

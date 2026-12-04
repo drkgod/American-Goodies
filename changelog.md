@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- 2026-12-04 · [MCC/Claude] · **Incluir produtos vendidos que faltam no catálogo (Skip v0.0.256, ref df92f72),** com o ok do dono. Simulador 11 de 11; sem chamada real; testes do projeto não rodaram.
 - 2026-12-04 · [MCC/Claude] · **Vendas e produção de M011001, M011002 e M011003 conferem** com o Omie (30/11 como corte). Falta conferir compras a chegar; o CFOP 5.949 segue com o consultor.
 - 2026-12-04 · [MCC/Claude] · **Entregas mostra primeiro o que está em aberto (Skip v0.0.255, ref f4f4a9a).** Testes do projeto não rodaram.
 - 2026-12-04 · [MCC/Claude] · **Entregas mostra as 2225 linhas lidas.** A conferir: previsão em 2002 num pedido e a lista misturar recebidos com o que está em aberto.

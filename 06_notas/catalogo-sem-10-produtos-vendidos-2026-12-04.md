@@ -14,3 +14,7 @@ SPEC-3-001. O catálogo foi lido por lista de códigos (1057) e estes 10, com ve
 | M02301100 | 9929921056 |
 | M02301200 | 9929906928 |
 | M043131 | 9932837949 |
+
+## Construído (04/12, Skip v0.0.256, ref df92f72)
+
+Botão "Incluir os que faltam" no Catálogo: consulta pelo id do Omie os vendidos que não estão no catálogo e acrescenta ao catálogo em uso. Simulador local: 11 de 11 (`05_entregas/fase-4/spec-4-007/catalogo-vendidos-simulador.txt`). Nenhuma chamada real feita; testes do projeto não rodaram. Numa nova leitura completa do catálogo, repetir o botão.
