@@ -6,3 +6,7 @@ Pontos a conferir:
 1. O pedido 1280 mostra previsão em 28/07/2002, embora o 888 seja de 2023. Pode ser data digitada assim no Omie ou erro de conversão. Conferir no Omie.
 2. O texto da tela fala no que está em aberto, mas a lista traz também as linhas recebidas, ordenadas pela previsão mais antiga; o que está em aberto fica espalhado pelas páginas. Mudar isso é decisão a tomar, não foi alterado.
 3. Comparar as linhas em aberto com a leitura "compras a chegar" (6 pedidos, 10 itens, em 03/12).
+
+## Andamento
+
+Com o ok do dono, publicado em 04/12 (Skip v0.0.255, ref f4f4a9a): em aberto primeiro e total de linhas em aberto. As linhas recebidas continuam na lista. Sobre 2002: a conversão da data só reordena dia, mês e ano recebidos do Omie, então o ano veio assim na leitura; falta conferir no Omie. Testes do projeto não rodaram.

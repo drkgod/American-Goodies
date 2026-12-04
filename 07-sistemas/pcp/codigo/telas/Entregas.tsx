@@ -30,7 +30,14 @@ const Entregas = () => {
       )
   }, [])
 
-  const porFornecedor = fatiar(dados?.entregas ?? [], pagina).reduce<Record<string, EntregaCompra[]>>(
+  // Em aberto primeiro (sort estável: dentro de cada grupo vale a ordem por previsão do servidor).
+  const emAberto = (x: EntregaCompra) => !x.cancelado && x.restante > 0
+  const ordenadas = [...(dados?.entregas ?? [])].sort(
+    (a, b) => Number(emAberto(b)) - Number(emAberto(a)),
+  )
+  const totalAberto = ordenadas.filter(emAberto).length
+
+  const porFornecedor = fatiar(ordenadas, pagina).reduce<Record<string, EntregaCompra[]>>(
     (acc, x) => {
       const k = x.fornecedor ?? 'não informado'
       ;(acc[k] = acc[k] ?? []).push(x)
@@ -43,7 +50,7 @@ const Entregas = () => {
     <div className="container mx-auto py-8 px-4">
       <h1 className="text-3xl font-bold mb-2">Entregas de compra</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
-        O que está em aberto nos pedidos de compra do Omie. É só leitura.
+        Pedidos de compra do Omie, com o que está em aberto primeiro. É só leitura.
       </p>
       <ComoFunciona>
         <p>
@@ -69,7 +76,12 @@ const Entregas = () => {
           <CardContent className="py-6 text-sm">Nenhuma entrega para mostrar.</CardContent>
         </Card>
       )}
-      <Paginacao total={dados?.entregas.length ?? 0} pagina={pagina} onPagina={setPagina} />
+      {dados && dados.entregas.length > 0 && (
+        <p className="mb-2 text-sm font-medium">
+          Em aberto: {totalAberto} linha{totalAberto === 1 ? '' : 's'}.
+        </p>
+      )}
+      <Paginacao total={ordenadas.length} pagina={pagina} onPagina={setPagina} />
       {Object.entries(porFornecedor).map(([fornecedor, lista]) => {
         const r = dados?.resumo.find((x) => x.fornecedor === fornecedor)
         return (
