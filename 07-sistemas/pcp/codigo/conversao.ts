@@ -37,8 +37,10 @@ export function validarFator(f: NovoFator): { ok: true } | { ok: false; motivos:
   return motivos.length === 0 ? { ok: true } : { ok: false, motivos }
 }
 
-const mesmaChave = (a: { item: string; fornecedor: string | null; apresentacao: string }, b: typeof a) =>
-  a.item === b.item && a.fornecedor === b.fornecedor && a.apresentacao === b.apresentacao
+const mesmaChave = (
+  a: { item: string; fornecedor: string | null; apresentacao: string },
+  b: typeof a,
+) => a.item === b.item && a.fornecedor === b.fornecedor && a.apresentacao === b.apresentacao
 
 /** Mudança de fator = versão nova (maior versão da mesma chave + 1); as anteriores ficam como estão. */
 export function acrescentarVersao(
@@ -107,7 +109,11 @@ export function converter(
       quantidade: entrada.quantidade,
       unidade: entrada.unidadeCompra,
       precoPorUnidadeEstoque: null,
-      pendencias: ['sem fator confirmado: quantidade fica em ' + entrada.unidadeCompra + '; preço não é comparado'],
+      pendencias: [
+        'sem fator confirmado: quantidade fica em ' +
+          entrada.unidadeCompra +
+          '; preço não é comparado',
+      ],
     }
   }
   if (f.unidadeCompra !== entrada.unidadeCompra || f.unidadeEstoque === null) {
@@ -116,7 +122,9 @@ export function converter(
       quantidade: entrada.quantidade,
       unidade: entrada.unidadeCompra,
       precoPorUnidadeEstoque: null,
-      pendencias: ['o fator confirmado é para ' + f.unidadeCompra + ', não para ' + entrada.unidadeCompra],
+      pendencias: [
+        'o fator confirmado é para ' + f.unidadeCompra + ', não para ' + entrada.unidadeCompra,
+      ],
     }
   }
   const preco = entrada.precoPorUnidadeCompra
@@ -124,7 +132,8 @@ export function converter(
     estado: 'convertida',
     quantidade: Math.round(entrada.quantidade * f.fator * 1e6) / 1e6,
     unidade: f.unidadeEstoque,
-    precoPorUnidadeEstoque: preco === null || !Number.isFinite(preco) ? null : Math.round((preco / f.fator) * 1e6) / 1e6,
+    precoPorUnidadeEstoque:
+      preco === null || !Number.isFinite(preco) ? null : Math.round((preco / f.fator) * 1e6) / 1e6,
     fatorUsado: f.fator,
     fatorVersao: f.versao,
   }

@@ -11,7 +11,8 @@ import { exigirAcao, type PerfilAcesso } from './acoes-compras.ts'
 export type DocumentoCompra = 'requisicao' | 'cotacao' | 'recebimento'
 
 export const MENSAGEM_CADASTRAR = 'cadastrar no Omie antes de comprar'
-export const MENSAGEM_CATALOGO_INDISPONIVEL = 'não foi possível conferir o cadastro do Omie agora; tente de novo mais tarde'
+export const MENSAGEM_CATALOGO_INDISPONIVEL =
+  'não foi possível conferir o cadastro do Omie agora; tente de novo mais tarde'
 
 export interface Excecao {
   item: string
@@ -23,7 +24,10 @@ export interface Excecao {
   estado: 'aberta' | 'regularizada'
 }
 
-const norm = (c: string) => String(c ?? '').trim().toUpperCase()
+const norm = (c: string) =>
+  String(c ?? '')
+    .trim()
+    .toUpperCase()
 
 export type AvaliacaoItem =
   | { liberado: true; via: 'catalogo' }
@@ -39,7 +43,11 @@ export function avaliarItem(entrada: {
 }): AvaliacaoItem {
   const item = norm(entrada.item)
   if (entrada.catalogo === null) {
-    return { liberado: false, motivo: 'catalogo_indisponivel', mensagem: MENSAGEM_CATALOGO_INDISPONIVEL }
+    return {
+      liberado: false,
+      motivo: 'catalogo_indisponivel',
+      mensagem: MENSAGEM_CATALOGO_INDISPONIVEL,
+    }
   }
   if (entrada.catalogo.some((c) => norm(c) === item)) return { liberado: true, via: 'catalogo' }
   const excecao = entrada.excecoes.find(
@@ -77,7 +85,10 @@ export function autorizarExcecao(entrada: {
     return { ok: false, http: 422, erro: 'sem_motivo', motivo: 'informe o motivo da exceção' }
   }
   const ja = entrada.existentes.find(
-    (x) => norm(x.item) === norm(entrada.item) && x.documento === entrada.documento && x.documentoId === entrada.documentoId,
+    (x) =>
+      norm(x.item) === norm(entrada.item) &&
+      x.documento === entrada.documento &&
+      x.documentoId === entrada.documentoId,
   )
   if (ja) return { ok: true, excecao: ja, criada: false }
   return {
@@ -99,7 +110,9 @@ export function autorizarExcecao(entrada: {
 export function regularizar(excecoes: Excecao[], catalogo: string[] | null): Excecao[] {
   if (catalogo === null) return excecoes
   const no = new Set(catalogo.map(norm))
-  return excecoes.map((x) => (x.estado === 'aberta' && no.has(norm(x.item)) ? { ...x, estado: 'regularizada' } : x))
+  return excecoes.map((x) =>
+    x.estado === 'aberta' && no.has(norm(x.item)) ? { ...x, estado: 'regularizada' } : x,
+  )
 }
 
 export function contarAbertas(excecoes: Excecao[]): number {

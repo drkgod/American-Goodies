@@ -19,13 +19,23 @@ export default function Paginacao({
   if (paginas <= 1) return null
   return (
     <div className="mt-3 flex items-center gap-2 text-sm">
-      <Button variant="outline" size="sm" disabled={pagina <= 1} onClick={() => onPagina(pagina - 1)}>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={pagina <= 1}
+        onClick={() => onPagina(pagina - 1)}
+      >
         Anterior
       </Button>
       <span className="text-muted-foreground">
         Página {pagina} de {paginas} · {total} linhas
       </span>
-      <Button variant="outline" size="sm" disabled={pagina >= paginas} onClick={() => onPagina(pagina + 1)}>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={pagina >= paginas}
+        onClick={() => onPagina(pagina + 1)}
+      >
         Próxima
       </Button>
     </div>

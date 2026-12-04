@@ -37,7 +37,6 @@ const ROTULO_CONFERENCIA: Record<string, string> = {
   inconclusivo: 'Inconclusivo: nenhuma nova gravação',
 }
 
-
 const EnvioOmie = () => {
   const [dados, setDados] = useState<RespostaFilaOp | null>(null)
   const [erro, setErro] = useState<string | null>(null)
@@ -132,9 +131,7 @@ const EnvioOmie = () => {
           <Card key={i.transacao_id}>
             <CardHeader>
               <CardTitle className="text-base flex items-center justify-between gap-2">
-                <span>
-                  Ordem {i.ordem || i.op_id}
-                </span>
+                <span>Ordem {i.ordem || i.op_id}</span>
                 <Selo estado={i.estado} rotulo={ROTULO_ESTADO[i.estado]} />
               </CardTitle>
             </CardHeader>
@@ -159,14 +156,13 @@ const EnvioOmie = () => {
                   <dd>{i.local}</dd>
                 </div>
               </dl>
-              <p className="text-xs text-muted-foreground">{textoSeguro(i.efeito_no_estoque, '')}</p>
+              <p className="text-xs text-muted-foreground">
+                {textoSeguro(i.efeito_no_estoque, '')}
+              </p>
               {i.autorizada_por && (
                 <p className="text-xs">
                   Autorizada por {i.autorizada_por}
-                  {i.autorizada_em
-                    ? ' em ' + dataEHora(i.autorizada_em)
-                    : ''}
-                  .
+                  {i.autorizada_em ? ' em ' + dataEHora(i.autorizada_em) : ''}.
                 </p>
               )}
               <div className="flex flex-wrap gap-2">
@@ -175,7 +171,9 @@ const EnvioOmie = () => {
                     titulo="Autorizar o envio desta ordem ao Omie?"
                     resumo={`Ordem ${i.ordem || i.op_id}: ${i.quantidade} ${i.unidade} de ${i.produto}, no local ${i.local}. Depois de autorizada, ela pode ser enviada ao Omie.`}
                     rotuloBotao="Autorizar"
-                    onConfirmar={() => agir(i, 'Autorizar', () => autorizarOp(i.transacao_id, i.hash))}
+                    onConfirmar={() =>
+                      agir(i, 'Autorizar', () => autorizarOp(i.transacao_id, i.hash))
+                    }
                   >
                     <Button
                       size="sm"

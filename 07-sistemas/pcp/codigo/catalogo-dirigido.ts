@@ -1,3 +1,14 @@
+/**
+ * Catálogo por consulta dirigida — 4e0fcf1c/5d8793fb (21/10/2026), recorte do executor.
+ *
+ * A listagem geral/produtos do Omie retorna 0 (provado em 20/10 e 21/10) mas os
+ * produtos EXISTEM por ConsultarProduto (HTTP 200, M011001/M043024 provados). Este
+ * contrato dirige a sincronização do catálogo por CÓDIGO: lote de códigos → planos
+ * de consulta paginados com rate-limit amigável; produto encontrado → linha
+ * normalizada (IDs em texto, unidade null preservada, nunca default); não encontrado
+ * → pendência explícita (nunca inventa); replay por código não duplica.
+ */
+
 export interface LinhaCatalogo {
   codigo: string
   descricao: string
@@ -11,6 +22,7 @@ export type ResultadoCodigo =
   | { codigo: string; estado: 'nao_encontrado'; pendencia: string }
   | { codigo: string; estado: 'invalido'; pendencia: string }
 
+/** Normaliza a resposta do ConsultarProduto; nunca inventa unidade/descrição. */
 export function normalizarProduto(
   codigo: string,
   resposta: {
@@ -45,6 +57,7 @@ export function normalizarProduto(
   }
 }
 
+/** Plano de consulta: divide códigos em lotes com pausa (rate-limit Omie 3 req/s). */
 export function planoConsulta(
   codigos: string[],
   porLote = 30,
@@ -66,6 +79,7 @@ export function novoCatalogo(): EstadoCatalogo {
   return { porCodigo: {}, pendencias: [] }
 }
 
+/** Aplica resultados ao catálogo: replay por código é idempotente (sobrescreve igual). */
 export function aplicarResultados(
   e: EstadoCatalogo,
   resultados: ResultadoCodigo[],
@@ -81,6 +95,7 @@ export function aplicarResultados(
   return e
 }
 
+/** Cobertura: quantos do lote estão no catálogo; pendências nunca viram produto. */
 export function cobertura(
   e: EstadoCatalogo,
   codigos: string[],

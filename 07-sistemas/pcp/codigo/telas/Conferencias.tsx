@@ -23,7 +23,14 @@ import {
   lerEstadoProducao,
   registrarConferenciaServidor,
 } from '@/services/pcp-producao'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import Escolha from '@/components/Escolha'
 import Aviso from '@/components/Aviso'
 import Confirmar from '@/components/Confirmar'
@@ -91,7 +98,9 @@ const Conferencias = () => {
   const registrar = async (etapa: EtapaServidor) => {
     const q = Number(quantidade)
     if (quantidade.trim() === '' || !Number.isFinite(q) || q < 0) {
-      setResultado('Digite a quantidade conferida antes de registrar (nada é preenchido por padrão).')
+      setResultado(
+        'Digite a quantidade conferida antes de registrar (nada é preenchido por padrão).',
+      )
       inputQtd.current?.focus()
       return
     }
@@ -113,7 +122,11 @@ const Conferencias = () => {
     const m = mensagemDaConferencia(r.http, r.corpo)
     setResultado(textoSeguro(m.texto, 'Não foi possível registrar. Tente de novo.'))
     if (m.ok) toast.success(textoSeguro(m.texto, 'Conferência registrada.'), { duration: 4000 })
-    else toast.error(textoSeguro(m.texto, 'Não foi possível registrar.'), { duration: Infinity, closeButton: true })
+    else
+      toast.error(textoSeguro(m.texto, 'Não foi possível registrar.'), {
+        duration: Infinity,
+        closeButton: true,
+      })
     if (!m.manterId) tentativaConf.current = null
     if (m.ok) {
       setQuantidade('') // campo limpo: a próxima conferência é digitada, nunca puxada
@@ -146,7 +159,11 @@ const Conferencias = () => {
     const m = mensagemDaAprovacao(r.http, r.corpo)
     setMsgAprov(textoSeguro(m.texto, 'Não foi possível registrar a decisão. Tente de novo.'))
     if (m.ok) toast.success(textoSeguro(m.texto, 'Decisão registrada.'), { duration: 4000 })
-    else toast.error(textoSeguro(m.texto, 'Não foi possível registrar a decisão.'), { duration: Infinity, closeButton: true })
+    else
+      toast.error(textoSeguro(m.texto, 'Não foi possível registrar a decisão.'), {
+        duration: Infinity,
+        closeButton: true,
+      })
     if (!m.manterId) tentativaAprov.current = null
     if (m.recarregar) await carregar()
     setEnviando(false)
@@ -188,17 +205,17 @@ const Conferencias = () => {
       {ordens.length > 0 && (
         <>
           <PainelFiltros>
-          <label className="mb-4 block max-w-md space-y-1 text-sm">
-            <span className="text-muted-foreground">Ordem</span>
-            <Escolha
-              value={opAtual}
-              onChange={setOpId}
-              opcoes={ordens.map((o) => ({
-                valor: o.op_id,
-                rotulo: `${o.op_id} · ${o.produto} · ${o.data}`,
-              }))}
-            />
-          </label>
+            <label className="mb-4 block max-w-md space-y-1 text-sm">
+              <span className="text-muted-foreground">Ordem</span>
+              <Escolha
+                value={opAtual}
+                onChange={setOpId}
+                opcoes={ordens.map((o) => ({
+                  valor: o.op_id,
+                  rotulo: `${o.op_id} · ${o.produto} · ${o.data}`,
+                }))}
+              />
+            </label>
           </PainelFiltros>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -208,39 +225,39 @@ const Conferencias = () => {
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <RodapeFixo>
-                <div className="flex gap-2 max-md:[&>button]:flex-1">
-                  <Button
-                    size="sm"
-                    onClick={() => registrar('recebimento_expedicao')}
-                    disabled={!podeExp || enviando}
-                    className={
-                      fila?.quantidades.recebido_expedicao != null
-                        ? 'bg-success text-success-foreground hover:bg-success/90 border-success'
-                        : undefined
-                    }
-                  >
-                    Conferir expedição
-                    {fila?.quantidades.recebido_expedicao != null
-                      ? `: ${fila.quantidades.recebido_expedicao} UN`
-                      : ''}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => registrar('entrada_camara')}
-                    disabled={!podeCam || enviando}
-                    className={
-                      fila?.quantidades.entrada_camara != null
-                        ? 'bg-success text-success-foreground hover:bg-success/90 border-success'
-                        : undefined
-                    }
-                  >
-                    Conferir câmara
-                    {fila?.quantidades.entrada_camara != null
-                      ? `: ${fila.quantidades.entrada_camara} UN`
-                      : ''}
-                  </Button>
-                </div>
+                  <div className="flex gap-2 max-md:[&>button]:flex-1">
+                    <Button
+                      size="sm"
+                      onClick={() => registrar('recebimento_expedicao')}
+                      disabled={!podeExp || enviando}
+                      className={
+                        fila?.quantidades.recebido_expedicao != null
+                          ? 'bg-success text-success-foreground hover:bg-success/90 border-success'
+                          : undefined
+                      }
+                    >
+                      Conferir expedição
+                      {fila?.quantidades.recebido_expedicao != null
+                        ? `: ${fila.quantidades.recebido_expedicao} UN`
+                        : ''}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => registrar('entrada_camara')}
+                      disabled={!podeCam || enviando}
+                      className={
+                        fila?.quantidades.entrada_camara != null
+                          ? 'bg-success text-success-foreground hover:bg-success/90 border-success'
+                          : undefined
+                      }
+                    >
+                      Conferir câmara
+                      {fila?.quantidades.entrada_camara != null
+                        ? `: ${fila.quantidades.entrada_camara} UN`
+                        : ''}
+                    </Button>
+                  </div>
                 </RodapeFixo>
                 {!podeExp && !podeCam && (
                   <p className="text-xs text-warning" role="note">
@@ -273,9 +290,11 @@ const Conferencias = () => {
                 <CardTitle className="text-base flex items-center justify-between gap-2">
                   <span>Fila de consolidação</span>
                   {fila?.estado === 'revisavel' ? (
-                    <Badge className="bg-success/10 text-success border-success/30">Revisável</Badge>
+                    <Badge className="bg-green-100 text-green-900 border-green-300">
+                      Revisável
+                    </Badge>
                   ) : (
-                    <Badge variant="outline" className="border-warning/30 text-warning">
+                    <Badge variant="outline" className="border-amber-300 text-amber-900">
                       Bloqueada
                     </Badge>
                   )}
@@ -396,8 +415,9 @@ const Conferencias = () => {
                 </Confirmar>
                 {ordemPreparada && (
                   <p className="text-xs text-muted-foreground">
-                    Ordem de conclusão: {rotuloEstado(ordemPreparada.estado)} ({ordemPreparada.quantidade} UN). O
-                    envio ao Omie é outra etapa, em Envio ao Omie.
+                    Ordem de conclusão: {rotuloEstado(ordemPreparada.estado)} (
+                    {ordemPreparada.quantidade} UN). O envio ao Omie é outra etapa, em Envio ao
+                    Omie.
                   </p>
                 )}
                 {msgAprov && (
@@ -421,39 +441,46 @@ const Conferencias = () => {
               )}
               {registros.length > 0 && (
                 <>
-                <div className="space-y-2 md:hidden">
-                  {registros.map((r) => (
-                    <div key={r.registro_id} className="flex items-start justify-between gap-2 rounded-md border p-3">
-                      <div className="min-w-0">
-                        <p className="font-medium">{r.etapa === 'recebimento_expedicao' ? 'Expedição' : 'Câmara'}</p>
-                        <p className="break-words text-xs text-muted-foreground">{r.autor}</p>
-                      </div>
-                      <p className="shrink-0 font-semibold">
-                        {r.quantidade} {r.unidade}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-                <Table className="hidden w-full md:table">
-                  <TableHeader>
-                    <TableRow className="text-left text-muted-foreground">
-                      <TableHead className="pb-2">Etapa</TableHead>
-                      <TableHead className="pb-2">Qtd</TableHead>
-                      <TableHead className="hidden pb-2 lg:table-cell">Autor</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
+                  <div className="space-y-2 md:hidden">
                     {registros.map((r) => (
-                      <TableRow key={r.registro_id}>
-                        <TableCell>{r.etapa === 'recebimento_expedicao' ? 'expedição' : 'câmara'}</TableCell>
-                        <TableCell>
+                      <div
+                        key={r.registro_id}
+                        className="flex items-start justify-between gap-2 rounded-md border p-3"
+                      >
+                        <div className="min-w-0">
+                          <p className="font-medium">
+                            {r.etapa === 'recebimento_expedicao' ? 'Expedição' : 'Câmara'}
+                          </p>
+                          <p className="break-words text-xs text-muted-foreground">{r.autor}</p>
+                        </div>
+                        <p className="shrink-0 font-semibold">
                           {r.quantidade} {r.unidade}
-                        </TableCell>
-                        <TableCell className="hidden text-xs lg:table-cell">{r.autor}</TableCell>
-                      </TableRow>
+                        </p>
+                      </div>
                     ))}
-                  </TableBody>
-                </Table>
+                  </div>
+                  <Table className="hidden w-full md:table">
+                    <TableHeader>
+                      <TableRow className="text-left text-muted-foreground">
+                        <TableHead className="pb-2">Etapa</TableHead>
+                        <TableHead className="pb-2">Qtd</TableHead>
+                        <TableHead className="hidden pb-2 lg:table-cell">Autor</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {registros.map((r) => (
+                        <TableRow key={r.registro_id}>
+                          <TableCell>
+                            {r.etapa === 'recebimento_expedicao' ? 'expedição' : 'câmara'}
+                          </TableCell>
+                          <TableCell>
+                            {r.quantidade} {r.unidade}
+                          </TableCell>
+                          <TableCell className="hidden text-xs lg:table-cell">{r.autor}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
                 </>
               )}
             </CardContent>

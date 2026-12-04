@@ -40,7 +40,9 @@ export interface PerfilAcesso {
   acoes: string[]
 }
 
-export type ResultadoGuarda = { permitido: true } | { permitido: false; http: 403; erro: 'sem_permissao' }
+export type ResultadoGuarda =
+  | { permitido: true }
+  | { permitido: false; http: 403; erro: 'sem_permissao' }
 
 const NEGADO: ResultadoGuarda = { permitido: false, http: 403, erro: 'sem_permissao' }
 
@@ -68,13 +70,22 @@ export interface MatrizAprovada {
 export const MATRIZ_COMPRAS: MatrizAprovada = { aprovadaPeloDono: false, acoesAprovadas: [] }
 
 /** Conta real só recebe ação nova se a matriz estiver aprovada pelo dono e listar a ação. */
-export function contaRealPodeReceber(acao: string, matriz: MatrizAprovada = MATRIZ_COMPRAS): boolean {
+export function contaRealPodeReceber(
+  acao: string,
+  matriz: MatrizAprovada = MATRIZ_COMPRAS,
+): boolean {
   return matriz.aprovadaPeloDono === true && matriz.acoesAprovadas.indexOf(acao) !== -1
 }
 
 /** Ações de compras que uma lista de concessão traria para conta real SEM estar na matriz aprovada. */
-export function concessoesForaDaMatriz(acoes: string[], matriz: MatrizAprovada = MATRIZ_COMPRAS): string[] {
-  return acoes.filter((a) => (ACOES_COMPRAS as readonly string[]).indexOf(a) !== -1 && !contaRealPodeReceber(a, matriz))
+export function concessoesForaDaMatriz(
+  acoes: string[],
+  matriz: MatrizAprovada = MATRIZ_COMPRAS,
+): string[] {
+  return acoes.filter(
+    (a) =>
+      (ACOES_COMPRAS as readonly string[]).indexOf(a) !== -1 && !contaRealPodeReceber(a, matriz),
+  )
 }
 
 /** Perfis de teste (só para prova; nunca viram conta real). */
@@ -89,7 +100,11 @@ export const PERFIS_DE_TESTE: { [nome: string]: PerfilAcesso } = {
     areas: ['compras'],
     acoes: ['consultar_compras', 'aprovar_compra', 'autorizar_excecao_compra'],
   },
-  almoxarifado: { ativo: true, areas: ['compras', 'recebimento'], acoes: ['consultar_compras', 'conferir_recebimento'] },
+  almoxarifado: {
+    ativo: true,
+    areas: ['compras', 'recebimento'],
+    acoes: ['consultar_compras', 'conferir_recebimento'],
+  },
   financeiro: {
     ativo: true,
     areas: ['compras', 'recebimento'],

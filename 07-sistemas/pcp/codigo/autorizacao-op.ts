@@ -64,7 +64,13 @@ export type RespostaAutorizar =
   | { http: 403; erro: 'sem_permissao' }
   | { http: 409; erro: 'estado_nao_autoriza' | 'outra_ordem_autorizada'; motivo: string }
   | { http: 422; erro: 'conteudo_diferente_do_visto'; motivo: string }
-  | { http: 200; transacao: Transacao; chave: ChaveEscrita; autorizadaPor: string; autorizadaEm: string }
+  | {
+      http: 200
+      transacao: Transacao
+      chave: ChaveEscrita
+      autorizadaPor: string
+      autorizadaEm: string
+    }
 
 /**
  * Só quem tem a ação autorizar_escrita_omie (o dono) liga a chave, e só para esta ordem. Uma ordem
@@ -82,10 +88,18 @@ export function autorizarOrdem(entrada: {
   const { transacao: t, payload, hashVisto, chaveAtual, conta } = entrada
   if (!conta.acoes.includes(ACAO_AUTORIZAR)) return { http: 403, erro: 'sem_permissao' }
   if (t.estado !== 'preparada') {
-    return { http: 409, erro: 'estado_nao_autoriza', motivo: 'transação em estado ' + t.estado + ': só preparada pode ser autorizada' }
+    return {
+      http: 409,
+      erro: 'estado_nao_autoriza',
+      motivo: 'transação em estado ' + t.estado + ': só preparada pode ser autorizada',
+    }
   }
   if (chaveAtual.ligada && chaveAtual.escopo !== t.transacao_id) {
-    return { http: 409, erro: 'outra_ordem_autorizada', motivo: 'já existe outra ordem autorizada: uma por vez' }
+    return {
+      http: 409,
+      erro: 'outra_ordem_autorizada',
+      motivo: 'já existe outra ordem autorizada: uma por vez',
+    }
   }
   const hashAtual = hashDoPayload(payload)
   if (hashVisto !== hashAtual || (t.payload_hash !== null && t.payload_hash !== hashAtual)) {
@@ -95,7 +109,11 @@ export function autorizarOrdem(entrada: {
       motivo: 'o conteúdo mudou depois que você conferiu; confira de novo',
     }
   }
-  const autorizada = autorizarPayload(t, { payload_hash: hashAtual, aprovador: conta.usuario }, payloadCanonico(payload))
+  const autorizada = autorizarPayload(
+    t,
+    { payload_hash: hashAtual, aprovador: conta.usuario },
+    payloadCanonico(payload),
+  )
   return {
     http: 200,
     transacao: autorizada,
@@ -117,7 +135,11 @@ export function desautorizarOrdem(entrada: {
   const { transacao: t, chaveAtual, conta } = entrada
   if (!conta.acoes.includes(ACAO_AUTORIZAR)) return { http: 403, erro: 'sem_permissao' }
   if (t.estado !== 'autorizada') {
-    return { http: 409, erro: 'ja_enviada', motivo: 'transação em estado ' + t.estado + ': só autorizada pode ser desfeita' }
+    return {
+      http: 409,
+      erro: 'ja_enviada',
+      motivo: 'transação em estado ' + t.estado + ': só autorizada pode ser desfeita',
+    }
   }
   const chave: ChaveEscrita =
     chaveAtual.escopo === t.transacao_id ? { ligada: false, escopo: null } : chaveAtual
@@ -144,7 +166,12 @@ export type ResultadoConferencia =
 
 export interface Conferencia {
   resultado: ResultadoConferencia
-  checagens: { ordem: boolean | null; quantidade: boolean | null; status: boolean | null; estoque: boolean | null }
+  checagens: {
+    ordem: boolean | null
+    quantidade: boolean | null
+    status: boolean | null
+    estoque: boolean | null
+  }
   detalhes: string[]
   /** Nunca há nova gravação por causa da conferência. */
   novaGravacaoAutorizada: false
@@ -165,23 +192,33 @@ export function conferirDepoisDoEnvio(
     return {
       resultado: 'inconclusivo',
       checagens: { ordem: null, quantidade: null, status: null, estoque: null },
-      detalhes: ['A ordem não foi encontrada na leitura; ausência não prova que não houve efeito. Nenhuma nova gravação.'],
+      detalhes: [
+        'A ordem não foi encontrada na leitura; ausência não prova que não houve efeito. Nenhuma nova gravação.',
+      ],
       novaGravacaoAutorizada: false,
     }
   }
   const quantidade = leitura.quantidade === t.quantidade
   if (!quantidade) {
-    detalhes.push('Quantidade no Omie: ' + String(leitura.quantidade) + '; enviada: ' + t.quantidade + '.')
+    detalhes.push(
+      'Quantidade no Omie: ' + String(leitura.quantidade) + '; enviada: ' + t.quantidade + '.',
+    )
   }
   const status = leitura.concluida === true
   if (!status) {
-    detalhes.push(leitura.concluida === null ? 'O Omie não informou o status da ordem.' : 'A ordem não aparece como concluída no Omie.')
+    detalhes.push(
+      leitura.concluida === null
+        ? 'O Omie não informou o status da ordem.'
+        : 'A ordem não aparece como concluída no Omie.',
+    )
   }
   let est: boolean | null = null
   if (estoque && estoque.antes !== null && estoque.depois !== null) {
     est = Math.abs(estoque.depois - estoque.antes - t.quantidade) < 1e-9
     if (!est) {
-      detalhes.push('Estoque variou ' + (estoque.depois - estoque.antes) + '; esperado ' + t.quantidade + '.')
+      detalhes.push(
+        'Estoque variou ' + (estoque.depois - estoque.antes) + '; esperado ' + t.quantidade + '.',
+      )
     }
   } else {
     detalhes.push('Estoque não comparado: falta a posição de antes do envio.')

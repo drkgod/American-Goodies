@@ -92,7 +92,11 @@ const Index = () => {
             <h2 className="mb-2 text-sm font-medium text-muted-foreground">{grupo}</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {itens.map((i) => (
-                <Link key={i.rota} to={i.rota} className="rounded-md border px-4 py-3 text-sm hover:bg-accent">
+                <Link
+                  key={i.rota}
+                  to={i.rota}
+                  className="rounded-md border px-4 py-3 text-sm hover:bg-accent"
+                >
                   {i.rotulo}
                 </Link>
               ))}

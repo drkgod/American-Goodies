@@ -43,7 +43,8 @@ export function situacaoPublicar(p: ParametrosAprovados | null | undefined): Sit
   const recursos: Record<string, Recurso> = {}
   for (const r of p.recursos) {
     const dias = r.dias_producao
-    if (!r.unidade || !(r.capacidade_fracao > 0) || !Array.isArray(dias) || dias.length === 0) return negar
+    if (!r.unidade || !(r.capacidade_fracao > 0) || !Array.isArray(dias) || dias.length === 0)
+      return negar
     recursos[r.nome] = {
       nome: r.nome,
       unidade: r.unidade,
@@ -53,7 +54,11 @@ export function situacaoPublicar(p: ParametrosAprovados | null | undefined): Sit
   }
   return {
     pode: true,
-    parametros: { capacidade_padrao: cap, lote_multiplo: p.lote_multiplo, horizonte_dias: p.horizonte_dias },
+    parametros: {
+      capacidade_padrao: cap,
+      lote_multiplo: p.lote_multiplo,
+      horizonte_dias: p.horizonte_dias,
+    },
     recursos,
   }
 }
@@ -69,21 +74,39 @@ export function calendarioDosParametros(p: ParametrosAprovados, inicio: string):
   for (let i = 0; i < n; i++) {
     const data = somaDias(inicio, i)
     const ds = diaDaSemana(data)
-    const recursos = p.recursos.filter((r) => (r.dias_producao ?? []).includes(ds)).map((r) => r.nome)
+    const recursos = p.recursos
+      .filter((r) => (r.dias_producao ?? []).includes(ds))
+      .map((r) => r.nome)
     dias.push({ data, recursos, exclusivo: false })
   }
   return { dias, banner: 'demonstracao' }
 }
 
 /** Resposta do servidor à publicação, em texto provisório (a SPEC-4-004 centraliza os textos). */
-export function mensagemDaPublicacao(http: number, corpo: { versao?: number; erro?: string; versao_atual?: number } | null): {
-  ok: boolean
-  recarregar: boolean
-  texto: string
-} {
-  if (http === 200) return { ok: true, recarregar: true, texto: 'Programação publicada: versão ' + (corpo?.versao ?? '') + '.' }
+export function mensagemDaPublicacao(
+  http: number,
+  corpo: { versao?: number; erro?: string; versao_atual?: number } | null,
+): { ok: boolean; recarregar: boolean; texto: string } {
+  if (http === 200)
+    return {
+      ok: true,
+      recarregar: true,
+      texto: 'Programação publicada: versão ' + (corpo?.versao ?? '') + '.',
+    }
   if (http === 409)
-    return { ok: false, recarregar: true, texto: 'Outra pessoa publicou antes: a versão ' + (corpo?.versao_atual ?? '') + ' foi carregada. Confira e publique de novo.' }
-  if (http === 422) return { ok: false, recarregar: false, texto: 'A programação tem linha inválida: corrija e publique de novo.' }
+    return {
+      ok: false,
+      recarregar: true,
+      texto:
+        'Outra pessoa publicou antes: a versão ' +
+        (corpo?.versao_atual ?? '') +
+        ' foi carregada. Confira e publique de novo.',
+    }
+  if (http === 422)
+    return {
+      ok: false,
+      recarregar: false,
+      texto: 'A programação tem linha inválida: corrija e publique de novo.',
+    }
   return { ok: false, recarregar: false, texto: 'Você não tem acesso para publicar a programação.' }
 }

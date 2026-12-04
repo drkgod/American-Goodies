@@ -1,3 +1,16 @@
+/**
+ * Importação 90 dias — SPEC-2-001 CA-D4 (task e6aa4afa), recorte do executor.
+ *
+ * Atualização atômica dos recursos vendas_90d / producao_90d / compras_a_receber
+ * sobre pcp_lotes/pcp_dados (lease/geração): janela D-89..D inclusive, chave =
+ * aplicativo+recurso+documento+linha, replay sem duplicação, página falha preserva
+ * o lote anterior com aviso e lote incompleto não ativa, geração ≤ ativa recusada,
+ * produto/local em texto, unidade null nunca vira UN. Restante a receber (compras):
+ * nunca negativo nem acima do pedido; desconhecido bloqueia (nunca 0); cancelado/
+ * fora do horizonte não elegíveis. Uso real só após mapa REAL aprovado pelo PCP
+ * (contratos-fase-2.md) e cadastro Omie 4e0fcf1c — fixtures não aprovam regra.
+ */
+
 export interface LinhaImportada {
   documento_id: string
   linha_id: string
@@ -10,6 +23,7 @@ export interface LinhaImportada {
   referencia: string | null
 }
 
+/** Janela D-89..D inclusive (datas ISO yyyy-mm-dd). */
 export function janela90(dataRef: string): { de: string; ate: string } {
   const d = new Date(dataRef + 'T00:00:00Z')
   const de = new Date(d.getTime() - 89 * 86400000)
@@ -27,6 +41,7 @@ export function chaveLinha(
 
 export type Normalizada = { ok: true; linha: LinhaImportada } | { ok: false; motivo: string }
 
+/** Normalização da borda: IDs em texto, unidade null preservada, quantidade finita ≥ 0. */
 export function normalizarLinha(b: {
   documento_id: string
   linha_id: string
@@ -76,6 +91,7 @@ export function novoEstado(recurso: string): EstadoImportacao {
   return { recurso, geracaoAtiva: null, geracoes: {} }
 }
 
+/** Página na geração: replay por chave não duplica; data fora da janela é excluída. */
 export function registrarPagina(
   e: EstadoImportacao,
   geracao: number,
@@ -127,6 +143,7 @@ export type ResultadoAtivacao =
   | { ativado: true; geracaoAtiva: number }
   | { ativado: false; motivo: string; loteAnteriorPermanece: true; aviso?: string }
 
+/** Ativação atômica: só com todas as páginas ok; falha preserva o lote anterior com aviso. */
 export function ativarLote(
   e: EstadoImportacao,
   geracao: number,
@@ -160,6 +177,8 @@ export function ativarLote(
   e.geracaoAtiva = geracao
   return { ativado: true, geracaoAtiva: geracao }
 }
+
+// ---- Restante a receber (compras_a_receber) ----
 
 export interface LinhaCompra {
   pedido_id: string
@@ -198,6 +217,7 @@ export interface ResultadoCompras {
   bloqueios: string[]
 }
 
+/** Restante = pedida − recebida; replay por pedido+linha; desconhecido bloqueia (nunca 0). */
 export function restanteReceber(linhas: LinhaCompra[], mapa: MapaCompras): ResultadoCompras {
   const vistos = new Set<string>()
   const resultado: SaldoCompra[] = []

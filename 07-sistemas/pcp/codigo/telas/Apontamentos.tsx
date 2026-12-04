@@ -29,7 +29,14 @@ import {
   registrarApontamentoServidor,
   type EstadoProducao,
 } from '@/services/pcp-producao'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import Escolha from '@/components/Escolha'
 import Aviso from '@/components/Aviso'
 import Paginacao, { fatiar } from '@/components/Paginacao'
@@ -104,7 +111,11 @@ const Apontamentos = () => {
     const m = mensagemDoApontamento(r.http, r.corpo)
     setResultado(textoSeguro(m.texto, 'Não foi possível registrar. Tente de novo.'))
     if (m.ok) toast.success(textoSeguro(m.texto, 'Apontamento registrado.'), { duration: 4000 })
-    else toast.error(textoSeguro(m.texto, 'Não foi possível registrar.'), { duration: Infinity, closeButton: true })
+    else
+      toast.error(textoSeguro(m.texto, 'Não foi possível registrar.'), {
+        duration: Infinity,
+        closeButton: true,
+      })
     if (!m.manterId) tentativa.current = null
     if (m.recarregar) await carregar()
     setEnviando(false)
@@ -219,27 +230,27 @@ const Apontamentos = () => {
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <PainelFiltros>
-              <div className="grid grid-cols-2 gap-2">
-                <label className="space-y-1">
-                  <span className="text-muted-foreground">Ordem</span>
-                  <Escolha
-                    value={opAtual}
-                    onChange={setOpId}
-                    opcoes={ordens.map((o) => ({
-                      valor: o.op_id,
-                      rotulo: `${o.op_id} · ${o.produto} · ${o.data}`,
-                    }))}
-                  />
-                </label>
-                <label className="space-y-1">
-                  <span className="text-muted-foreground">Ponto</span>
-                  <Escolha
-                    value={pontoAtual}
-                    onChange={setPonto}
-                    opcoes={pontos.map((p) => ({ valor: p, rotulo: p }))}
-                  />
-                </label>
-              </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="space-y-1">
+                    <span className="text-muted-foreground">Ordem</span>
+                    <Escolha
+                      value={opAtual}
+                      onChange={setOpId}
+                      opcoes={ordens.map((o) => ({
+                        valor: o.op_id,
+                        rotulo: `${o.op_id} · ${o.produto} · ${o.data}`,
+                      }))}
+                    />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="text-muted-foreground">Ponto</span>
+                    <Escolha
+                      value={pontoAtual}
+                      onChange={setPonto}
+                      opcoes={pontos.map((p) => ({ valor: p, rotulo: p }))}
+                    />
+                  </label>
+                </div>
               </PainelFiltros>
               <div className="flex flex-wrap gap-1">
                 {TIPOS.map((t) => (
@@ -279,7 +290,9 @@ const Apontamentos = () => {
               </label>
               {(tipo === 'realizado' || Number(quantidade) === 0) && (
                 <label className="block space-y-1">
-                  <span className="text-muted-foreground">Motivo (obrigatório para realizado 0)</span>
+                  <span className="text-muted-foreground">
+                    Motivo (obrigatório para realizado 0)
+                  </span>
                   <Input
                     value={motivo}
                     onChange={(e) => setMotivo(e.target.value)}
@@ -359,87 +372,89 @@ const Apontamentos = () => {
             )}
             {eventos.length > 0 && (
               <>
-              <div className="space-y-2 md:hidden">
-                {fatiar(eventos, paginaEv).map((e) => (
-                  <div
-                    key={e.evento_id}
-                    className={`rounded-md border p-3 ${retificados.has(e.evento_id) ? 'opacity-60' : ''}`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="break-words font-medium">{e.item}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {e.tipo} · {e.ponto}
-                          {e.retifica ? ' · retificação' : ''}
-                          {retificados.has(e.evento_id) ? ' · retificado' : ''}
+                <div className="space-y-2 md:hidden">
+                  {fatiar(eventos, paginaEv).map((e) => (
+                    <div
+                      key={e.evento_id}
+                      className={`rounded-md border p-3 ${retificados.has(e.evento_id) ? 'opacity-60' : ''}`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="break-words font-medium">{e.item}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {e.tipo} · {e.ponto}
+                            {e.retifica ? ' · retificação' : ''}
+                            {retificados.has(e.evento_id) ? ' · retificado' : ''}
+                          </p>
+                        </div>
+                        <p className="shrink-0 font-semibold">
+                          {e.quantidade} {e.unidade}
                         </p>
                       </div>
-                      <p className="shrink-0 font-semibold">
-                        {e.quantidade} {e.unidade}
-                      </p>
+                      {!retificados.has(e.evento_id) && pontos.includes(e.ponto) && (
+                        <Button
+                          variant="outline"
+                          className="mt-2 w-full"
+                          disabled={enviando}
+                          onClick={() => retificar(e)}
+                        >
+                          Retificar
+                        </Button>
+                      )}
                     </div>
-                    {!retificados.has(e.evento_id) && pontos.includes(e.ponto) && (
-                      <Button
-                        variant="outline"
-                        className="mt-2 w-full"
-                        disabled={enviando}
-                        onClick={() => retificar(e)}
-                      >
-                        Retificar
-                      </Button>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <Table className="hidden w-full md:table">
-                <TableHeader>
-                  <TableRow className="text-left text-muted-foreground">
-                    <TableHead className="pb-2">Tipo</TableHead>
-                    <TableHead className="pb-2">Item</TableHead>
-                    <TableHead className="pb-2">Qtd</TableHead>
-                    <TableHead className="pb-2">Ponto</TableHead>
-                    <TableHead className="hidden pb-2 lg:table-cell">Autor</TableHead>
-                    <TableHead className="pb-2"></TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {fatiar(eventos, paginaEv).map((e) => (
-                    <TableRow
-                      key={e.evento_id}
-                      className={retificados.has(e.evento_id) ? 'opacity-60' : ''}
-                    >
-                      <TableCell>
-                        {e.tipo}
-                        {e.retifica && (
-                          <span className="ml-1 text-xs text-muted-foreground">(retificação)</span>
-                        )}
-                        {retificados.has(e.evento_id) && (
-                          <span className="ml-1 text-xs text-muted-foreground">(retificado)</span>
-                        )}
-                      </TableCell>
-                      <TableCell>{e.item}</TableCell>
-                      <TableCell>
-                        {e.quantidade} {e.unidade}
-                      </TableCell>
-                      <TableCell>{e.ponto}</TableCell>
-                      <TableCell className="hidden text-xs lg:table-cell">{e.autor}</TableCell>
-                      <TableCell>
-                        {!retificados.has(e.evento_id) && pontos.includes(e.ponto) && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            disabled={enviando}
-                            onClick={() => retificar(e)}
-                          >
-                            Retificar
-                          </Button>
-                        )}
-                      </TableCell>
-                    </TableRow>
                   ))}
-                </TableBody>
-              </Table>
-              <Paginacao total={eventos.length} pagina={paginaEv} onPagina={setPaginaEv} />
+                </div>
+                <Table className="hidden w-full md:table">
+                  <TableHeader>
+                    <TableRow className="text-left text-muted-foreground">
+                      <TableHead className="pb-2">Tipo</TableHead>
+                      <TableHead className="pb-2">Item</TableHead>
+                      <TableHead className="pb-2">Qtd</TableHead>
+                      <TableHead className="pb-2">Ponto</TableHead>
+                      <TableHead className="hidden pb-2 lg:table-cell">Autor</TableHead>
+                      <TableHead className="pb-2"></TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {fatiar(eventos, paginaEv).map((e) => (
+                      <TableRow
+                        key={e.evento_id}
+                        className={retificados.has(e.evento_id) ? 'opacity-60' : ''}
+                      >
+                        <TableCell>
+                          {e.tipo}
+                          {e.retifica && (
+                            <span className="ml-1 text-xs text-muted-foreground">
+                              (retificação)
+                            </span>
+                          )}
+                          {retificados.has(e.evento_id) && (
+                            <span className="ml-1 text-xs text-muted-foreground">(retificado)</span>
+                          )}
+                        </TableCell>
+                        <TableCell>{e.item}</TableCell>
+                        <TableCell>
+                          {e.quantidade} {e.unidade}
+                        </TableCell>
+                        <TableCell>{e.ponto}</TableCell>
+                        <TableCell className="hidden text-xs lg:table-cell">{e.autor}</TableCell>
+                        <TableCell>
+                          {!retificados.has(e.evento_id) && pontos.includes(e.ponto) && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              disabled={enviando}
+                              onClick={() => retificar(e)}
+                            >
+                              Retificar
+                            </Button>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+                <Paginacao total={eventos.length} pagina={paginaEv} onPagina={setPaginaEv} />
               </>
             )}
           </CardContent>

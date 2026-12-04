@@ -13,7 +13,14 @@ import {
   salvarParcelas,
   type RespostaRecebimentos,
 } from '@/services/pcp-compras'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import Aviso from '@/components/Aviso'
 import { data as formatarData, moeda } from '@/lib/pcp/formato'
@@ -25,7 +32,9 @@ const textoDoErro = (e: any): string => {
   if (Array.isArray(d?.motivos))
     return textoSeguro(d.motivos.join('; '), 'Confira os campos destacados.')
   if (d?.motivo) return textoSeguro(d.motivo, 'Confira os campos destacados.')
-  return e?.status ? mensagemDeErro(e) : 'Não foi possível concluir agora. Tente de novo em instantes.'
+  return e?.status
+    ? mensagemDeErro(e)
+    : 'Não foi possível concluir agora. Tente de novo em instantes.'
 }
 
 const Recebimentos = () => {
@@ -106,9 +115,7 @@ const Recebimentos = () => {
         O almoxarifado registra o que chegou e liga cada linha aos pedidos aprovados.
       </p>
       <ComoFunciona>
-        <p>
-          A soma das ligações precisa bater com a linha. Falta e sobra aparecem na tela.
-        </p>
+        <p>A soma das ligações precisa bater com a linha. Falta e sobra aparecem na tela.</p>
         <p>
           Nada aqui ajusta o estoque, classifica a nota ou lança no financeiro: isso continua no
           Omie, com as pessoas.
@@ -177,42 +184,42 @@ const Recebimentos = () => {
               />
             </div>
             <RodapeFixo>
-            <Button
-              size="sm"
-              disabled={
-                !rec.chave.trim() ||
-                !rec.fornecedor.trim() ||
-                !rec.data ||
-                !rec.item.trim() ||
-                !rec.quantidade
-              }
-              onClick={() =>
-                agir(
-                  () =>
-                    registrarRecebimento({
-                      chave: rec.chave,
-                      fornecedor: rec.fornecedor,
-                      data: rec.data,
-                      linhas: [
-                        {
-                          item: rec.item,
-                          quantidade_estoque: Number(rec.quantidade),
-                          ligacoes: lerLigacoes(rec.ligacoes),
-                        },
-                      ],
-                    }),
-                  (r) =>
-                    r.criado
-                      ? 'Recebimento registrado.' +
-                        (r.avisos_ja_paga?.length
-                          ? ' ' + textoSeguro(r.avisos_ja_paga.join(' '), '')
-                          : '')
-                      : 'Esse recebimento já estava registrado.',
-                )
-              }
-            >
-              Registrar recebimento
-            </Button>
+              <Button
+                size="sm"
+                disabled={
+                  !rec.chave.trim() ||
+                  !rec.fornecedor.trim() ||
+                  !rec.data ||
+                  !rec.item.trim() ||
+                  !rec.quantidade
+                }
+                onClick={() =>
+                  agir(
+                    () =>
+                      registrarRecebimento({
+                        chave: rec.chave,
+                        fornecedor: rec.fornecedor,
+                        data: rec.data,
+                        linhas: [
+                          {
+                            item: rec.item,
+                            quantidade_estoque: Number(rec.quantidade),
+                            ligacoes: lerLigacoes(rec.ligacoes),
+                          },
+                        ],
+                      }),
+                    (r) =>
+                      r.criado
+                        ? 'Recebimento registrado.' +
+                          (r.avisos_ja_paga?.length
+                            ? ' ' + textoSeguro(r.avisos_ja_paga.join(' '), '')
+                            : '')
+                        : 'Esse recebimento já estava registrado.',
+                  )
+                }
+              >
+                Registrar recebimento
+              </Button>
             </RodapeFixo>
           </CardContent>
         </Card>
@@ -232,8 +239,7 @@ const Recebimentos = () => {
                   {r.chave} — {r.fornecedor}
                 </span>
                 <span className="text-sm font-normal text-muted-foreground">
-                  {formatarData(r.data)} · por{' '}
-                  {r.registrado_por}
+                  {formatarData(r.data)} · por {r.registrado_por}
                 </span>
               </CardTitle>
             </CardHeader>
@@ -373,7 +379,9 @@ const Recebimentos = () => {
                     <p className="font-medium">
                       Pedido {p.pedido} · parcela {p.numero}
                     </p>
-                    <p className="text-xs text-muted-foreground">Vence em {formatarData(p.vencimento)}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Vence em {formatarData(p.vencimento)}
+                    </p>
                   </div>
                   <p className="shrink-0 font-semibold">{moeda(p.valor)}</p>
                 </div>
@@ -398,9 +406,7 @@ const Recebimentos = () => {
                 <TableRow key={p.pedido + p.numero} className="border-b">
                   <TableCell className="py-2 pr-3 font-mono">{p.pedido}</TableCell>
                   <TableCell className="py-2 pr-3">{p.numero}</TableCell>
-                  <TableCell className="py-2 pr-3">
-                    {formatarData(p.vencimento)}
-                  </TableCell>
+                  <TableCell className="py-2 pr-3">{formatarData(p.vencimento)}</TableCell>
                   <TableCell className="py-2 pr-3">{moeda(p.valor)}</TableCell>
                   <TableCell className="py-2">
                     {p.pago_antecipado ? (

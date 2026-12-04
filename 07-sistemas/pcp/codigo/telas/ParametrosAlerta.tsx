@@ -45,7 +45,9 @@ const ParametrosAlerta = () => {
         setItens(r.vigente?.parametros?.itens ?? [])
         setGrav(r.vigente?.parametros?.gravidade ?? {})
       })
-      .catch((e: any) => setErro(e?.status === 403 ? mensagemDeErro(e) : 'Não foi possível carregar agora.'))
+      .catch((e: any) =>
+        setErro(e?.status === 403 ? mensagemDeErro(e) : 'Não foi possível carregar agora.'),
+      )
   useEffect(() => {
     carregar()
   }, [])
@@ -97,8 +99,8 @@ const ParametrosAlerta = () => {
       </p>
       <ComoFunciona>
         <p>
-          O parâmetro do produto vale mais que o da família, campo a campo. Campo vazio é lacuna:
-          o alerta daquele item não é calculado e nenhum valor padrão é usado.
+          O parâmetro do produto vale mais que o da família, campo a campo. Campo vazio é lacuna: o
+          alerta daquele item não é calculado e nenhum valor padrão é usado.
         </p>
         <p>
           A linha de família <span className="font-mono">*</span> guarda os parâmetros gerais, como
@@ -264,7 +266,8 @@ const ParametrosAlerta = () => {
               {dados.lacunas.length === 0 && <div>Nenhuma lacuna na última rodada.</div>}
               {dados.lacunas.map((l) => (
                 <div key={`${l.regra}|${l.item}|${l.campo}`}>
-                  <span className="font-mono">{l.item}</span> — {textoSeguro(l.motivo, 'sem informação')}
+                  <span className="font-mono">{l.item}</span> —{' '}
+                  {textoSeguro(l.motivo, 'sem informação')}
                 </div>
               ))}
             </CardContent>

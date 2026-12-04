@@ -35,8 +35,20 @@ export function novoEventoId(): string {
 }
 
 /** Assinatura do formulário: a mesma tentativa reaproveita o identificador até dar certo. */
-export function assinaturaDoFormulario(opId: string, ponto: string, f: FormularioApontamento): string {
-  return JSON.stringify([opId, ponto, f.tipo, f.item.trim(), f.quantidade, f.unidade.trim(), f.motivo.trim()])
+export function assinaturaDoFormulario(
+  opId: string,
+  ponto: string,
+  f: FormularioApontamento,
+): string {
+  return JSON.stringify([
+    opId,
+    ponto,
+    f.tipo,
+    f.item.trim(),
+    f.quantidade,
+    f.unidade.trim(),
+    f.motivo.trim(),
+  ])
 }
 
 /** Confere o formulário antes de enviar (a rota confere de novo; esta é só a primeira linha). */
@@ -67,7 +79,12 @@ export interface MensagemApontamento {
 /** Mensagens provisórias; falta de acesso nunca dá pista do que faltou. */
 export function mensagemDoApontamento(http: number, corpo: any): MensagemApontamento {
   if (http === 200 && corpo?.estado === 'replay')
-    return { ok: true, texto: 'Esse apontamento já estava registrado. Nada foi duplicado.', recarregar: true, manterId: false }
+    return {
+      ok: true,
+      texto: 'Esse apontamento já estava registrado. Nada foi duplicado.',
+      recarregar: true,
+      manterId: false,
+    }
   if (http === 200)
     return {
       ok: true,
@@ -78,7 +95,12 @@ export function mensagemDoApontamento(http: number, corpo: any): MensagemApontam
       manterId: false,
     }
   if (http === 401 || http === 403)
-    return { ok: false, texto: 'Você não tem acesso a essa ação.', recarregar: false, manterId: false }
+    return {
+      ok: false,
+      texto: 'Você não tem acesso a essa ação.',
+      recarregar: false,
+      manterId: false,
+    }
   if (http === 409 && corpo?.erro === 'ordem_em_envio')
     return {
       ok: false,
@@ -89,7 +111,8 @@ export function mensagemDoApontamento(http: number, corpo: any): MensagemApontam
   if (http === 409)
     return {
       ok: false,
-      texto: 'Esse identificador já foi usado com outro conteúdo. Recarregue a tela e registre de novo.',
+      texto:
+        'Esse identificador já foi usado com outro conteúdo. Recarregue a tela e registre de novo.',
       recarregar: true,
       manterId: false,
     }
@@ -98,7 +121,8 @@ export function mensagemDoApontamento(http: number, corpo: any): MensagemApontam
       ordem_inexistente: 'Essa ordem não está na programação publicada.',
       tipo_invalido: 'Tipo de apontamento inválido.',
       item_obrigatorio: 'Informe o item.',
-      quantidade_invalida: 'A quantidade precisa ser maior que zero (realizado aceita zero com motivo).',
+      quantidade_invalida:
+        'A quantidade precisa ser maior que zero (realizado aceita zero com motivo).',
       motivo_obrigatorio: 'Informe o motivo.',
       unidade_desconhecida: 'Informe a unidade.',
       original_inexistente: 'O evento a retificar não existe nessa ordem.',

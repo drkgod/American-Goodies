@@ -100,7 +100,9 @@ const Cartao = ({
       <div className="flex flex-wrap items-center gap-2">
         <Selo estado={a.estado} rotulo={ESTADO[a.estado]} />
         {a.gravidade === 'critico' ? (
-          <Badge className="bg-destructive/10 text-destructive border-destructive/30">crítico</Badge>
+          <Badge className="bg-destructive/10 text-destructive border-destructive/30">
+            crítico
+          </Badge>
         ) : (
           <Badge className="bg-warning/10 text-warning border-warning/30">atenção</Badge>
         )}
@@ -119,14 +121,13 @@ const Cartao = ({
         ))}
       </div>
       <div className="text-xs text-muted-foreground">
-        Dado de {dataEHora(a.dado_em)} · aberto em{' '}
-        {dataEHora(a.aberto_em)} · atualizado {a.atualizacoes}{' '}
-        {a.atualizacoes === 1 ? 'vez' : 'vezes'} · parâmetros v{a.versao_parametros}
+        Dado de {dataEHora(a.dado_em)} · aberto em {dataEHora(a.aberto_em)} · atualizado{' '}
+        {a.atualizacoes} {a.atualizacoes === 1 ? 'vez' : 'vezes'} · parâmetros v
+        {a.versao_parametros}
       </div>
       {a.estado === 'tratado' && (
         <div className="text-xs">
-          Tratado por {a.tratado_por} em{' '}
-          {a.tratado_em ? dataEHora(a.tratado_em) : ''}:{' '}
+          Tratado por {a.tratado_por} em {a.tratado_em ? dataEHora(a.tratado_em) : ''}:{' '}
           {a.acao?.replace(/_/g, ' ')}
           {a.acao_texto ? ` — ${a.acao_texto}` : ''}
         </div>
@@ -247,8 +248,8 @@ const Alertas = () => {
       </p>
       <ComoFunciona>
         <p>
-          O sistema só registra: não compra, não reprograma, não publica ordem, não muda parâmetro
-          e não gera ação financeira.
+          O sistema só registra: não compra, não reprograma, não publica ordem, não muda parâmetro e
+          não gera ação financeira.
         </p>
         <p>
           A mesma situação atualiza o alerta aberto. Se ela voltar depois de tratada, nasce um
@@ -299,11 +300,7 @@ const Alertas = () => {
           {erro}
         </Aviso>
       )}
-      {aviso && (
-        <Aviso nivel="atencao">
-          {aviso}
-        </Aviso>
-      )}
+      {aviso && <Aviso nivel="atencao">{aviso}</Aviso>}
       {rodada && (
         <div className="mb-4 rounded-md border px-4 py-3 text-sm" role="status">
           {rodada.executou
@@ -350,7 +347,8 @@ const Alertas = () => {
           <CardContent className="text-sm space-y-1">
             {dados.lacunas.map((l) => (
               <div key={`${l.regra}|${l.item}|${l.campo}`}>
-                <span className="font-mono">{l.item}</span> — {textoSeguro(l.motivo, 'sem informação')}
+                <span className="font-mono">{l.item}</span> —{' '}
+                {textoSeguro(l.motivo, 'sem informação')}
               </div>
             ))}
           </CardContent>

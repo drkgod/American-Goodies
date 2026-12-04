@@ -1,6 +1,16 @@
+/**
+ * Borda de leitura dos 90 dias reais — SPEC-3-001, CA-3-03.
+ *
+ * Converte o registro cru do Omie (campos mapeados e provados em 20–21/10 em
+ * 07-sistemas/pcp/contratos-fase-2.md) nas linhas que a importação construída na fase 2
+ * (importacao-90d.ts e pedidos-firmes.ts) já consome. Nada é inventado: campo que não veio fica
+ * null ou fora do mapa e bloqueia o item (nunca zero); unidade vazia fica null; status que o mapa
+ * aprovado em 21/10 não conhece fica vazio e bloqueia. Nenhuma chamada ao Omie nasce aqui.
+ */
 import type { LinhaPedido } from './pedidos-firmes.ts'
 import type { LinhaCompra } from './importacao-90d.ts'
 
+/** "dd/mm/aaaa" do Omie → "aaaa-mm-dd"; qualquer outra coisa vira null (nunca data presumida). */
 export function dataOmieParaIso(valor: unknown): string | null {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(valor ?? '').trim())
   if (!m) return null
@@ -26,6 +36,11 @@ function unidadeOuNull(v: unknown): string | null {
   return u === '' ? null : u
 }
 
+/**
+ * Status do pedido de venda pelos sinalizadores de infoCadastro. Só devolve nomes do mapa
+ * aprovado (faturado, autorizado, cancelado, denegado, devolvido); devolução parcial e a falta de
+ * qualquer sinalizador ficam fora do mapa (vazio ou 'devolvido_parcial') e bloqueiam o item.
+ */
 export function statusPedidoVenda(info: { [k: string]: unknown } | null | undefined): string {
   const i = info ?? {}
   const sim = (k: string) => texto(i[k]).toUpperCase() === 'S'
@@ -47,7 +62,15 @@ export interface PedidoVendaOmie {
   }[]
 }
 
-export function linhasDoPedidoVenda(p: PedidoVendaOmie): { linhas: LinhaPedido[]; descartadas: string[] } {
+/**
+ * Pedido de venda → linhas do mapa de pedidos firmes. Identidade = codigo_pedido + item
+ * (codigo_item_integracao, ou codigo_item quando a integração não grava referência).
+ * quantidade_atendida é 0: o pedido não informa o que já saiu por linha; o firme é a quantidade pedida.
+ */
+export function linhasDoPedidoVenda(p: PedidoVendaOmie): {
+  linhas: LinhaPedido[]
+  descartadas: string[]
+} {
   const pedido = texto(p.cabecalho?.codigo_pedido)
   const status = statusPedidoVenda(p.infoCadastro)
   const dataFat = dataOmieParaIso(p.infoCadastro?.dFat)
@@ -87,7 +110,14 @@ export interface PedidoCompraOmie {
   }[]
 }
 
-export function linhasDoPedidoCompra(p: PedidoCompraOmie): { linhas: LinhaCompra[]; descartadas: string[] } {
+/**
+ * Pedido de compra → linhas de compras a receber. Recebida ausente é desconhecida, não zero: a linha
+ * é descartada e listada (o restante não pode ser presumido). Status vem da etapa do pedido.
+ */
+export function linhasDoPedidoCompra(p: PedidoCompraOmie): {
+  linhas: LinhaCompra[]
+  descartadas: string[]
+} {
   const cab = p.cabecalho_consulta ?? {}
   const pedido = texto(cab.nCodPed)
   const etapa = texto(cab.cEtapa)

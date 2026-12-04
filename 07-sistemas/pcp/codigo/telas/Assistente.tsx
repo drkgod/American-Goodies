@@ -47,8 +47,8 @@ const Assistente = () => {
       </p>
       <ComoFunciona>
         <p>
-          O assistente só consulta: não compra, não aprova, não libera, não publica e não envia
-          nada ao Omie.
+          O assistente só consulta: não compra, não aprova, não libera, não publica e não envia nada
+          ao Omie.
         </p>
         <p>
           Toda resposta traz a fonte, o período, a hora da atualização e os limites. Cada pergunta
@@ -83,15 +83,15 @@ const Assistente = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm space-y-2">
-              {t.resposta === 'permissao' && (
-                <div>{mensagemDeErro({ status: 403 })}</div>
-              )}
+              {t.resposta === 'permissao' && <div>{mensagemDeErro({ status: 403 })}</div>}
               {t.resposta === 'erro' && (
                 <div>Não foi possível consultar agora. As telas seguem funcionando.</div>
               )}
               {typeof t.resposta === 'object' && (
                 <>
-                  <div>{textoSeguro(t.resposta.texto, 'Não encontrei uma resposta para isso.')}</div>
+                  <div>
+                    {textoSeguro(t.resposta.texto, 'Não encontrei uma resposta para isso.')}
+                  </div>
                   {t.resposta.tipo === 'acao_recusada' && (
                     <div className="text-xs text-warning">Tela indicada: {t.resposta.tela}</div>
                   )}
@@ -107,9 +107,7 @@ const Assistente = () => {
                       {t.resposta.fontes.map((f) => (
                         <div key={f.nome}>
                           Fonte: {f.nome} · período: {f.periodo} · atualizado em{' '}
-                          {f.atualizadoEm
-                            ? dataEHora(f.atualizadoEm)
-                            : 'sem registro'}
+                          {f.atualizadoEm ? dataEHora(f.atualizadoEm) : 'sem registro'}
                         </div>
                       ))}
                       {t.resposta.limites.map((l) => (

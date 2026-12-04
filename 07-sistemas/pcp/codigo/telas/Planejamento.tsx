@@ -18,7 +18,14 @@ import {
   publicarProgramacaoServidor,
   type EstadoProducao,
 } from '@/services/pcp-producao'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import Escolha from '@/components/Escolha'
 import Aviso from '@/components/Aviso'
 import { toast } from 'sonner'
@@ -116,7 +123,11 @@ const Planejamento = () => {
     const m = mensagemDaPublicacao(r.http, r.corpo)
     setResultado(textoSeguro(m.texto, 'Não foi possível publicar. Tente de novo.'))
     if (m.ok) toast.success(textoSeguro(m.texto, 'Programação publicada.'), { duration: 4000 })
-    else toast.error(textoSeguro(m.texto, 'Não foi possível publicar.'), { duration: Infinity, closeButton: true })
+    else
+      toast.error(textoSeguro(m.texto, 'Não foi possível publicar.'), {
+        duration: Infinity,
+        closeButton: true,
+      })
     if (m.ok) setLinhas([])
     if (m.recarregar) await carregar()
     setPublicando(false)

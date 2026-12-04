@@ -82,7 +82,9 @@ export function salvarComplemento(entrada: {
         email: String(c.email ?? '').trim(),
       })),
       prazoEntregaDias: prazo,
-      observacao: String(entrada.observacao ?? '').trim().slice(0, 500),
+      observacao: String(entrada.observacao ?? '')
+        .trim()
+        .slice(0, 500),
       versao: (entrada.anterior?.versao ?? 0) + 1,
       alteradoPor: entrada.usuario,
       alteradoEm: entrada.agora.toISOString(),

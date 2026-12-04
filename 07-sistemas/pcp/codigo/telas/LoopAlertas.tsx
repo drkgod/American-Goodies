@@ -89,8 +89,8 @@ const LoopAlertas = () => {
           aplicável”, nunca 100%.
         </p>
         <p>
-          O acompanhamento só mede, lembra e registra o veredito do validador: não trata alerta,
-          não compra e não reprograma.
+          O acompanhamento só mede, lembra e registra o veredito do validador: não trata alerta, não
+          compra e não reprograma.
         </p>
       </ComoFunciona>
       {erro && (

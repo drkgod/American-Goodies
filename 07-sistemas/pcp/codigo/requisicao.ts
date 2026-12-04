@@ -12,7 +12,13 @@ import { exigirAcao, type PerfilAcesso } from './acoes-compras.ts'
 import { avaliarItem, type Excecao } from './bloqueio-item.ts'
 import { converter, fatorVigente, type Fator } from './conversao.ts'
 
-export type EstadoRequisicao = 'rascunho' | 'em_cotacao' | 'em_aprovacao' | 'aprovada' | 'recusada' | 'cancelada'
+export type EstadoRequisicao =
+  | 'rascunho'
+  | 'em_cotacao'
+  | 'em_aprovacao'
+  | 'aprovada'
+  | 'recusada'
+  | 'cancelada'
 export const FORNECEDOR_A_DEFINIR = 'a definir'
 
 export interface ItemRequisicao {
@@ -60,7 +66,12 @@ export interface NecessidadeCompra {
 }
 
 export type ResultadoCriacao =
-  | { ok: true; requisicoes: Requisicao[]; jaExistiam: number; bloqueados: { item: string; mensagem: string }[] }
+  | {
+      ok: true
+      requisicoes: Requisicao[]
+      jaExistiam: number
+      bloqueados: { item: string; mensagem: string }[]
+    }
   | { ok: false; http: 403; erro: 'sem_permissao' }
   | { ok: false; http: 422; erro: 'dados_invalidos'; motivos: string[] }
 
@@ -76,7 +87,8 @@ export function criarRequisicoes(entrada: {
   agora: Date
   novoId: () => string
 }): ResultadoCriacao {
-  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido) return { ok: false, http: 403, erro: 'sem_permissao' }
+  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido)
+    return { ok: false, http: 403, erro: 'sem_permissao' }
   const motivos: string[] = []
   const bloqueados: { item: string; mensagem: string }[] = []
   const jaVistas = new Set(entrada.existentes.flatMap((r) => r.origem))
@@ -99,13 +111,22 @@ export function criarRequisicoes(entrada: {
       jaExistiam++
       continue
     }
-    const aval = avaliarItem({ item: n.item, catalogo: entrada.catalogo, documento: 'requisicao', documentoId: n.origem, excecoes: entrada.excecoes })
+    const aval = avaliarItem({
+      item: n.item,
+      catalogo: entrada.catalogo,
+      documento: 'requisicao',
+      documentoId: n.origem,
+      excecoes: entrada.excecoes,
+    })
     if (!aval.liberado) {
       bloqueados.push({ item: n.item, mensagem: aval.mensagem })
       continue
     }
-    const fornecedor = n.fornecedor && n.fornecedor.trim() ? n.fornecedor.trim() : FORNECEDOR_A_DEFINIR
-    const f = n.apresentacao ? fatorVigente(entrada.fatores, n.item.trim().toUpperCase(), n.fornecedor, n.apresentacao) : null
+    const fornecedor =
+      n.fornecedor && n.fornecedor.trim() ? n.fornecedor.trim() : FORNECEDOR_A_DEFINIR
+    const f = n.apresentacao
+      ? fatorVigente(entrada.fatores, n.item.trim().toUpperCase(), n.fornecedor, n.apresentacao)
+      : null
     const usaFator = f !== null && f.unidadeEstoque !== null && f.unidadeCompra === n.unidadeCompra
     const item: ItemRequisicao = {
       item: n.item.trim().toUpperCase(),
@@ -114,13 +135,20 @@ export function criarRequisicoes(entrada: {
       unidadeEstoque: n.unidadeEstoque,
       apresentacao: n.apresentacao ?? null,
       unidadeCompra: n.unidadeCompra ?? null,
-      quantidadeCompra: usaFator ? Math.round((n.quantidadeEstoque / (f as Fator).fator) * 1e6) / 1e6 : null,
+      quantidadeCompra: usaFator
+        ? Math.round((n.quantidadeEstoque / (f as Fator).fator) * 1e6) / 1e6
+        : null,
       fatorUsado: usaFator ? (f as Fator).fator : null,
       fatorVersao: usaFator ? (f as Fator).versao : null,
       pendencias: usaFator ? [] : ['sem fator confirmado: quantidade só na unidade de estoque'],
     }
     // mesma emergência e mesma data de necessidade ficam na mesma requisição do fornecedor
-    const chave = fornecedor + '|' + n.dataNecessaria + '|' + (n.emergencial ? 'E:' + n.motivoEmergencia!.trim() : 'N')
+    const chave =
+      fornecedor +
+      '|' +
+      n.dataNecessaria +
+      '|' +
+      (n.emergencial ? 'E:' + n.motivoEmergencia!.trim() : 'N')
     let r = novas.get(chave)
     if (!r) {
       r = {
@@ -177,10 +205,22 @@ export function compararComHistorico(
   toleranciaPercentual: number | null,
 ): ComparacaoCotacao {
   if (precoPorUnidadeEstoque === null) {
-    return { comparavel: false, ultimoPreco, diferencaPercentual: null, acimaDaTolerancia: false, mensagem: 'sem fator confirmado: preço não é comparado' }
+    return {
+      comparavel: false,
+      ultimoPreco,
+      diferencaPercentual: null,
+      acimaDaTolerancia: false,
+      mensagem: 'sem fator confirmado: preço não é comparado',
+    }
   }
   if (ultimoPreco === null || ultimoPreco <= 0) {
-    return { comparavel: false, ultimoPreco: null, diferencaPercentual: null, acimaDaTolerancia: false, mensagem: 'sem histórico para comparar' }
+    return {
+      comparavel: false,
+      ultimoPreco: null,
+      diferencaPercentual: null,
+      acimaDaTolerancia: false,
+      mensagem: 'sem histórico para comparar',
+    }
   }
   const dif = Math.round(((precoPorUnidadeEstoque - ultimoPreco) / ultimoPreco) * 1e4) / 100
   const acima = toleranciaPercentual !== null && dif > toleranciaPercentual
@@ -189,7 +229,12 @@ export function compararComHistorico(
     ultimoPreco,
     diferencaPercentual: dif,
     acimaDaTolerancia: acima,
-    mensagem: toleranciaPercentual === null ? 'tolerância não cadastrada: mostra só a diferença' : acima ? 'acima da tolerância de ' + toleranciaPercentual + '%' : 'dentro da tolerância',
+    mensagem:
+      toleranciaPercentual === null
+        ? 'tolerância não cadastrada: mostra só a diferença'
+        : acima
+          ? 'acima da tolerância de ' + toleranciaPercentual + '%'
+          : 'dentro da tolerância',
   }
 }
 
@@ -210,18 +255,29 @@ export function registrarCotacao(entrada: {
   fatores: Fator[]
   novoId: () => string
 }): ResultadoCotacao {
-  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido) return { ok: false, http: 403, erro: 'sem_permissao' }
+  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido)
+    return { ok: false, http: 403, erro: 'sem_permissao' }
   const r = entrada.requisicao
-  if (r.estado !== 'rascunho' && r.estado !== 'em_cotacao') return { ok: false, http: 409, erro: 'estado_nao_permite' }
+  if (r.estado !== 'rascunho' && r.estado !== 'em_cotacao')
+    return { ok: false, http: 409, erro: 'estado_nao_permite' }
   const it = r.itens.find((i) => i.item === entrada.item.trim().toUpperCase())
   const motivos: string[] = []
   if (!it) motivos.push('item não está na requisição')
-  if (!Number.isFinite(entrada.preco) || entrada.preco <= 0) motivos.push('preço precisa ser maior que zero')
-  if (!Number.isInteger(entrada.prazoDias) || entrada.prazoDias < 0 || entrada.prazoDias > 365) motivos.push('prazo de entrega: inteiro de 0 a 365 dias')
+  if (!Number.isFinite(entrada.preco) || entrada.preco <= 0)
+    motivos.push('preço precisa ser maior que zero')
+  if (!Number.isInteger(entrada.prazoDias) || entrada.prazoDias < 0 || entrada.prazoDias > 365)
+    motivos.push('prazo de entrega: inteiro de 0 a 365 dias')
   if (motivos.length > 0 || !it) return { ok: false, http: 422, erro: 'dados_invalidos', motivos }
   const uc = it.unidadeCompra ?? it.unidadeEstoque
   const conv = it.apresentacao
-    ? converter(entrada.fatores, { item: it.item, fornecedor: it.fornecedor, apresentacao: it.apresentacao, unidadeCompra: uc, quantidade: 1, precoPorUnidadeCompra: entrada.preco })
+    ? converter(entrada.fatores, {
+        item: it.item,
+        fornecedor: it.fornecedor,
+        apresentacao: it.apresentacao,
+        unidadeCompra: uc,
+        quantidade: 1,
+        precoPorUnidadeCompra: entrada.preco,
+      })
     : null
   return {
     ok: true,
@@ -232,7 +288,12 @@ export function registrarCotacao(entrada: {
       fornecedor: r.fornecedor,
       precoPorUnidadeCompra: entrada.preco,
       unidadeCompra: uc,
-      precoPorUnidadeEstoque: conv && conv.estado === 'convertida' ? conv.precoPorUnidadeEstoque : uc === it.unidadeEstoque ? entrada.preco : null,
+      precoPorUnidadeEstoque:
+        conv && conv.estado === 'convertida'
+          ? conv.precoPorUnidadeEstoque
+          : uc === it.unidadeEstoque
+            ? entrada.preco
+            : null,
       prazoDias: entrada.prazoDias,
       condicaoPagamento: String(entrada.condicaoPagamento ?? '').trim(),
       validade: entrada.validade ?? null,
@@ -268,7 +329,8 @@ export function valorDaRequisicao(r: Requisicao, cotacoes: Cotacao[]): number | 
   for (const it of r.itens) {
     const c = cotacoes.find((x) => x.requisicaoId === r.id && x.item === it.item && x.escolhida)
     if (!c) return null
-    const q = it.quantidadeCompra ?? (c.unidadeCompra === it.unidadeEstoque ? it.quantidadeEstoque : null)
+    const q =
+      it.quantidadeCompra ?? (c.unidadeCompra === it.unidadeEstoque ? it.quantidadeEstoque : null)
     if (q === null) return null
     total += q * c.precoPorUnidadeCompra
   }
@@ -281,10 +343,22 @@ export function conteudoParaHash(r: Requisicao, cotacoes: Cotacao[]): string {
     fornecedor: r.fornecedor,
     data: r.dataNecessaria,
     emergencial: r.emergencial,
-    itens: r.itens.map((i) => ({ item: i.item, q: i.quantidadeEstoque, qc: i.quantidadeCompra, f: i.fatorUsado })).sort((a, b) => (a.item < b.item ? -1 : 1)),
+    itens: r.itens
+      .map((i) => ({
+        item: i.item,
+        q: i.quantidadeEstoque,
+        qc: i.quantidadeCompra,
+        f: i.fatorUsado,
+      }))
+      .sort((a, b) => (a.item < b.item ? -1 : 1)),
     cotacoes: cotacoes
       .filter((c) => c.requisicaoId === r.id && c.escolhida)
-      .map((c) => ({ item: c.item, p: c.precoPorUnidadeCompra, u: c.unidadeCompra, prazo: c.prazoDias }))
+      .map((c) => ({
+        item: c.item,
+        p: c.precoPorUnidadeCompra,
+        u: c.unidadeCompra,
+        prazo: c.prazoDias,
+      }))
       .sort((a, b) => (a.item < b.item ? -1 : 1)),
   })
 }
@@ -295,7 +369,14 @@ export type ResultadoDecisao =
   | { ok: false; http: 409; erro: 'estado_nao_permite' | 'conteudo_mudou' }
   | { ok: false; http: 422; erro: 'sem_cotacao_escolhida' | 'sem_motivo' }
   | { ok: false; http: 423; erro: 'alcada_nao_cadastrada'; motivo: string }
-  | { ok: false; http: 403; erro: 'acima_da_alcada'; valor: number; limite: number; proximaAlcada: string | null }
+  | {
+      ok: false
+      http: 403
+      erro: 'acima_da_alcada'
+      valor: number
+      limite: number
+      proximaAlcada: string | null
+    }
 
 export function decidirCompra(entrada: {
   perfil: PerfilAcesso | null
@@ -307,22 +388,38 @@ export function decidirCompra(entrada: {
   motivo?: string
   agora: Date
 }): ResultadoDecisao {
-  if (!exigirAcao(entrada.perfil, 'aprovar_compra').permitido) return { ok: false, http: 403, erro: 'sem_permissao' }
+  if (!exigirAcao(entrada.perfil, 'aprovar_compra').permitido)
+    return { ok: false, http: 403, erro: 'sem_permissao' }
   const r = entrada.requisicao
   if (r.estado !== 'em_aprovacao') return { ok: false, http: 409, erro: 'estado_nao_permite' }
   const motivo = String(entrada.motivo ?? '').trim()
-  if (entrada.decisao === 'recusada' && motivo.length < 3) return { ok: false, http: 422, erro: 'sem_motivo' }
+  if (entrada.decisao === 'recusada' && motivo.length < 3)
+    return { ok: false, http: 422, erro: 'sem_motivo' }
   const valor = valorDaRequisicao(r, entrada.cotacoes)
   if (valor === null) return { ok: false, http: 422, erro: 'sem_cotacao_escolhida' }
   let alcadaUsada: number | null = null
   if (entrada.decisao === 'aprovada') {
     if (entrada.alcadas.length === 0) {
-      return { ok: false, http: 423, erro: 'alcada_nao_cadastrada', motivo: 'alçada não cadastrada: a aprovação real fica parada' }
+      return {
+        ok: false,
+        http: 423,
+        erro: 'alcada_nao_cadastrada',
+        motivo: 'alçada não cadastrada: a aprovação real fica parada',
+      }
     }
     const minha = entrada.alcadas.find((a) => a.aprovador === entrada.aprovador)
     if (!minha || valor > minha.limite) {
-      const maior = [...entrada.alcadas].filter((a) => a.limite >= valor).sort((a, b) => a.limite - b.limite)[0]
-      return { ok: false, http: 403, erro: 'acima_da_alcada', valor, limite: minha?.limite ?? 0, proximaAlcada: maior ? maior.aprovador : null }
+      const maior = [...entrada.alcadas]
+        .filter((a) => a.limite >= valor)
+        .sort((a, b) => a.limite - b.limite)[0]
+      return {
+        ok: false,
+        http: 403,
+        erro: 'acima_da_alcada',
+        valor,
+        limite: minha?.limite ?? 0,
+        proximaAlcada: maior ? maior.aprovador : null,
+      }
     }
     alcadaUsada = minha.limite
   }
@@ -337,7 +434,11 @@ export function decidirCompra(entrada: {
     hash: conteudoParaHash(r, entrada.cotacoes),
     valida: true,
   }
-  return { ok: true, aprovacao, requisicao: { ...r, estado: entrada.decisao, versao: r.versao + 1 } }
+  return {
+    ok: true,
+    aprovacao,
+    requisicao: { ...r, estado: entrada.decisao, versao: r.versao + 1 },
+  }
 }
 
 /** Se o conteúdo atual não bate com o hash aprovado, a aprovação é invalidada e a requisição volta para aprovação. */
@@ -346,15 +447,33 @@ export function reavaliarAprovacao(
   cotacoes: Cotacao[],
   aprovacao: Aprovacao,
 ): { requisicao: Requisicao; aprovacao: Aprovacao; invalidada: boolean } {
-  if (r.estado !== 'aprovada' || !aprovacao.valida || aprovacao.hash === conteudoParaHash(r, cotacoes)) {
+  if (
+    r.estado !== 'aprovada' ||
+    !aprovacao.valida ||
+    aprovacao.hash === conteudoParaHash(r, cotacoes)
+  ) {
     return { requisicao: r, aprovacao, invalidada: false }
   }
-  return { requisicao: { ...r, estado: 'em_aprovacao', versao: r.versao + 1 }, aprovacao: { ...aprovacao, valida: false }, invalidada: true }
+  return {
+    requisicao: { ...r, estado: 'em_aprovacao', versao: r.versao + 1 },
+    aprovacao: { ...aprovacao, valida: false },
+    invalidada: true,
+  }
 }
 
 /** RN-06: só requisição aprovada, com aprovação válida e conteúdo igual ao aprovado, pode virar pedido (SPEC-3-006). */
-export function podeVirarPedido(r: Requisicao, cotacoes: Cotacao[], aprovacao: Aprovacao | null): boolean {
-  return r.estado === 'aprovada' && !!aprovacao && aprovacao.valida && aprovacao.decisao === 'aprovada' && aprovacao.hash === conteudoParaHash(r, cotacoes)
+export function podeVirarPedido(
+  r: Requisicao,
+  cotacoes: Cotacao[],
+  aprovacao: Aprovacao | null,
+): boolean {
+  return (
+    r.estado === 'aprovada' &&
+    !!aprovacao &&
+    aprovacao.valida &&
+    aprovacao.decisao === 'aprovada' &&
+    aprovacao.hash === conteudoParaHash(r, cotacoes)
+  )
 }
 
 export type ResultadoEdicao =
@@ -371,11 +490,15 @@ export function alterarQuantidade(entrada: {
   item: string
   quantidadeEstoque: number
 }): ResultadoEdicao {
-  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido) return { ok: false, http: 403, erro: 'sem_permissao' }
+  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido)
+    return { ok: false, http: 403, erro: 'sem_permissao' }
   const r = entrada.requisicao
-  if (!Number.isFinite(entrada.quantidadeEstoque) || entrada.quantidadeEstoque <= 0) return { ok: false, http: 422, erro: 'quantidade_invalida' }
-  if (r.versao !== entrada.versaoEsperada) return { ok: false, http: 409, erro: 'conflito_de_versao' }
-  if (r.estado === 'cancelada' || r.estado === 'recusada') return { ok: false, http: 409, erro: 'estado_nao_permite' }
+  if (!Number.isFinite(entrada.quantidadeEstoque) || entrada.quantidadeEstoque <= 0)
+    return { ok: false, http: 422, erro: 'quantidade_invalida' }
+  if (r.versao !== entrada.versaoEsperada)
+    return { ok: false, http: 409, erro: 'conflito_de_versao' }
+  if (r.estado === 'cancelada' || r.estado === 'recusada')
+    return { ok: false, http: 409, erro: 'estado_nao_permite' }
   return {
     ok: true,
     requisicao: {
@@ -383,7 +506,13 @@ export function alterarQuantidade(entrada: {
       versao: r.versao + 1,
       itens: r.itens.map((i) =>
         i.item === entrada.item.trim().toUpperCase()
-          ? { ...i, quantidadeEstoque: entrada.quantidadeEstoque, quantidadeCompra: i.fatorUsado ? Math.round((entrada.quantidadeEstoque / i.fatorUsado) * 1e6) / 1e6 : null }
+          ? {
+              ...i,
+              quantidadeEstoque: entrada.quantidadeEstoque,
+              quantidadeCompra: i.fatorUsado
+                ? Math.round((entrada.quantidadeEstoque / i.fatorUsado) * 1e6) / 1e6
+                : null,
+            }
           : i,
       ),
     },
@@ -396,8 +525,11 @@ export function enviarParaAprovacao(
   r: Requisicao,
   cotacoes: Cotacao[],
 ): { ok: true; requisicao: Requisicao } | { ok: false; http: 403 | 409 | 422; erro: string } {
-  if (!exigirAcao(perfil, 'editar_requisicao').permitido) return { ok: false, http: 403, erro: 'sem_permissao' }
-  if (r.estado !== 'rascunho' && r.estado !== 'em_cotacao') return { ok: false, http: 409, erro: 'estado_nao_permite' }
-  if (valorDaRequisicao(r, cotacoes) === null) return { ok: false, http: 422, erro: 'sem_cotacao_escolhida' }
+  if (!exigirAcao(perfil, 'editar_requisicao').permitido)
+    return { ok: false, http: 403, erro: 'sem_permissao' }
+  if (r.estado !== 'rascunho' && r.estado !== 'em_cotacao')
+    return { ok: false, http: 409, erro: 'estado_nao_permite' }
+  if (valorDaRequisicao(r, cotacoes) === null)
+    return { ok: false, http: 422, erro: 'sem_cotacao_escolhida' }
   return { ok: true, requisicao: { ...r, estado: 'em_aprovacao', versao: r.versao + 1 } }
 }

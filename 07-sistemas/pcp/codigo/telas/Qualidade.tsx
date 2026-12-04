@@ -12,7 +12,14 @@ import {
 } from '@/lib/pcp/qualidade'
 import { ROTULO_ORIGEM } from '@/lib/pcp/faltantes'
 import { obterFaltantes, type RespostaFaltantes } from '@/services/pcp-faltantes'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import Aviso from '@/components/Aviso'
 
@@ -128,8 +135,8 @@ const Qualidade = () => {
       </p>
       <ComoFunciona>
         <p>
-          Nada é presumido: dado desconhecido aparece como “desconhecido”. Um cálculo fica
-          bloqueado quando falta a unidade oficial, a ficha técnica ou histórico suficiente.
+          Nada é presumido: dado desconhecido aparece como “desconhecido”. Um cálculo fica bloqueado
+          quando falta a unidade oficial, a ficha técnica ou histórico suficiente.
         </p>
       </ComoFunciona>
 
@@ -200,7 +207,8 @@ const Qualidade = () => {
                       className={`rounded-md border px-3 py-2 text-xs ${COR_BLOQUEIO[b]}`}
                       role="alert"
                     >
-                      <strong>{ROTULO_BLOQUEIO_CURTO[b]}:</strong> {textoSeguro(rotuloBloqueio(b), 'Falta um dado oficial.')}
+                      <strong>{ROTULO_BLOQUEIO_CURTO[b]}:</strong>{' '}
+                      {textoSeguro(rotuloBloqueio(b), 'Falta um dado oficial.')}
                     </div>
                   ))}
                 </div>
@@ -224,8 +232,8 @@ const Qualidade = () => {
               {cookie.canceladas} canceladas + {cookie.devolucoes} devoluções vinculadas.
             </p>
             <p className="text-xs text-muted-foreground">
-              Cada evento entra uma única vez (repetição não duplica); eventos fora do horizonte
-              são excluídos ({cookie.eventos_fora_do_horizonte} nesta demonstração).
+              Cada evento entra uma única vez (repetição não duplica); eventos fora do horizonte são
+              excluídos ({cookie.eventos_fora_do_horizonte} nesta demonstração).
             </p>
           </CardContent>
         </Card>

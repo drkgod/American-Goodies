@@ -10,7 +10,14 @@ import {
   obterHistorico,
   type RespostaHistorico,
 } from '@/services/pcp-compras'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import Aviso from '@/components/Aviso'
 import Selo from '@/components/Selo'
@@ -83,9 +90,7 @@ const HistoricoPrecos = () => {
           Os preços vêm dos pedidos de compra do Omie. Frete, serviço e N-D ficam fora do histórico
           do insumo, mas aparecem no documento.
         </p>
-        <p>
-          Sem fator confirmado o preço fica na unidade de compra e fora da comparação.
-        </p>
+        <p>Sem fator confirmado o preço fica na unidade de compra e fora da comparação.</p>
       </ComoFunciona>
       {erro && (
         <Aviso nivel="bloqueio" topo>

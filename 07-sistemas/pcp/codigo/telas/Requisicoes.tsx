@@ -50,14 +50,20 @@ const textoDoErro = (e: any): string => {
   if (d?.erro === 'sem_motivo') return 'Informe o motivo da recusa.'
   if (d?.erro === 'escrita_desligada') return mensagemDeErro({ status: 423 })
   if (d?.erro === 'pedido_diferente')
-    return 'Pedido diferente da compra: ' + textoSeguro((d.diferencas ?? []).join('; '), 'confira os itens')
-  if (d?.erro === 'pedido_nao_lido') return textoSeguro(d.motivo, 'O pedido ainda não foi lido no Omie.')
+    return (
+      'Pedido diferente da compra: ' +
+      textoSeguro((d.diferencas ?? []).join('; '), 'confira os itens')
+    )
+  if (d?.erro === 'pedido_nao_lido')
+    return textoSeguro(d.motivo, 'O pedido ainda não foi lido no Omie.')
   if (d?.erro === 'compra_nao_aprovada')
     return 'Só compra aprovada e sem alteração depois da aprovação.'
   if (d?.erro === 'ja_ligada') return 'Esta compra já está ligada a um pedido.'
   if (d?.erro === 'pedido_ja_ligado') return 'Este pedido já está ligado a outra compra.'
   if (d?.erro === 'payload_invalido') return textoSeguro(d.motivo, 'Confira os campos destacados.')
-  return e?.status ? mensagemDeErro(e) : 'Não foi possível concluir agora. Tente de novo em instantes.'
+  return e?.status
+    ? mensagemDeErro(e)
+    : 'Não foi possível concluir agora. Tente de novo em instantes.'
 }
 
 const Requisicoes = () => {
@@ -294,7 +300,9 @@ const Requisicoes = () => {
                               <Badge
                                 variant="outline"
                                 className={
-                                  c.acima_da_tolerancia ? 'border-destructive/30 text-destructive' : ''
+                                  c.acima_da_tolerancia
+                                    ? 'border-destructive/30 text-destructive'
+                                    : ''
                                 }
                               >
                                 {c.diferenca_percentual > 0 ? '+' : ''}

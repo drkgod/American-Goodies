@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Busca de chave e senha (CA-4-35) sem achados na cópia de 11/11 e no espelho; cópia dos arquivos do servidor completada, com a origem em `07-sistemas/pcp/codigo/LEIA-ME.md`. Critério continua aberto.
+
 - Tela de Usuários passa a oferecer as áreas Planejamento e parâmetros, Apontar produção e Conferir expedição (migration 0056, Skip v0.0.260, publicado). Nenhum acesso concedido.
 
 - Largura medida no ar com o usuário de teste (CA-4-26): corrigidos o Painel no celular e um botão de Sugestões no tablet (Skip v0.0.259, publicado). Medição parcial.

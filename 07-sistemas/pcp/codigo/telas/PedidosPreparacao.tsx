@@ -46,7 +46,9 @@ const msgErro = (e: any) =>
 const linhaLegivel = (x: any): string =>
   typeof x === 'object' && x !== null
     ? Object.entries(x)
-        .map(([k, v]) => `${String(k).replace(/_/g, ' ')}: ${typeof v === 'object' ? '…' : String(v)}`)
+        .map(
+          ([k, v]) => `${String(k).replace(/_/g, ' ')}: ${typeof v === 'object' ? '…' : String(v)}`,
+        )
         .join(' · ')
     : String(x)
 
@@ -250,15 +252,18 @@ const Linha = ({
               )
             }
           >
-            <Button size="sm" className="max-md:sticky max-md:bottom-2 max-md:z-10 max-md:h-12 max-md:w-full">
+            <Button
+              size="sm"
+              className="max-md:sticky max-md:bottom-2 max-md:z-10 max-md:h-12 max-md:w-full"
+            >
               Liberar para faturar
             </Button>
           </Confirmar>
         )}
         {p.liberacao && (
           <div className="text-xs text-muted-foreground">
-            Liberado por {p.liberacao.por} em {dataEHora(p.liberacao.em)}. A
-            nota fiscal é emitida por uma pessoa no Omie.
+            Liberado por {p.liberacao.por} em {dataEHora(p.liberacao.em)}. A nota fiscal é emitida
+            por uma pessoa no Omie.
           </div>
         )}
         {p.estado === 'liberado' && p.para_lancar.length > 0 && (
@@ -312,12 +317,10 @@ const PedidosPreparacao = () => {
         Cada pedido com unidade, tabela, origem, frete e volumes, marcado como apto ou bloqueado.
       </p>
       <ComoFunciona>
+        <p>O frete é escolhido pedido a pedido e os volumes são os contados pela expedição.</p>
         <p>
-          O frete é escolhido pedido a pedido e os volumes são os contados pela expedição.
-        </p>
-        <p>
-          Nada é alterado no Omie sem a chave ligada pelo dono; a nota fiscal continua sendo
-          emitida por uma pessoa.
+          Nada é alterado no Omie sem a chave ligada pelo dono; a nota fiscal continua sendo emitida
+          por uma pessoa.
         </p>
       </ComoFunciona>
       {erro && (
@@ -325,11 +328,7 @@ const PedidosPreparacao = () => {
           {erro}
         </Aviso>
       )}
-      {aviso && (
-        <Aviso nivel="atencao">
-          {aviso}
-        </Aviso>
-      )}
+      {aviso && <Aviso nivel="atencao">{aviso}</Aviso>}
       {!erro && !dados && <Skeleton className="h-24 w-full" aria-label="Carregando" />}
       {dados && !dados.disponivel && (
         <Card>
@@ -345,9 +344,7 @@ const PedidosPreparacao = () => {
             {dados.totais?.bloqueados} bloqueados · {dados.totais?.duplicatas_a_revisar} possíveis
             duplicatas a revisar · {dados.totais?.sem_unidade} sem unidade ·{' '}
             {dados.totais?.nomes_a_revisar} nomes de canal a revisar.{' '}
-            {dados.ultimo_sucesso
-              ? `Última leitura: ${dataEHora(dados.ultimo_sucesso)}.`
-              : ''}
+            {dados.ultimo_sucesso ? `Última leitura: ${dataEHora(dados.ultimo_sucesso)}.` : ''}
             {dados.omie_lote === false
               ? ' Pedidos do Omie ainda sem leitura ativa: só os manuais aparecem.'
               : ''}

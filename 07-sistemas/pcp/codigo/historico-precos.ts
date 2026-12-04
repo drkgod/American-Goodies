@@ -54,7 +54,8 @@ export function classificarLinha(l: LinhaPreco): Classificacao {
 export function precoDaLinha(l: LinhaPreco): number | null {
   const ok = (n: number | null): n is number => n !== null && Number.isFinite(n) && n > 0
   if (ok(l.preco_unitario)) return l.preco_unitario
-  if (ok(l.valor_total) && ok(l.quantidade)) return Math.round((l.valor_total / l.quantidade) * 1e6) / 1e6
+  if (ok(l.valor_total) && ok(l.quantidade))
+    return Math.round((l.valor_total / l.quantidade) * 1e6) / 1e6
   return null
 }
 
@@ -82,7 +83,10 @@ export interface Historico {
   pendencias: { semPreco: number; semFator: number; aClassificar: number }
 }
 
-const norm = (c: string) => String(c ?? '').trim().toUpperCase()
+const norm = (c: string) =>
+  String(c ?? '')
+    .trim()
+    .toUpperCase()
 
 /** Fator da linha: unidade de compra = unidade de estoque → 1; senão o vigente (fornecedor vale mais que o geral). */
 function fatorDaLinha(
@@ -139,13 +143,25 @@ export function montarHistorico(
     }
     if (preco === null) {
       pend.semPreco++
-      registros.push({ ...base, unidade: l.unidade_compra, preco: null, fator: null, estado: l.cancelado ? 'cancelado' : 'preco_pendente' })
+      registros.push({
+        ...base,
+        unidade: l.unidade_compra,
+        preco: null,
+        fator: null,
+        estado: l.cancelado ? 'cancelado' : 'preco_pendente',
+      })
       continue
     }
     const f = fatorDaLinha(fatores, l, unidadePorItem[norm(l.produto_id)] ?? null)
     if (f === null) {
       if (!l.cancelado) pend.semFator++
-      registros.push({ ...base, unidade: l.unidade_compra, preco, fator: null, estado: l.cancelado ? 'cancelado' : 'sem_fator' })
+      registros.push({
+        ...base,
+        unidade: l.unidade_compra,
+        preco,
+        fator: null,
+        estado: l.cancelado ? 'cancelado' : 'sem_fator',
+      })
       continue
     }
     registros.push({
@@ -196,7 +212,10 @@ export function resumoDoInsumo(
   }
   const nomes = [...new Set(dentro.map((r) => r.fornecedor))]
   return {
-    porFornecedor: nomes.map((f) => ({ fornecedor: f, ...agrupar(dentro.filter((r) => r.fornecedor === f)) })),
+    porFornecedor: nomes.map((f) => ({
+      fornecedor: f,
+      ...agrupar(dentro.filter((r) => r.fornecedor === f)),
+    })),
     geral: dentro.length ? agrupar(dentro) : null,
   }
 }
@@ -213,13 +232,17 @@ export function classificarPorCompras(entrada: {
   chave: string
   classificacao: string
 }): ResultadoClassificacao {
-  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido) return { ok: false, http: 403, erro: 'sem_permissao' }
+  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido)
+    return { ok: false, http: 403, erro: 'sem_permissao' }
   if (!CLASSIFICACOES_DE_COMPRAS.includes(entrada.classificacao as Classificacao)) {
     return { ok: false, http: 422, erro: 'classificacao_invalida' }
   }
   const l = entrada.linhas.find((x) => chaveDaLinha(x) === entrada.chave)
   if (!l) return { ok: false, http: 422, erro: 'linha_inexistente' }
-  return { ok: true, linha: { ...l, classificacao_compras: entrada.classificacao as Classificacao } }
+  return {
+    ok: true,
+    linha: { ...l, classificacao_compras: entrada.classificacao as Classificacao },
+  }
 }
 
 /**
@@ -230,7 +253,10 @@ export function mesclarLeitura(guardadas: LinhaPreco[], lidas: LinhaPreco[]): Li
   const mapa = new Map(guardadas.map((l) => [chaveDaLinha(l), l]))
   for (const n of lidas) {
     const antiga = mapa.get(chaveDaLinha(n))
-    mapa.set(chaveDaLinha(n), { ...n, classificacao_compras: antiga?.classificacao_compras ?? n.classificacao_compras })
+    mapa.set(chaveDaLinha(n), {
+      ...n,
+      classificacao_compras: antiga?.classificacao_compras ?? n.classificacao_compras,
+    })
   }
   return [...mapa.values()]
 }
@@ -263,7 +289,10 @@ const num = (v: unknown): number | null => {
 }
 
 export function lerPedidoCompra(
-  p: { cabecalho_consulta?: { [k: string]: unknown }; produtos_consulta?: { [k: string]: unknown }[] },
+  p: {
+    cabecalho_consulta?: { [k: string]: unknown }
+    produtos_consulta?: { [k: string]: unknown }[]
+  },
   cfg: ConfigLeitura,
   dataIso: (v: unknown) => string | null,
 ): { linhas: LinhaPreco[]; descartadas: string[]; bloqueada: boolean } {
@@ -290,7 +319,9 @@ export function lerPedidoCompra(
       preco_unitario: num(it[CAMPOS_PRECO.precoUnitario]),
       valor_total: num(it[CAMPOS_PRECO.valorTotal]),
       tipo_omie: CAMPOS_PRECO.tipoItem ? txt(it[CAMPOS_PRECO.tipoItem]) || null : null,
-      cancelado: CAMPOS_PRECO.cancelado ? txt(cab[CAMPOS_PRECO.cancelado]).toUpperCase() === 'S' : false,
+      cancelado: CAMPOS_PRECO.cancelado
+        ? txt(cab[CAMPOS_PRECO.cancelado]).toUpperCase() === 'S'
+        : false,
       data: dataIso(cab.dIncData ?? cab.dDtPrevisao),
       classificacao_compras: null,
     })

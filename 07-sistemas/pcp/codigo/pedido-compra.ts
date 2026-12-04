@@ -38,7 +38,8 @@ export interface EntregaCalculada extends LinhaEntrega {
   emergencial: boolean
 }
 
-const dia = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000
+const dia = (iso: string) =>
+  Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000
 
 /** Restante = pedida − recebida (nunca negativo); atrasa se a previsão passou e ainda resta. Cancelado comprovado não atrasa. */
 export function calcularEntregas(
@@ -48,13 +49,27 @@ export function calcularEntregas(
 ): EntregaCalculada[] {
   const emerg = new Set(pedidosEmergenciais)
   return linhas.map((l) => {
-    const restante = Math.max(0, Math.round((l.quantidade_pedida - l.quantidade_recebida) * 1e6) / 1e6)
-    const dias = l.data_prevista && !l.cancelado && restante > 0 ? Math.max(0, dia(hoje) - dia(l.data_prevista)) : 0
-    return { ...l, restante, diasAtraso: dias, atrasado: dias > 0, emergencial: emerg.has(l.pedido_id) }
+    const restante = Math.max(
+      0,
+      Math.round((l.quantidade_pedida - l.quantidade_recebida) * 1e6) / 1e6,
+    )
+    const dias =
+      l.data_prevista && !l.cancelado && restante > 0
+        ? Math.max(0, dia(hoje) - dia(l.data_prevista))
+        : 0
+    return {
+      ...l,
+      restante,
+      diasAtraso: dias,
+      atrasado: dias > 0,
+      emergencial: emerg.has(l.pedido_id),
+    }
   })
 }
 
-export function resumoPorFornecedor(entregas: EntregaCalculada[]): { fornecedor: string; emAberto: number; atrasadas: number }[] {
+export function resumoPorFornecedor(
+  entregas: EntregaCalculada[],
+): { fornecedor: string; emAberto: number; atrasadas: number }[] {
   const m = new Map<string, { fornecedor: string; emAberto: number; atrasadas: number }>()
   for (const e of entregas) {
     if (e.cancelado || e.restante <= 0) continue
@@ -89,7 +104,10 @@ export interface PedidoLido {
   itens: { produto: string; quantidade: number }[]
 }
 
-const norm = (c: string) => String(c ?? '').trim().toUpperCase()
+const norm = (c: string) =>
+  String(c ?? '')
+    .trim()
+    .toUpperCase()
 
 export type ResultadoLigacao =
   | { ok: true; vinculo: VinculoPedido }
@@ -106,23 +124,31 @@ export function ligarPedido(entrada: {
   pedido: PedidoLido | null
   vinculos: VinculoPedido[]
 }): ResultadoLigacao {
-  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido) return { ok: false, http: 403, erro: 'sem_permissao' }
+  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido)
+    return { ok: false, http: 403, erro: 'sem_permissao' }
   const { requisicao: r, cotacoes, aprovacao } = entrada.compra
-  if (!podeVirarPedido(r, cotacoes, aprovacao)) return { ok: false, http: 409, erro: 'compra_nao_aprovada' }
-  if (entrada.vinculos.some((v) => v.requisicaoId === r.id)) return { ok: false, http: 409, erro: 'ja_ligada' }
+  if (!podeVirarPedido(r, cotacoes, aprovacao))
+    return { ok: false, http: 409, erro: 'compra_nao_aprovada' }
+  if (entrada.vinculos.some((v) => v.requisicaoId === r.id))
+    return { ok: false, http: 409, erro: 'ja_ligada' }
   const numero = String(entrada.numero ?? '').trim()
   if (entrada.vinculos.some((v) => v.numeroOmie !== null && v.numeroOmie === numero)) {
     return { ok: false, http: 409, erro: 'pedido_ja_ligado' }
   }
-  if (!numero || !entrada.pedido || entrada.pedido.numero !== numero) return { ok: false, http: 422, erro: 'pedido_nao_lido' }
+  if (!numero || !entrada.pedido || entrada.pedido.numero !== numero)
+    return { ok: false, http: 422, erro: 'pedido_nao_lido' }
   const dif: string[] = []
   if (norm(entrada.pedido.fornecedor) !== norm(r.fornecedor)) {
-    dif.push('fornecedor: a compra é de ' + r.fornecedor + ' e o pedido é de ' + entrada.pedido.fornecedor)
+    dif.push(
+      'fornecedor: a compra é de ' + r.fornecedor + ' e o pedido é de ' + entrada.pedido.fornecedor,
+    )
   }
   const dela = new Set(r.itens.map((i) => norm(i.item)))
   const dele = new Set(entrada.pedido.itens.map((i) => norm(i.produto)))
-  for (const i of dela) if (!dele.has(i)) dif.push('item ' + i + ' está na compra e não está no pedido')
-  for (const i of dele) if (!dela.has(i)) dif.push('item ' + i + ' está no pedido e não está na compra')
+  for (const i of dela)
+    if (!dele.has(i)) dif.push('item ' + i + ' está na compra e não está no pedido')
+  for (const i of dele)
+    if (!dela.has(i)) dif.push('item ' + i + ' está no pedido e não está na compra')
   // Patch 02/11/2026: a quantidade de cada item do pedido do Omie precisa ser a da compra
   // (unidade de compra quando há fator; senão a de estoque). Diferente = recusa a ligação.
   const esperado = new Map<string, number>()
@@ -144,7 +170,13 @@ export function ligarPedido(entrada: {
   if (dif.length > 0) return { ok: false, http: 422, erro: 'pedido_diferente', diferencas: dif }
   return {
     ok: true,
-    vinculo: { requisicaoId: r.id, codigoIntegracao: r.id, numeroOmie: numero, origem: 'manual', estado: 'ligado' },
+    vinculo: {
+      requisicaoId: r.id,
+      codigoIntegracao: r.id,
+      numeroOmie: numero,
+      origem: 'manual',
+      estado: 'ligado',
+    },
   }
 }
 
@@ -154,7 +186,13 @@ export function ligarPedido(entrada: {
 export interface PayloadIncluirPedido {
   operacao: 'incluir_pedido_compra'
   cabecalho_incluir: { cCodIntPed: string; dDtPrevisao: string; nCodFor: number; cObs: string }
-  produtos_incluir: { cCodIntItem: string; cProduto: string; cUnidade: string; nQtde: number; nValUnit: number }[]
+  produtos_incluir: {
+    cCodIntItem: string
+    cProduto: string
+    cUnidade: string
+    nQtde: number
+    nValUnit: number
+  }[]
 }
 
 function dataOmie(iso: string): string | null {
@@ -164,23 +202,47 @@ function dataOmie(iso: string): string | null {
 
 export const hashDoPedido = (p: PayloadIncluirPedido) => JSON.stringify(p)
 
-export function montarPayloadPedido(c: CompraAprovada): { ok: true; payload: PayloadIncluirPedido; hash: string } | { ok: false; motivo: string } {
+export function montarPayloadPedido(
+  c: CompraAprovada,
+): { ok: true; payload: PayloadIncluirPedido; hash: string } | { ok: false; motivo: string } {
   const r = c.requisicao
-  if (!podeVirarPedido(r, c.cotacoes, c.aprovacao)) return { ok: false, motivo: 'compra não aprovada ou alterada depois da aprovação' }
-  if (!/^\d+$/.test(r.fornecedor)) return { ok: false, motivo: 'fornecedor sem código do Omie: cadastre ou informe o código antes de lançar' }
+  if (!podeVirarPedido(r, c.cotacoes, c.aprovacao))
+    return { ok: false, motivo: 'compra não aprovada ou alterada depois da aprovação' }
+  if (!/^\d+$/.test(r.fornecedor))
+    return {
+      ok: false,
+      motivo: 'fornecedor sem código do Omie: cadastre ou informe o código antes de lançar',
+    }
   const data = dataOmie(r.dataNecessaria)
   if (!data) return { ok: false, motivo: 'data prevista inválida' }
   const itens: PayloadIncluirPedido['produtos_incluir'] = []
   for (const it of r.itens) {
     const cot = c.cotacoes.find((x) => x.requisicaoId === r.id && x.item === it.item && x.escolhida)
     if (!cot) return { ok: false, motivo: 'item ' + it.item + ' sem cotação escolhida' }
-    const q = it.quantidadeCompra ?? (cot.unidadeCompra === it.unidadeEstoque ? it.quantidadeEstoque : null)
-    if (q === null) return { ok: false, motivo: 'item ' + it.item + ' sem fator confirmado: não dá para lançar na unidade de compra' }
-    itens.push({ cCodIntItem: r.id + '-' + it.item, cProduto: it.item, cUnidade: cot.unidadeCompra, nQtde: q, nValUnit: cot.precoPorUnidadeCompra })
+    const q =
+      it.quantidadeCompra ?? (cot.unidadeCompra === it.unidadeEstoque ? it.quantidadeEstoque : null)
+    if (q === null)
+      return {
+        ok: false,
+        motivo:
+          'item ' + it.item + ' sem fator confirmado: não dá para lançar na unidade de compra',
+      }
+    itens.push({
+      cCodIntItem: r.id + '-' + it.item,
+      cProduto: it.item,
+      cUnidade: cot.unidadeCompra,
+      nQtde: q,
+      nValUnit: cot.precoPorUnidadeCompra,
+    })
   }
   const payload: PayloadIncluirPedido = {
     operacao: 'incluir_pedido_compra',
-    cabecalho_incluir: { cCodIntPed: r.id, dDtPrevisao: data, nCodFor: Number(r.fornecedor), cObs: r.emergencial ? 'EMERGENCIAL: ' + (r.motivoEmergencia ?? '') : '' },
+    cabecalho_incluir: {
+      cCodIntPed: r.id,
+      dDtPrevisao: data,
+      nCodFor: Number(r.fornecedor),
+      cObs: r.emergencial ? 'EMERGENCIAL: ' + (r.motivoEmergencia ?? '') : '',
+    },
     produtos_incluir: itens,
   }
   return { ok: true, payload, hash: hashDoPedido(payload) }
@@ -199,7 +261,12 @@ export type ResultadoLancamento =
   | { http: 409; erro: 'compra_nao_aprovada' | 'ja_ligada' }
   | { http: 422; erro: 'payload_invalido'; motivo: string }
   | { http: 423; erro: 'escrita_desligada'; mensagem: string }
-  | { http: 200; estado: 'confirmada' | 'resultado_incerto' | 'falhou_sem_efeito'; chamadas: 1; chaveDepois: { ligada: false } }
+  | {
+      http: 200
+      estado: 'confirmada' | 'resultado_incerto' | 'falhou_sem_efeito'
+      chamadas: 1
+      chaveDepois: { ligada: false }
+    }
 
 export function lancarPedido(entrada: {
   perfil: PerfilAcesso | null
@@ -208,9 +275,11 @@ export function lancarPedido(entrada: {
   vinculos: VinculoPedido[]
   adapter: AdapterPedido
 }): ResultadoLancamento {
-  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido) return { http: 403, erro: 'sem_permissao' }
+  if (!exigirAcao(entrada.perfil, 'editar_requisicao').permitido)
+    return { http: 403, erro: 'sem_permissao' }
   const r = entrada.compra.requisicao
-  if (!podeVirarPedido(r, entrada.compra.cotacoes, entrada.compra.aprovacao)) return { http: 409, erro: 'compra_nao_aprovada' }
+  if (!podeVirarPedido(r, entrada.compra.cotacoes, entrada.compra.aprovacao))
+    return { http: 409, erro: 'compra_nao_aprovada' }
   if (!entrada.chave.ligada || entrada.chave.escopo !== r.id) {
     return { http: 423, erro: 'escrita_desligada', mensagem: MENSAGEM_PEDIDO_DESLIGADO }
   }
@@ -219,8 +288,14 @@ export function lancarPedido(entrada: {
   if (!m.ok) return { http: 422, erro: 'payload_invalido', motivo: m.motivo }
   const resp = entrada.adapter.incluir(m.payload)
   const chaveDepois = { ligada: false as const }
-  if (!resp.respostaChegou) return { http: 200, estado: 'resultado_incerto', chamadas: 1, chaveDepois }
-  return { http: 200, estado: resp.efeitoAplicado ? 'confirmada' : 'falhou_sem_efeito', chamadas: 1, chaveDepois }
+  if (!resp.respostaChegou)
+    return { http: 200, estado: 'resultado_incerto', chamadas: 1, chaveDepois }
+  return {
+    http: 200,
+    estado: resp.efeitoAplicado ? 'confirmada' : 'falhou_sem_efeito',
+    chamadas: 1,
+    chaveDepois,
+  }
 }
 
 export type ModoSimuladorPedido = 'normal' | 'corta_resposta' | 'recusa'
@@ -241,14 +316,19 @@ export function criarSimuladorPedido(modo: ModoSimuladorPedido): SimuladorPedido
         if (modo === 'recusa') return { respostaChegou: true, efeitoAplicado: false }
         const cod = p.cabecalho_incluir.cCodIntPed
         if (pedidos[cod]) return { respostaChegou: true, efeitoAplicado: false }
-        pedidos[cod] = { numero: String(1000 + Object.keys(pedidos).length + 1), itens: p.produtos_incluir.length }
+        pedidos[cod] = {
+          numero: String(1000 + Object.keys(pedidos).length + 1),
+          itens: p.produtos_incluir.length,
+        }
         return { respostaChegou: modo === 'normal', efeitoAplicado: true }
       },
     },
     gravacoes: () => chamadas,
     consultar(cod) {
       const p = pedidos[cod]
-      return p ? { encontrou: true, numero: p.numero, itens: p.itens } : { encontrou: false, numero: null, itens: 0 }
+      return p
+        ? { encontrou: true, numero: p.numero, itens: p.itens }
+        : { encontrou: false, numero: null, itens: 0 }
     },
   }
 }
@@ -260,7 +340,27 @@ export function conferirELigar(
 ): { estado: 'ligado' | 'resultado_incerto'; vinculo: VinculoPedido; novaGravacao: false } {
   const r = compra.requisicao
   if (consulta.encontrou && consulta.itens === r.itens.length) {
-    return { estado: 'ligado', novaGravacao: false, vinculo: { requisicaoId: r.id, codigoIntegracao: r.id, numeroOmie: consulta.numero, origem: 'sistema', estado: 'ligado' } }
+    return {
+      estado: 'ligado',
+      novaGravacao: false,
+      vinculo: {
+        requisicaoId: r.id,
+        codigoIntegracao: r.id,
+        numeroOmie: consulta.numero,
+        origem: 'sistema',
+        estado: 'ligado',
+      },
+    }
   }
-  return { estado: 'resultado_incerto', novaGravacao: false, vinculo: { requisicaoId: r.id, codigoIntegracao: r.id, numeroOmie: null, origem: 'sistema', estado: 'resultado_incerto' } }
+  return {
+    estado: 'resultado_incerto',
+    novaGravacao: false,
+    vinculo: {
+      requisicaoId: r.id,
+      codigoIntegracao: r.id,
+      numeroOmie: null,
+      origem: 'sistema',
+      estado: 'resultado_incerto',
+    },
+  }
 }

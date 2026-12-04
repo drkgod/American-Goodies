@@ -24,7 +24,8 @@ export function validarProgramacao(linhas: LinhaProgramada[]): { ok: boolean; mo
     if (!String(l?.produto ?? '').trim()) motivos.push('linha ' + n + ': produto obrigatório')
     if (!Number.isFinite(l?.quantidade) || l.quantidade <= 0)
       motivos.push('linha ' + n + ': quantidade precisa ser maior que zero')
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(l?.data ?? ''))) motivos.push('linha ' + n + ': data inválida')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(l?.data ?? '')))
+      motivos.push('linha ' + n + ': data inválida')
     if (!String(l?.recurso ?? '').trim()) motivos.push('linha ' + n + ': recurso obrigatório')
   })
   return { ok: motivos.length === 0, motivos }
@@ -102,15 +103,41 @@ export type DecisaoAprovacao =
 /** Aprova a consolidação e, com quantidade final positiva, prepara a ordem para o Omie (sem enviar). */
 export function decidirAprovacao(e: AprovacaoEntrada): DecisaoAprovacao {
   if (!Number.isFinite(e.quantidade_final) || e.quantidade_final < 0)
-    return { ok: false, http: 422, erro: 'quantidade_invalida', motivo: 'quantidade final precisa ser finita e maior ou igual a zero' }
+    return {
+      ok: false,
+      http: 422,
+      erro: 'quantidade_invalida',
+      motivo: 'quantidade final precisa ser finita e maior ou igual a zero',
+    }
   if (!String(e.motivo ?? '').trim())
-    return { ok: false, http: 422, erro: 'motivo_obrigatorio', motivo: 'a aprovação exige o motivo da decisão do PCP' }
+    return {
+      ok: false,
+      http: 422,
+      erro: 'motivo_obrigatorio',
+      motivo: 'a aprovação exige o motivo da decisão do PCP',
+    }
   if (e.expedicao === null || e.camara === null)
-    return { ok: false, http: 422, erro: 'conferencia_ausente', motivo: 'registre a conferência de expedição e a de câmara antes de aprovar (ausência nunca vira 0)' }
+    return {
+      ok: false,
+      http: 422,
+      erro: 'conferencia_ausente',
+      motivo:
+        'registre a conferência de expedição e a de câmara antes de aprovar (ausência nunca vira 0)',
+    }
   if (e.demonstracao === true)
-    return { ok: true, ordem: null, pendencias: ['registro_de_demonstracao: nenhuma ordem preparada; nunca vai ao Omie'] }
+    return {
+      ok: true,
+      ordem: null,
+      pendencias: ['registro_de_demonstracao: nenhuma ordem preparada; nunca vai ao Omie'],
+    }
   if (e.quantidade_final === 0)
-    return { ok: true, ordem: null, pendencias: ['quantidade_final_zero: nenhuma ordem preparada; decisão do PCP permanece pendente'] }
+    return {
+      ok: true,
+      ordem: null,
+      pendencias: [
+        'quantidade_final_zero: nenhuma ordem preparada; decisão do PCP permanece pendente',
+      ],
+    }
   const m = montarPayloadConcluir({
     nCodOP: null,
     cCodIntOP: e.op_id,

@@ -38,7 +38,8 @@ export interface QualidadeProduto {
 }
 
 const ROTULO_BLOQUEIO: Record<Bloqueio, string> = {
-  calculo_estoque: 'Cálculos de estoque bloqueados — unidade oficial desconhecida (nada é presumido).',
+  calculo_estoque:
+    'Cálculos de estoque bloqueados — unidade oficial desconhecida (nada é presumido).',
   calculo_receita: 'Cálculos de receita/rendimento bloqueados — ficha técnica ausente.',
   calculo_sugestao: 'Sugestões bloqueadas — cobertura de histórico incompleta.',
 }

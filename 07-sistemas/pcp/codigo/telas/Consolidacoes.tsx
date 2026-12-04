@@ -50,9 +50,7 @@ const Consolidacoes = () => {
           A tela junta as conferências de expedição e de câmara, a aprovação do PCP e o estado da
           ordem de conclusão preparada.
         </p>
-        <p>
-          A aprovação é feita em Conferências e o envio ao Omie, em Envio da produção ao Omie.
-        </p>
+        <p>A aprovação é feita em Conferências e o envio ao Omie, em Envio da produção ao Omie.</p>
       </ComoFunciona>
 
       {erroCarga && (
@@ -65,9 +63,7 @@ const Consolidacoes = () => {
       )}
 
       {!erroCarga && estado && linhas.length === 0 && (
-        <Aviso nivel="atencao">
-          Ainda não há programação publicada.
-        </Aviso>
+        <Aviso nivel="atencao">Ainda não há programação publicada.</Aviso>
       )}
 
       <div className="space-y-3">
@@ -95,18 +91,20 @@ const Consolidacoes = () => {
             <CardContent className="text-sm space-y-1">
               <p>
                 Expedição:{' '}
-                <strong>{l.expedicao === null ? semInformacao() : `${l.expedicao} UN`}</strong> · Câmara:{' '}
-                <strong>{l.camara === null ? semInformacao() : `${l.camara} UN`}</strong>
+                <strong>{l.expedicao === null ? semInformacao() : `${l.expedicao} UN`}</strong> ·
+                Câmara: <strong>{l.camara === null ? semInformacao() : `${l.camara} UN`}</strong>
               </p>
               {l.aprovacao && (
                 <p>
-                  Aprovação ({rotuloEstado(l.aprovacao.estado)}): <strong>{l.aprovacao.quantidade_final} UN</strong>{' '}
-                  por {l.aprovacao.aprovador} — {l.aprovacao.motivo}
+                  Aprovação ({rotuloEstado(l.aprovacao.estado)}):{' '}
+                  <strong>{l.aprovacao.quantidade_final} UN</strong> por {l.aprovacao.aprovador} —{' '}
+                  {l.aprovacao.motivo}
                 </p>
               )}
               {l.ordem && (
                 <p>
-                  Ordem de conclusão: <strong>{rotuloEstado(l.ordem.estado)}</strong> ({l.ordem.quantidade} UN)
+                  Ordem de conclusão: <strong>{rotuloEstado(l.ordem.estado)}</strong> (
+                  {l.ordem.quantidade} UN)
                 </p>
               )}
             </CardContent>

@@ -6,7 +6,14 @@ import { Input } from '@/components/ui/input'
 import ComoFunciona from '@/components/ComoFunciona'
 import { mensagemDeErro, textoSeguro } from '@/lib/pcp/textos'
 import { obterConversoes, salvarConversao, type RespostaConversoes } from '@/services/pcp-compras'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import Aviso from '@/components/Aviso'
 import { data as formatarData } from '@/lib/pcp/formato'
@@ -16,7 +23,9 @@ const textoDoErro = (e: any): string => {
   const d = e?.response ?? e?.data
   if (Array.isArray(d?.motivos))
     return textoSeguro(d.motivos.join('; '), 'Confira os campos destacados.')
-  return e?.status ? mensagemDeErro(e) : 'Não foi possível salvar agora. Tente de novo em instantes.'
+  return e?.status
+    ? mensagemDeErro(e)
+    : 'Não foi possível salvar agora. Tente de novo em instantes.'
 }
 
 const Conversoes = () => {
@@ -76,9 +85,9 @@ const Conversoes = () => {
       </p>
       <ComoFunciona>
         <p>
-          A quantidade de compra só vira unidade de estoque por um fator confirmado por Compras
-          (por exemplo, 1 saco de 25 kg = 25 KG). Sem fator, a quantidade fica na unidade de compra
-          e o preço não é comparado.
+          A quantidade de compra só vira unidade de estoque por um fator confirmado por Compras (por
+          exemplo, 1 saco de 25 kg = 25 KG). Sem fator, a quantidade fica na unidade de compra e o
+          preço não é comparado.
         </p>
         <p>Mudar o fator cria uma versão nova; documentos antigos mantêm o que usaram.</p>
       </ComoFunciona>
