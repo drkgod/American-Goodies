@@ -1,5 +1,18 @@
 // SPEC-4-005 — formato brasileiro num módulo só. Valor sem informação mostra "—", nunca 0.
 export const SEM_VALOR = '—'
+
+/** Lê número digitado no formato brasileiro ("12,5" ou "1.234,5") ou com ponto ("12.5"). Vazio ou inválido: null. */
+export const lerNumero = (v: unknown): number | null => {
+  const t = String(v ?? '').trim()
+  if (t === '') return null
+  const limpo = t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t
+  const n = Number(limpo)
+  return Number.isFinite(n) ? n : null
+}
+
+/** Data de hoje (AAAA-MM-DD) no horário de São Paulo, não em UTC. */
+export const hojeSP = (): string =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date())
 export const DICA_SEM_VALOR = 'sem informação'
 
 const vazio = (v: unknown): boolean =>
@@ -15,7 +28,10 @@ const paraNumero = (v: unknown): number | null => {
 export const numero = (v: unknown, max = 3): string => {
   const n = paraNumero(v)
   if (n === null) return SEM_VALOR
-  return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: max }).format(n)
+  return new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: max,
+  }).format(n)
 }
 
 /** 1234.5 → "R$ 1.234,50". */
@@ -38,7 +54,8 @@ export const quantidade = (v: unknown, unidade?: string | null, max = 3): string
 const ehSoData = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s)
 const paraData = (v: unknown): Date | null => {
   if (vazio(v)) return null
-  const d = v instanceof Date ? v : new Date(ehSoData(String(v)) ? `${v}T12:00:00-03:00` : String(v))
+  const d =
+    v instanceof Date ? v : new Date(ehSoData(String(v)) ? `${v}T12:00:00-03:00` : String(v))
   return Number.isNaN(d.getTime()) ? null : d
 }
 

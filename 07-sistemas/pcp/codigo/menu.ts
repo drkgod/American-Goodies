@@ -26,29 +26,161 @@ export interface ItemMenu {
 
 export const ITENS_MENU: ItemMenu[] = [
   { grupo: null, rotulo: 'Início', rota: '/', area: '*', icone: 'House' },
-  { grupo: 'Visão geral', rotulo: 'Painel', rota: '/painel', area: 'painel', icone: 'LayoutDashboard' },
-  { grupo: 'Visão geral', rotulo: 'Catálogo', rota: '/catalogo', area: 'catalogo', icone: 'Package' },
-  { grupo: 'Visão geral', rotulo: 'Sugestões', rota: '/sugestoes', area: 'painel', icone: 'Lightbulb' },
-  { grupo: 'Visão geral', rotulo: 'Sazonalidade', rota: '/historico-vendas', area: 'painel', icone: 'CalendarRange' },
-  { grupo: 'Produção', rotulo: 'Planejamento', rota: '/planejamento', area: 'planejamento', icone: 'CalendarClock' },
-  { grupo: 'Produção', rotulo: 'Parâmetros', rota: '/parametros', area: 'planejamento', icone: 'SlidersHorizontal' },
-  { grupo: 'Produção', rotulo: 'Apontamentos', rota: '/apontamentos', area: 'apontar_producao', icone: 'ClipboardPen' },
-  { grupo: 'Produção', rotulo: 'Conferências', rota: '/conferencias', area: 'conferir_expedicao|painel', icone: 'ClipboardCheck' },
-  { grupo: 'Produção', rotulo: 'Consolidações', rota: '/consolidacoes', area: 'painel', icone: 'Layers' },
-  { grupo: 'Produção', rotulo: 'Qualidade', rota: '/qualidade', area: 'painel', icone: 'BadgeCheck' },
-  { grupo: 'Produção', rotulo: 'Envio ao Omie', rota: '/envio-omie', area: 'painel', icone: 'Send' },
-  { grupo: 'Compras', rotulo: 'Fornecedores', rota: '/fornecedores', area: 'compras', icone: 'Building2' },
-  { grupo: 'Compras', rotulo: 'Conversões', rota: '/conversoes', area: 'compras', icone: 'ArrowLeftRight' },
-  { grupo: 'Compras', rotulo: 'Histórico de preços', rota: '/compras/historico', area: 'compras', icone: 'ChartLine' },
-  { grupo: 'Compras', rotulo: 'Requisições', rota: '/compras/requisicoes', area: 'compras', icone: 'FileText' },
-  { grupo: 'Compras', rotulo: 'Entregas', rota: '/compras/entregas', area: 'compras', icone: 'Truck' },
-  { grupo: 'Recebimento', rotulo: 'Recebimentos', rota: '/recebimentos', area: 'recebimento', icone: 'PackageCheck' },
-  { grupo: 'Pedidos e faturamento', rotulo: 'Unidades', rota: '/unidades', area: 'faturamento', icone: 'Store' },
-  { grupo: 'Pedidos e faturamento', rotulo: 'Preparação de pedidos', rota: '/pedidos/preparacao', area: 'faturamento', icone: 'PackageOpen' },
-  { grupo: 'Pedidos e faturamento', rotulo: 'Pedidos manuais', rota: '/pedidos/manuais', area: 'faturamento', icone: 'FilePlus' },
+  {
+    grupo: 'Visão geral',
+    rotulo: 'Painel',
+    rota: '/painel',
+    area: 'painel',
+    icone: 'LayoutDashboard',
+  },
+  {
+    grupo: 'Visão geral',
+    rotulo: 'Catálogo',
+    rota: '/catalogo',
+    area: 'catalogo',
+    icone: 'Package',
+  },
+  {
+    grupo: 'Visão geral',
+    rotulo: 'Sugestões',
+    rota: '/sugestoes',
+    area: 'painel',
+    icone: 'Lightbulb',
+  },
+  {
+    grupo: 'Visão geral',
+    rotulo: 'Sazonalidade',
+    rota: '/historico-vendas',
+    area: 'painel',
+    icone: 'CalendarRange',
+  },
+  {
+    grupo: 'Produção',
+    rotulo: 'Planejamento',
+    rota: '/planejamento',
+    area: 'planejamento',
+    icone: 'CalendarClock',
+  },
+  {
+    grupo: 'Produção',
+    rotulo: 'Parâmetros',
+    rota: '/parametros',
+    area: 'planejamento',
+    icone: 'SlidersHorizontal',
+  },
+  {
+    grupo: 'Produção',
+    rotulo: 'Apontamentos',
+    rota: '/apontamentos',
+    area: 'apontar_producao',
+    icone: 'ClipboardPen',
+  },
+  {
+    grupo: 'Produção',
+    rotulo: 'Conferências',
+    rota: '/conferencias',
+    area: 'conferir_expedicao|painel',
+    icone: 'ClipboardCheck',
+  },
+  {
+    grupo: 'Produção',
+    rotulo: 'Consolidações',
+    rota: '/consolidacoes',
+    area: 'painel',
+    icone: 'Layers',
+  },
+  {
+    grupo: 'Produção',
+    rotulo: 'Qualidade',
+    rota: '/qualidade',
+    area: 'painel',
+    icone: 'BadgeCheck',
+  },
+  {
+    grupo: 'Produção',
+    rotulo: 'Envio ao Omie',
+    rota: '/envio-omie',
+    area: 'painel',
+    icone: 'Send',
+  },
+  {
+    grupo: 'Compras',
+    rotulo: 'Fornecedores',
+    rota: '/fornecedores',
+    area: 'compras',
+    icone: 'Building2',
+  },
+  {
+    grupo: 'Compras',
+    rotulo: 'Conversões',
+    rota: '/conversoes',
+    area: 'compras',
+    icone: 'ArrowLeftRight',
+  },
+  {
+    grupo: 'Compras',
+    rotulo: 'Histórico de preços',
+    rota: '/compras/historico',
+    area: 'compras',
+    icone: 'ChartLine',
+  },
+  {
+    grupo: 'Compras',
+    rotulo: 'Requisições',
+    rota: '/compras/requisicoes',
+    area: 'compras',
+    icone: 'FileText',
+  },
+  {
+    grupo: 'Compras',
+    rotulo: 'Entregas',
+    rota: '/compras/entregas',
+    area: 'compras',
+    icone: 'Truck',
+  },
+  {
+    grupo: 'Recebimento',
+    rotulo: 'Recebimentos',
+    rota: '/recebimentos',
+    area: 'recebimento',
+    icone: 'PackageCheck',
+  },
+  {
+    grupo: 'Pedidos e faturamento',
+    rotulo: 'Unidades',
+    rota: '/unidades',
+    area: 'faturamento',
+    icone: 'Store',
+  },
+  {
+    grupo: 'Pedidos e faturamento',
+    rotulo: 'Preparação de pedidos',
+    rota: '/pedidos/preparacao',
+    area: 'faturamento',
+    icone: 'PackageOpen',
+  },
+  {
+    grupo: 'Pedidos e faturamento',
+    rotulo: 'Pedidos manuais',
+    rota: '/pedidos/manuais',
+    area: 'faturamento',
+    icone: 'FilePlus',
+  },
   { grupo: 'Gestão', rotulo: 'Alertas', rota: '/alertas', area: 'painel', icone: 'Bell' },
-  { grupo: 'Gestão', rotulo: 'Relatórios', rota: '/relatorios', area: 'painel', icone: 'ChartColumn' },
-  { grupo: 'Gestão', rotulo: 'Assistente', rota: '/assistente', area: 'painel', icone: 'MessageSquare' },
+  {
+    grupo: 'Gestão',
+    rotulo: 'Relatórios',
+    rota: '/relatorios',
+    area: 'painel',
+    icone: 'ChartColumn',
+  },
+  {
+    grupo: 'Gestão',
+    rotulo: 'Assistente',
+    rota: '/assistente',
+    area: 'painel',
+    icone: 'MessageSquare',
+  },
   { grupo: 'Gestão', rotulo: 'Exportação', rota: '/exportacao', area: 'painel', icone: 'Download' },
 ]
 
@@ -84,7 +216,10 @@ export interface GrupoVisivel {
 }
 
 /** Início sempre; grupos só com os itens visíveis; grupo sem item visível não aparece. */
-export function menuDaPessoa(areas: string[] | null | undefined): { inicio: ItemMenu; grupos: GrupoVisivel[] } {
+export function menuDaPessoa(areas: string[] | null | undefined): {
+  inicio: ItemMenu
+  grupos: GrupoVisivel[]
+} {
   const inicio = ITENS_MENU[0]
   const grupos: GrupoVisivel[] = []
   for (const g of ORDEM_DOS_GRUPOS) {
@@ -98,14 +233,18 @@ export const temPainel = (areas: string[] | null | undefined) => (areas ?? []).i
 
 /** Grupo da rota aberta (a rota exata ou a mais longa que a contém). */
 export function grupoDaRota(pathname: string): GrupoMenu | null {
-  const achados = ITENS_MENU.filter((i) => i.grupo && i.rota !== '/' && (pathname === i.rota || pathname.startsWith(i.rota + '/')))
+  const achados = ITENS_MENU.filter(
+    (i) => i.grupo && i.rota !== '/' && (pathname === i.rota || pathname.startsWith(i.rota + '/')),
+  )
   achados.sort((a, b) => b.rota.length - a.rota.length)
   return achados[0]?.grupo ?? null
 }
 
 /** Nome da tela para o cabeçalho. */
 export function tituloDaRota(pathname: string): string {
-  const exato = ITENS_MENU.filter((i) => pathname === i.rota || (i.rota !== '/' && pathname.startsWith(i.rota + '/')))
+  const exato = ITENS_MENU.filter(
+    (i) => pathname === i.rota || (i.rota !== '/' && pathname.startsWith(i.rota + '/')),
+  )
   exato.sort((a, b) => b.rota.length - a.rota.length)
   if (exato[0]) return exato[0].rotulo
   const fora = ROTAS_FORA_DO_MENU.find((r) => r.rota === pathname)
@@ -116,7 +255,11 @@ const FUSO = 'America/Sao_Paulo'
 
 /** Hora (0–23) em São Paulo. */
 export function horaEmSaoPaulo(agora: Date): number {
-  const h = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: FUSO }).format(agora)
+  const h = new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    hour12: false,
+    timeZone: FUSO,
+  }).format(agora)
   return Number(h) % 24
 }
 
@@ -130,7 +273,11 @@ export function saudacao(agora: Date): string {
 
 /** Primeiro nome; nome vazio devolve '' (a saudação sai sem nome). */
 export function primeiroNome(nome: string | null | undefined): string {
-  return String(nome ?? '').trim().split(/\s+/)[0] ?? ''
+  return (
+    String(nome ?? '')
+      .trim()
+      .split(/\s+/)[0] ?? ''
+  )
 }
 
 export function saudacaoCompleta(agora: Date, nome: string | null | undefined): string {
@@ -139,5 +286,11 @@ export function saudacaoCompleta(agora: Date, nome: string | null | undefined): 
 }
 
 export function dataPorExtenso(agora: Date): string {
-  return new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: FUSO }).format(agora)
+  return new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: FUSO,
+  }).format(agora)
 }

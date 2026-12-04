@@ -17,7 +17,12 @@ export const ESPERA_REPETICAO_MS = 60 * 1000
 export const TRAVA_VALIDADE_MS = 2 * 60 * 1000
 
 export type RespostaOmie =
-  | { tipo: 'ok'; descricao: string | null; unidade: string | null; inativo: string | boolean | null }
+  | {
+      tipo: 'ok'
+      descricao: string | null
+      unidade: string | null
+      inativo: string | boolean | null
+    }
   | { tipo: 'nao_encontrado' }
   | { tipo: 'bloqueado'; motivo: 'http_425' | 'consumo_redundante' | 'misuse_api_process' }
   | { tipo: 'erro_acesso'; detalhe: string }
@@ -77,15 +82,27 @@ export function novoSync(codigos: string[]): EstadoSync {
 export function classificarResposta(
   status: number,
   faultstring: string | null,
-  json: { descricao?: string | null; unidade?: string | null; inativo?: string | boolean | null } | null,
+  json: {
+    descricao?: string | null
+    unidade?: string | null
+    inativo?: string | boolean | null
+  } | null,
 ): RespostaOmie {
   const texto = (faultstring ?? '').toLowerCase()
   if (status === 425) return { tipo: 'bloqueado', motivo: 'http_425' }
-  if (texto.includes('consumo redundante')) return { tipo: 'bloqueado', motivo: 'consumo_redundante' }
-  if (texto.includes('misuse_api_process')) return { tipo: 'bloqueado', motivo: 'misuse_api_process' }
+  if (texto.includes('consumo redundante'))
+    return { tipo: 'bloqueado', motivo: 'consumo_redundante' }
+  if (texto.includes('misuse_api_process'))
+    return { tipo: 'bloqueado', motivo: 'misuse_api_process' }
   // Produto que não existe: o Omie responde HTTP 500 com este texto (visto em 30/11).
   if (texto.includes('não cadastrado para o código')) return { tipo: 'nao_encontrado' }
-  if (status >= 200 && status < 300 && json && json.descricao !== undefined && json.descricao !== null) {
+  if (
+    status >= 200 &&
+    status < 300 &&
+    json &&
+    json.descricao !== undefined &&
+    json.descricao !== null
+  ) {
     return {
       tipo: 'ok',
       descricao: json.descricao,
