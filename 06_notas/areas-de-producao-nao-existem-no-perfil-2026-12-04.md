@@ -11,3 +11,4 @@
 - A marca de demonstração vale para produção, compras e faturamento; não cobre, por exemplo, parâmetros, unidades ou acessos. Reduzir os acessos da conta depois das provas.
 
 - Conferido em 04/12, depois de o dono marcar as novas áreas: as telas abrem para o usuário de teste. A tela de Usuários ainda abria com a edição de acesso para essa conta, ou seja, "Administrar usuários" continuava ativo.
+- Mais tarde em 04/12 o dono desmarcou "Administrar usuários". Conferido: /usuarios responde "Seu acesso não permite administrar usuários" para a conta de teste. As demais permissões amplas continuam até o fim das provas.
