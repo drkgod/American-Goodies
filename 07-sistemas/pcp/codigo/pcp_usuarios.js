@@ -19,7 +19,19 @@ routerAdd(
   'GET',
   '/backend/v1/pcp/usuarios',
   (e) => {
-    const AREAS = ['catalogo', 'estoque', 'producao', 'compras', 'pedidos', 'painel', 'recebimento', 'faturamento', 'planejamento', 'apontar_producao', 'conferir_expedicao']
+    const AREAS = [
+      'catalogo',
+      'estoque',
+      'producao',
+      'compras',
+      'pedidos',
+      'painel',
+      'recebimento',
+      'faturamento',
+      'planejamento',
+      'apontar_producao',
+      'conferir_expedicao',
+    ]
     const ACOES = [
       'consultar_planejamento',
       'editar_programacao',
@@ -50,7 +62,14 @@ routerAdd(
       'validar_loop',
       'administrar_usuarios',
     ]
-    const PONTOS = ['cozinha', 'triagem', 'encaixotamento', 'expedicao', 'camara_fria', 'produto_acabado']
+    const PONTOS = [
+      'cozinha',
+      'triagem',
+      'encaixotamento',
+      'expedicao',
+      'camara_fria',
+      'produto_acabado',
+    ]
     const lerLista = (valor) => {
       const soTexto = (v) =>
         Array.isArray(v) ? v.map((x) => String(x).trim()).filter((x) => x !== '') : null
@@ -138,7 +157,19 @@ routerAdd(
   'POST',
   '/backend/v1/pcp/usuarios/{acao}',
   (e) => {
-    const AREAS = ['catalogo', 'estoque', 'producao', 'compras', 'pedidos', 'painel', 'recebimento', 'faturamento', 'planejamento', 'apontar_producao', 'conferir_expedicao']
+    const AREAS = [
+      'catalogo',
+      'estoque',
+      'producao',
+      'compras',
+      'pedidos',
+      'painel',
+      'recebimento',
+      'faturamento',
+      'planejamento',
+      'apontar_producao',
+      'conferir_expedicao',
+    ]
     const ACOES = [
       'consultar_planejamento',
       'editar_programacao',
@@ -169,7 +200,14 @@ routerAdd(
       'validar_loop',
       'administrar_usuarios',
     ]
-    const PONTOS = ['cozinha', 'triagem', 'encaixotamento', 'expedicao', 'camara_fria', 'produto_acabado']
+    const PONTOS = [
+      'cozinha',
+      'triagem',
+      'encaixotamento',
+      'expedicao',
+      'camara_fria',
+      'produto_acabado',
+    ]
     const lerLista = (valor) => {
       const soTexto = (v) =>
         Array.isArray(v) ? v.map((x) => String(x).trim()).filter((x) => x !== '') : null
@@ -207,6 +245,16 @@ routerAdd(
       for (const p of pontos) if (PONTOS.indexOf(p) === -1) erros.push('ponto desconhecido: ' + p)
     }
 
+    const registrarHistorico = (ator, acao, alvo, detalhe) => {
+      try {
+        const r = new Record($app.findCollectionByNameOrId('pcp_usuarios_historico'))
+        r.set('ator', ator)
+        r.set('acao', acao)
+        r.set('alvo', alvo || '')
+        r.set('detalhe', detalhe || {})
+        $app.save(r)
+      } catch (_) {}
+    }
     const auth = e.auth
     if (!auth) return e.unauthorizedError('Sessão ausente ou expirada.')
     const eu = perfilDo(auth.id)
@@ -271,6 +319,13 @@ routerAdd(
       perfil.set('pontos', pontos)
       perfil.set('pode_atualizar_fontes', podeFontes)
       $app.save(perfil)
+      registrarHistorico(auth.id, 'criar_conta', conta.id, {
+        email: email,
+        ativo: ativo,
+        areas: areas,
+        acoes: acoes,
+        pontos: pontos,
+      })
 
       return e.json(200, {
         ok: true,
@@ -317,6 +372,12 @@ routerAdd(
       perfil.set('pontos', pontos)
       perfil.set('pode_atualizar_fontes', podeFontes)
       $app.save(perfil)
+      registrarHistorico(auth.id, 'alterar_perfil', usuarioId, {
+        ativo: ativo,
+        areas: areas,
+        acoes: acoes,
+        pontos: pontos,
+      })
 
       return e.json(200, {
         ok: true,
@@ -345,6 +406,7 @@ routerAdd(
       conta.setPassword(senhaNova)
       conta.set('primeira_senha_trocada', false) // a pessoa escolhe a senha dela no próximo acesso
       $app.save(conta)
+      registrarHistorico(auth.id, 'redefinir_senha', usuarioId, {})
 
       return e.json(200, {
         ok: true,
@@ -353,6 +415,43 @@ routerAdd(
     }
 
     return e.json(404, { erro: 'acao_desconhecida' })
+  },
+  $apis.requireAuth(),
+)
+
+routerAdd(
+  'GET',
+  '/backend/v1/pcp/usuarios-historico',
+  (e) => {
+    const auth = e.auth
+    if (!auth) return e.unauthorizedError('Sessão ausente ou expirada.')
+    let eu = null
+    try {
+      eu = $app.findFirstRecordByFilter('pcp_perfis', 'usuario = {:u}', { u: auth.id })
+    } catch (_) {}
+    let acoes = []
+    try {
+      const bruto = eu ? eu.get('acoes') : []
+      acoes = Array.isArray(bruto) ? bruto.map((x) => String(x)) : JSON.parse(String(bruto || '[]'))
+    } catch (_) {}
+    if (
+      !eu ||
+      !eu.getBool('ativo') ||
+      eu.getStringSlice('areas').indexOf('painel') === -1 ||
+      acoes.indexOf('administrar_usuarios') === -1
+    ) {
+      return e.forbiddenError('sem_permissao')
+    }
+    const linhas = $app.findRecordsByFilter('pcp_usuarios_historico', '', '-created', 200, 0)
+    return e.json(200, {
+      historico: linhas.map((r) => ({
+        quando: r.getString('created'),
+        ator: r.getString('ator'),
+        acao: r.getString('acao'),
+        alvo: r.getString('alvo'),
+        detalhe: r.get('detalhe'),
+      })),
+    })
   },
   $apis.requireAuth(),
 )

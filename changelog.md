@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- CA-4-35 (parcial): 32 de cerca de 165 arquivos do servidor lidos direto, sem chave ou senha no código; espelho ajustado e sem as listas de contas de pessoas nas migrações 0019 e 0021 a 0025.
+
 - Busca de chave e senha (CA-4-35) sem achados na cópia de 11/11 e no espelho; cópia dos arquivos do servidor completada, com a origem em `07-sistemas/pcp/codigo/LEIA-ME.md`. Critério continua aberto.
 
 - Tela de Usuários passa a oferecer as áreas Planejamento e parâmetros, Apontar produção e Conferir expedição (migration 0056, Skip v0.0.260, publicado). Nenhum acesso concedido.

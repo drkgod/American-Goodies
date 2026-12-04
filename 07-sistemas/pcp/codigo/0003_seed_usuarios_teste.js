@@ -1,4 +1,3 @@
-// Cópia com e-mails omitidos; o arquivo vivo está no Skip.
 // pocketbase/migrations/0003_seed_usuarios_teste.js — SPEC-1-001 CA-A2/A3 (Plano B)
 // Massa sintética sem senhas publicadas: a senha comum vem do secret PCP_TEST_PASSWORD.
 // Perfis sintéticos (ver 07-sistemas/pcp/acessos.md) — NÃO são cargos aprovados.
@@ -9,10 +8,10 @@ migrate(
       throw new Error('PCP_TEST_PASSWORD ausente ou curta (min 8)')
     }
     const usuarios = [
-      { email: '<email-omitido>', name: 'Usuario Teste PCP' },
-      { email: '<email-omitido>', name: 'Usuario Teste Compras' },
-      { email: '<email-omitido>', name: 'Usuario Teste Sem Perfil' },
-      { email: '<email-omitido>', name: 'Usuario Teste Inativo' },
+      { email: 'usuario-teste-pcp@pcp.local', name: 'Usuario Teste PCP' },
+      { email: 'usuario-teste-compras@pcp.local', name: 'Usuario Teste Compras' },
+      { email: 'usuario-teste-sem-perfil@pcp.local', name: 'Usuario Teste Sem Perfil' },
+      { email: 'usuario-teste-inativo@pcp.local', name: 'Usuario Teste Inativo' },
     ]
     for (const u of usuarios) {
       let rec
@@ -31,10 +30,10 @@ migrate(
   },
   (app) => {
     const emails = [
-      '<email-omitido>',
-      '<email-omitido>',
-      '<email-omitido>',
-      '<email-omitido>',
+      'usuario-teste-pcp@pcp.local',
+      'usuario-teste-compras@pcp.local',
+      'usuario-teste-sem-perfil@pcp.local',
+      'usuario-teste-inativo@pcp.local',
     ]
     for (const email of emails) {
       try {

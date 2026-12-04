@@ -37,7 +37,8 @@ routerAdd(
       }
     }
     const fonte = fonteDe('produtos')
-    if (!fonte || !fonte.getString('lote_ativo')) return e.badRequestError('catalogo_sem_lote_ativo')
+    if (!fonte || !fonte.getString('lote_ativo'))
+      return e.badRequestError('catalogo_sem_lote_ativo')
     const vendas = fonteDe('vendas_90d')
     if (!vendas || !vendas.getString('lote_ativo')) return e.badRequestError('vendas_sem_leitura')
 

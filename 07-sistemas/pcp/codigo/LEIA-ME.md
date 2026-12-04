@@ -123,3 +123,6 @@ Parte dos arquivos veio do repositório do projeto na versão v0.0.222 (11/11/20
 - telas/tailwind.config.ts
 
 Lidos do servidor: 0048_acessos_usuarios.js e 0052_fecha_regras_e_auditoria.js.
+
+## Conferência de 04/12/2026 (parcial)
+32 arquivos do servidor foram lidos e conferidos contra esta cópia; ver `05_entregas/fase-4/spec-4-001/evidencia-ca-4-35-leitura-servidor-2026-12-04.md`. As migrações 0019 e 0021 a 0025 estão sem conteúdo (lista de contas de pessoas).
