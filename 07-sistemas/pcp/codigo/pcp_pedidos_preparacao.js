@@ -116,15 +116,30 @@ routerAdd(
       v === null || v === undefined || v === '' || !isFinite(Number(v)) ? null : Number(v)
     const dataIso = (v) => {
       const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(v || ''))
-      return m ? m[3] + '-' + m[2] + '-' + m[1] : new Date().toISOString().slice(0, 10)
+      return m
+        ? m[3] + '-' + m[2] + '-' + m[1]
+        : new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10)
     }
 
     // Entradas normalizadas: pedidos do Omie e pedidos manuais.
     const entradas = []
     if (omie.id) {
-      const regs = $app.findRecordsByFilter('pcp_dados', 'lote = {:l}', '-id', 300, 0, {
-        l: omie.id,
-      })
+      // Pedido já faturado, cancelado, denegado ou devolvido não precisa de preparação. O lote novo traz esses
+      // sinais em infoCadastro; um lote antigo, sem eles, segue como antes.
+      const regs = $app.findRecordsByFilter(
+        'pcp_dados',
+        'lote = {:l} && conteudo !~ {:a} && conteudo !~ {:b} && conteudo !~ {:c} && conteudo !~ {:d}',
+        '-id',
+        10000,
+        0,
+        {
+          l: omie.id,
+          a: '"faturado":"S"',
+          b: '"cancelado":"S"',
+          c: '"denegado":"S"',
+          d: '"devolvido":"S"',
+        },
+      )
       for (const r of regs) {
         let it = {}
         try {
