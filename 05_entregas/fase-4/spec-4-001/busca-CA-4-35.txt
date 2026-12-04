@@ -1,0 +1,11 @@
+CA-4-35: busca de segredo (04/12/2026, projeto Skip 62774, v0.0.260 ref 60a21a5)
+Termos: app_key, app_secret, OMIE_APP, token, Bearer, senha, password (sem diferenciar maiúsculas).
+Feita por script em Python sobre o conteúdo lido do Skip; não é a execução de node --test.
+arquivos 328 {'pocketbase/hooks': 98, 'pocketbase/migrations': 54, 'src/': 176} sem leitura 0 []
+linhas com os termos 289 | a revisar 3
+  ('pocketbase/hooks/pcp_sync_pagina.js', 267, 'Token', 10, False, False)
+  ('src/components/ProtectedArea.tsx', 77, 'senha', 38, True, False)
+  ('src/lib/pcp/textos.ts', 116, 'senha', 23, True, False)
+arquivos pcp_diag_* na lista do projeto: nenhum
+Itens a revisar, conferidos um a um: pcp_sync_pagina.js 267 é um cabeçalho que usa variável vinda de $secrets.get; ProtectedArea.tsx 77 e textos.ts 116 são textos de tela sobre trocar a senha.
+Valores de chave ou senha encontrados: 0.

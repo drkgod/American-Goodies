@@ -126,3 +126,5 @@ Lidos do servidor: 0048_acessos_usuarios.js e 0052_fecha_regras_e_auditoria.js.
 
 ## Conferência de 04/12/2026 (parcial)
 Os 152 arquivos do servidor (rotas e migrações) foram lidos e conferidos contra esta cópia; ver `05_entregas/fase-4/spec-4-001/evidencia-ca-4-35-leitura-servidor-2026-12-04.md`. As migrações 0019 e 0021 a 0025 estão sem conteúdo (lista de contas de pessoas).
+
+Os 176 arquivos de `src/` também foram lidos em 04/12/2026. Telas e componentes ficam em `telas/`, os componentes visuais padrão em `ui/` e os demais na raiz desta pasta; o mapa do banco (`schema.json`) não tem cópia.
