@@ -89,6 +89,7 @@ tarefas que já têm um.
   > Conferência 03/12: vendas do M011001 conferem com o Omie (o dia 30/11 faltava no relatório). Resta decidir o CFOP 5.949 (10 CX).
   > Conferência 03/12: vendas do M011002 também conferem com o Omie (5.949: 9 CX, mesma decisão).
   > Resultado parcial (03/12): leitura 3 (fornecedores) completa, sem bloqueio. Falta conferir; faltam as leituras 4 a 8.
+  > Resultado parcial (04/12): leitura 4 (pedidos de compra, preenche também as entregas) completa, sem bloqueio. Falta conferir; faltam as leituras 6 a 8.
 - [ ] Conferir no servidor todas as telas e rotas com o usuário de teste @"American Goodies"
   > Com os usuários de teste criados pelo dono, as rotas das fases 3 e 4 são chamadas no servidor, com tudo marcado como demonstração, e as provas de todas as fases rodam. SPEC-4-007 · CA-4-28.
 - [/] Preparar a sessão final: provas de ponta a ponta e roteiro de cada área @"American Goodies"

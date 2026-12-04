@@ -165,3 +165,11 @@ Limites: pedido cancelado não é trazido (a marca de cancelado da SPEC-3-004 fi
 ## M011002 confirmado no Omie — recebido em 03/12/2026
 
 30/11: 5.101 = 4 CX/4 pedidos; 6.101 = 4 CX/4 pedidos. Novembro inteiro: 5.101 = 178/103; 6.101 = 97/46. Tudo igual ao sistema. **Vendas do M011002 conferem com o Omie**; fica só o 5.949 (9 CX), a mesma decisão do M011001.
+
+## Leitura 4, pedidos de compra — completa, 04/12/2026 09:18 (disparada pelo dono)
+
+Página 30 de 30, sem bloqueio; nenhuma linha sem preço, quantidade ou produto nas mensagens vistas (primeiro e último cliques). Histórico de preços e entregas preenchidos ao fim. Falta conferir contra o Omie (também cobre a leitura 5). Em 03/12 um clique com a leitura ainda rodando foi recusado pela trava (sem chamada ao Omie).
+
+## Botão para baixar o vendido por CFOP — 04/12/2026
+
+v0.0.252 (ref 5155306): CSV com produto, CFOP, situação, unidade, quantidade e pedidos, para comparar com o relatório da empresa (recebido em planilha, 328 linhas). Aviso de leitura em andamento corrigido. Sem chamada ao Omie.

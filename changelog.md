@@ -1,5 +1,10 @@
 # Changelog operacional
 
+## 2026-12-04
+
+- 2026-12-04 · [MCC/Claude] · **Leitura dos pedidos de compra completa (30 páginas),** disparada pelo dono, sem bloqueio. Falta conferir.
+- 2026-12-04 · [MCC/Claude] · **Baixar o vendido por CFOP (Skip v0.0.252, ref 5155306)** e aviso de leitura em andamento. Testes do projeto não rodaram.
+
 ## 2026-12-03
 
 - 2026-12-03 · [MCC/Claude] · **Vendas do M011002 confirmadas no Omie** pela empresa; o sistema estava certo.
