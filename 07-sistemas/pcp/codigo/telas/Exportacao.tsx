@@ -12,7 +12,7 @@ import {
   resumoParaCsv,
   type ResumoExportacao,
 } from '@/services/pcp-exportacao'
-import { dataEHora } from '@/lib/pcp/formato'
+import { dataEHora, hojeSP } from '@/lib/pcp/formato'
 
 // Nome da coleção como a pessoa lê: sem o prefixo do sistema e sem sublinhado.
 const nomeColecao = (c: string) => String(c).replace(/^pcp_/, '').replace(/_/g, ' ')
@@ -76,7 +76,7 @@ const Exportacao = () => {
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `dados-american-goodies-${agora.toISOString().slice(0, 10)}.zip`
+      a.download = `dados-american-goodies-${hojeSP()}.zip`
       a.click()
       URL.revokeObjectURL(url)
       setResumo(final)
@@ -102,12 +102,12 @@ const Exportacao = () => {
       <ComoFunciona>
         <p>
           O arquivo é identificado como dados da American Goodies. Não leva senha, chave nem
-          segredo, mas contém dados dos seus clientes e fornecedores: guarde com cuidado e não
-          envie por e-mail.
+          segredo, mas contém dados dos seus clientes e fornecedores: guarde com cuidado e não envie
+          por e-mail.
         </p>
         <p>
-          As cópias das leituras do Omie e da Nuvemshop entram só como contagem, porque a fonte
-          pode ser lida de novo.
+          As cópias das leituras do Omie e da Nuvemshop entram só como contagem, porque a fonte pode
+          ser lida de novo.
         </p>
       </ComoFunciona>
       <div className="mb-4 flex flex-wrap gap-2">
@@ -142,8 +142,7 @@ const Exportacao = () => {
           </CardHeader>
           <CardContent className="text-sm space-y-1">
             <div className="text-xs text-muted-foreground">
-              {resumo.identificacao} · gerado em{' '}
-              {dataEHora(resumo.gerado_em)}
+              {resumo.identificacao} · gerado em {dataEHora(resumo.gerado_em)}
             </div>
             {resumo.linhas.map((l) => (
               <div key={l.colecao} className="flex flex-wrap gap-x-3">
@@ -151,7 +150,9 @@ const Exportacao = () => {
                 <span>{l.registros === null ? '—' : l.registros} registros</span>
                 <span>{l.exportada ? 'no pacote' : 'fora do pacote'}</span>
                 {l.motivo && (
-                  <span className="text-xs text-warning">{textoSeguro(l.motivo, 'fora do pacote')}</span>
+                  <span className="text-xs text-warning">
+                    {textoSeguro(l.motivo, 'fora do pacote')}
+                  </span>
                 )}
               </div>
             ))}

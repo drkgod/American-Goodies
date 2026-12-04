@@ -11,13 +11,19 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import ComoFunciona from '@/components/ComoFunciona'
 import { mensagemDeErro, semInformacao, textoSeguro } from '@/lib/pcp/textos'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import Aviso from '@/components/Aviso'
 import { dataEHora } from '@/lib/pcp/formato'
 
-const fmtData = (iso: string | null | undefined) =>
-  iso ? dataEHora(iso) : '—'
+const fmtData = (iso: string | null | undefined) => (iso ? dataEHora(iso) : '—')
 
 function MetaFonte({
   meta,
@@ -198,9 +204,7 @@ const Painel = () => {
         </Aviso>
       )}
 
-      {carregando && (
-        <Skeleton className="h-24 w-full" aria-label="Carregando" />
-      )}
+      {carregando && <Skeleton className="h-24 w-full" aria-label="Carregando" />}
 
       {!carregando && resposta && !resposta.disponivel && (
         <Aviso nivel="atencao">
@@ -234,9 +238,10 @@ const Painel = () => {
                 {estoque.resumo_por_unidade &&
                   Object.keys(estoque.resumo_por_unidade).length > 0 && (
                     <p className="text-sm mb-2">
-                      Resumo por unidade (nunca soma unidades distintas):{' '}
+                      Linhas de estoque por unidade (não é quantidade; nunca soma unidades
+                      distintas):{' '}
                       {Object.entries(estoque.resumo_por_unidade)
-                        .map(([u, n]) => `${n} ${u}`)
+                        .map(([u, n]) => `${n} linha(s) em ${u}`)
                         .join(' · ')}
                     </p>
                   )}
@@ -268,7 +273,9 @@ const Painel = () => {
                 </Table>
                 <Pendencias lista={estoque.pendencias} />
                 {estoque.nota && (
-                  <p className="text-xs text-muted-foreground mt-2">{textoSeguro(estoque.nota, '')}</p>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    {textoSeguro(estoque.nota, '')}
+                  </p>
                 )}
               </CardContent>
             </Card>

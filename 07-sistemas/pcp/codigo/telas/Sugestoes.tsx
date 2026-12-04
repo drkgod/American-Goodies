@@ -3,6 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import ComoFunciona from '@/components/ComoFunciona'
+import Aviso from '@/components/Aviso'
+import LeituraNoventa from '@/components/LeituraNoventa'
+import NumerosNoventa from '@/components/NumerosNoventa'
 import { semInformacao, textoSeguro } from '@/lib/pcp/textos'
 import {
   calcularSugestaoProducao,
@@ -21,10 +24,14 @@ import {
   type SugestaoAceitavel,
   type Rascunho,
 } from '@/lib/pcp/rascunho'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import Aviso from '@/components/Aviso'
-import LeituraNoventa from '@/components/LeituraNoventa'
-import NumerosNoventa from '@/components/NumerosNoventa'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 
 const CASOS: { rotulo: string; calcular: () => Sugestao }[] = [
   {
@@ -152,11 +159,7 @@ const Sugestoes = () => {
                 >
                   {aberta === s.id ? 'Ocultar memória' : 'Ver memória de cálculo'}
                 </Button>
-                <Button
-                  size="sm"
-                  disabled
-                  title="Nesta demonstração nada é publicado nem comprado"
-                >
+                <Button size="sm" disabled title="Nesta demonstração nada é publicado nem comprado">
                   Aceitar (indisponível na demonstração)
                 </Button>
               </div>
@@ -170,9 +173,15 @@ const Sugestoes = () => {
                     <TableBody>
                       {s.memoria.passos.map((p) => (
                         <TableRow key={p.nome}>
-                          <TableCell className="py-0.5 pr-2">{String(p.nome).replace(/_/g, ' ')}</TableCell>
-                          <TableCell className="py-0.5 pr-2">{p.valor ?? semInformacao()}</TableCell>
-                          <TableCell className="py-0.5 text-muted-foreground">{p.formula}</TableCell>
+                          <TableCell className="py-0.5 pr-2">
+                            {String(p.nome).replace(/_/g, ' ')}
+                          </TableCell>
+                          <TableCell className="py-0.5 pr-2">
+                            {p.valor ?? semInformacao()}
+                          </TableCell>
+                          <TableCell className="py-0.5 text-muted-foreground">
+                            {p.formula}
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

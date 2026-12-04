@@ -12,7 +12,7 @@ import {
   type RelatorioQualquer,
   type RodapeRelatorio,
 } from '@/services/pcp-relatorios'
-import { dataEHora } from '@/lib/pcp/formato'
+import { dataEHora, hojeSP } from '@/lib/pcp/formato'
 
 const BLOCOS = [
   ['producao', 'Produção: planejado, produzido e conferido'],
@@ -35,8 +35,7 @@ const Rodape = ({ r }: { r: RodapeRelatorio }) => (
   <div className="mt-3 border-t pt-2 text-xs text-muted-foreground space-y-1">
     <div>
       Período {r.periodo.de} a {r.periodo.ate} · fonte: {textoSeguro(r.fonte, 'sistema')} ·
-      atualizado em{' '}
-      {r.atualizado_em ? dataEHora(r.atualizado_em) : 'sem registro'}
+      atualizado em {r.atualizado_em ? dataEHora(r.atualizado_em) : 'sem registro'}
     </div>
     {r.lacunas.map((l) => (
       <div key={l} className="text-warning">
@@ -188,7 +187,7 @@ const Pedidos = ({ d }: { d: RelatorioPedidos }) => (
 )
 
 const Relatorios = () => {
-  const hoje = new Date().toISOString().slice(0, 10)
+  const hoje = hojeSP()
   const [de, setDe] = useState(`${hoje.slice(0, 8)}01`)
   const [ate, setAte] = useState(hoje)
   const [produto, setProduto] = useState('')
