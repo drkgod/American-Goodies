@@ -1,0 +1,12 @@
+ok consulta so os vendidos fora do catalogo, sem os cancelados
+ok inclui no catalogo em uso
+ok o que ja existia nao muda
+ok segundo clique nao repete consulta
+ok sem cadastro nao e consultado de novo
+ok bloqueio para na primeira
+ok guarda de bloqueio sem chamada
+ok erro para e nao mostra a chave
+ok espera 60 s depois de erro
+ok codigo repetido nao sobrescreve
+ok sem permissao tecnica
+11/11
