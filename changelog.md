@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- 2026-12-04 · [MCC/Claude] · **Segunda correção das permissões (Skip v0.0.254, ref 6cb509c):** a primeira não alcançou a lista que misturava códigos e nomes. Sem ação nova. Falta conferir; testes do projeto não rodaram.
 - 2026-12-04 · [MCC/Claude] · **Reparo das permissões gravadas como códigos (Skip v0.0.253, ref 29ad801),** autorizado pelo dono, sem conceder ação nova; /usuarios passa a ler a lista corretamente. Migration 0054 aplicada; falta conferir na tela. Testes do projeto não rodaram.
 - 2026-12-04 · [MCC/Claude] · **Vendas dos 90 dias conferem para todos os produtos** com a planilha da empresa (328 linhas). Dez produtos vendidos não estão no catálogo lido.
 - 2026-12-04 · [MCC/Claude] · **Leitura dos pedidos de compra completa (30 páginas),** disparada pelo dono, sem bloqueio. Falta conferir.

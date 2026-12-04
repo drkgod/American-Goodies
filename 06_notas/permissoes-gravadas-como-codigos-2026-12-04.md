@@ -5,3 +5,7 @@ No painel do banco, o perfil de uma pessoa real (administração) tem `acoes` e 
 ## Reparo (04/12, Skip v0.0.253, ref 29ad801)
 
 Autorizado pelo dono. A migration 0054 (aplicada em produção) decodifica de volta `acoes` e `pontos` gravados como códigos, sem conceder ação nova (`administrar_usuarios` nunca é devolvida por ela). Causa encontrada no código: `get()` de campo json devolve os bytes do texto, não a lista; a tela /usuarios lia assim (mostraria números e recusaria o administrador) e passou a usar `getString`. Simulador local da migration: 7 de 7. Testes do projeto não rodaram. **Não conferido:** quantos perfis mudaram (o registro do servidor não mostrou a contagem) e o resultado na tela.
+
+## Segunda correção (04/12, Skip v0.0.254, ref 6cb509c)
+
+A 0054 não alterou o perfil afetado (conferido no painel pelo dono: continuava com códigos). Causa agora comprovada no código: a 0028 (21/10) leu o campo com `get()` e acrescentou nomes ao fim dos bytes; a 0049 transformou os bytes em texto, gerando lista mista. A 0055 decodifica os códigos e mantém os nomes já gravados, sem `administrar_usuarios`. Simulador local: 7 de 7. Falta conferir no painel.
