@@ -227,3 +227,8 @@ Pela captura: 10 incluídos, sem cadastro 0, faltam 0, sem bloqueio. Os códigos
 - Com conta com acesso a faturamento, a tela mostra "Clientes do Omie sem unidade (1346)" (ativos, sem unidade). O endereço não aparecia na captura.
 - Há razões sociais de microempresa que trazem no nome um número de pessoa; capturas desta tela na evidência precisam cobrir os nomes.
 - Falta conferir contra o Omie.
+
+## 04/12/2026 10:30 — leitura 8 (vendas por mês)
+
+- Novembro de 2026: a tela informou "lido por inteiro", sem bloqueio nem falha. Quantidade de páginas e totais não aparecem na mensagem.
+- Falta conferir um produto contra o Omie e ler os demais meses.
