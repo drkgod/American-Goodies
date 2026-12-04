@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Largura medida no ar com o usuário de teste (CA-4-26): corrigidos o Painel no celular e um botão de Sugestões no tablet (Skip v0.0.259, publicado). Medição parcial.
+
 - Catálogo deixou de consultar o Omie ao abrir: o produto de conferência só é consultado no clique (Skip v0.0.258, publicado; build aprovado, sem prova no ar).
 
 - Leituras 6 (clientes) e 8 (vendas por mês) com botão na tela, guarda de bloqueio na leitura por mês e lista de clientes sem unidade (Skip v0.0.257, publicado). Simuladores: 46/46 e 7/7. Nenhuma chamada ao Omie foi feita.

@@ -1,0 +1,20 @@
+# Medição de largura no ar (CA-4-26) — 04/12/2026
+
+Produção, sessão do usuário de teste, navegador do app, larguras 360, 768 e 1280 px. Medido: largura da página e elementos além da borda (fora de tabelas com rolagem própria).
+
+## Telas com conteúdo medido
+
+Início, Painel, Catálogo, Sugestões, Sazonalidade, Conferências*, Consolidações*, Qualidade, Relatórios, Assistente, Exportação, Alertas.
+\* mostraram só a mensagem de falha ao carregar; o conteúdo não foi medido.
+
+## Achados e correção (Skip v0.0.259, ref f8218b1, publicado)
+
+- Painel em 360 px: os quadros iam a 516 px de largura e ficavam cortados (a página não rolava, o conteúdo sumia). Depois da correção, terminam em 344 px.
+- Sugestões em 768 px: o botão "Aceitar" ia a 775 px. Depois da correção, o botão mais à direita termina em 741 px.
+- Nas demais telas medidas não apareceu rolagem lateral nem corte. As duas corrigidas foram medidas de novo só na largura do defeito.
+
+## Fora da medição
+
+- Sem acesso para este usuário: Envio ao Omie, Fornecedores, Conversões, Histórico de preços, Requisições, Entregas.
+- Fora do menu deste usuário (não medidas): entre outras, Planejamento, Apontamentos, Recebimentos, Unidades, Preparação de pedidos, Pedidos manuais.
+- Capturas não foram salvas na evidência.
