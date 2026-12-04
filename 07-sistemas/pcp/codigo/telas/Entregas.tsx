@@ -4,14 +4,20 @@ import { Badge } from '@/components/ui/badge'
 import ComoFunciona from '@/components/ComoFunciona'
 import { mensagemDeErro } from '@/lib/pcp/textos'
 import { obterEntregas, type EntregaCompra, type RespostaEntregas } from '@/services/pcp-compras'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import Aviso from '@/components/Aviso'
 import { data as formatarData, dataEHora, numero, quantidade } from '@/lib/pcp/formato'
 import Paginacao, { fatiar } from '@/components/Paginacao'
 
-const data = (iso: string | null) =>
-  iso ? formatarData(iso) : 'sem previsão'
+const data = (iso: string | null) => (iso ? formatarData(iso) : 'sem previsão')
 
 const Entregas = () => {
   const [dados, setDados] = useState<RespostaEntregas | null>(null)
@@ -110,7 +116,9 @@ const Entregas = () => {
                 <TableBody>
                   {lista.map((x) => (
                     <TableRow key={x.pedido_id + x.linha_id} className="border-b align-top">
-                      <TableCell className="py-2 pr-3 font-mono">{x.numero ?? x.pedido_id}</TableCell>
+                      <TableCell className="py-2 pr-3 font-mono">
+                        {x.numero ?? x.pedido_id}
+                      </TableCell>
                       <TableCell className="py-2 pr-3 font-mono">{x.produto_id}</TableCell>
                       <TableCell className="py-2 pr-3">{data(x.data_prevista)}</TableCell>
                       <TableCell className="py-2 pr-3">

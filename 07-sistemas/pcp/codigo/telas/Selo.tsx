@@ -1,4 +1,12 @@
-import { Circle, CircleCheck, CircleX, Clock, FlaskConical, Send, type LucideIcon } from 'lucide-react'
+import {
+  Circle,
+  CircleCheck,
+  CircleX,
+  Clock,
+  FlaskConical,
+  Send,
+  type LucideIcon,
+} from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { grupoDoEstado, rotuloEstado, type GrupoSelo } from '@/lib/pcp/textos'
 

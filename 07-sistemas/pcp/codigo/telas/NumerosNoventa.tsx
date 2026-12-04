@@ -100,7 +100,9 @@ const NumerosNoventa = () => {
 
   // Tabela para conferir com o relatório do Omie: só produto, CFOP e quantidades, sem cliente ou valor.
   const baixar = () => {
-    const linhas = [['codigo', 'cfop', 'situacao', 'entra_no_total', 'unidade', 'quantidade', 'pedidos']]
+    const linhas = [
+      ['codigo', 'cfop', 'situacao', 'entra_no_total', 'unidade', 'quantidade', 'pedidos'],
+    ]
     for (const p of dados?.produtos ?? []) {
       for (const c of p.por_cfop ?? []) {
         linhas.push([
@@ -116,7 +118,7 @@ const NumerosNoventa = () => {
     }
     const texto = linhas.map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';'))
     const url = URL.createObjectURL(
-      new Blob(['\ufeff' + texto.join('\r\n')], { type: 'text/csv;charset=utf-8' }),
+      new Blob(['﻿' + texto.join('\r\n')], { type: 'text/csv;charset=utf-8' }),
     )
     const a = document.createElement('a')
     a.href = url
@@ -225,9 +227,8 @@ const NumerosNoventa = () => {
                     Vendido: {quantidades(p.vendido)} · Média por dia: {quantidades(p.media_dia)}
                   </p>
                   <p>
-                    Produzido:{' '}
-                    {p.produzido === null ? 'nada na leitura' : numero(p.produzido)} · Em ordens
-                    abertas:{' '}
+                    Produzido: {p.produzido === null ? 'nada na leitura' : numero(p.produzido)} · Em
+                    ordens abertas:{' '}
                     {p.em_aberto === null
                       ? 'nada na leitura'
                       : `${numero(p.em_aberto)} (${p.ordens_abertas} ordens)`}{' '}
