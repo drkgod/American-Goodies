@@ -221,3 +221,9 @@ Pela captura: 10 incluídos, sem cadastro 0, faltam 0, sem bloqueio. Os códigos
 - Página 1 de 31 conferida (49 com CNPJ, 1 sem) e leitura completa às 10:21 (último clique: 207 com CNPJ, 22 sem; nenhum sem dado). Sem bloqueio.
 - A tela da conclusão é do endereço de **preview**; falta confirmar se a lista existe na produção. Falta conferir contra o Omie.
 - No mesmo momento o Catálogo mostrou "ConsultarProduto status 500" no produto de conferência (ver nota).
+
+## 04/12/2026 — clientes na tela Unidades
+
+- Com conta com acesso a faturamento, a tela mostra "Clientes do Omie sem unidade (1346)" (ativos, sem unidade). O endereço não aparecia na captura.
+- Há razões sociais de microempresa que trazem no nome um número de pessoa; capturas desta tela na evidência precisam cobrir os nomes.
+- Falta conferir contra o Omie.
