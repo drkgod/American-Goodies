@@ -204,3 +204,7 @@ O quadro mostra produzido 1.017,2 (igual ao apurado pela empresa no Omie em 01/1
 ## Produção do M011003 conferida — captura do dono, 04/12/2026
 
 Produzido 848,71 no quadro, igual ao apurado no Omie. Vendido 751 CX (5.101 511, 6.101 221, 6.109 10, 5.949 9), já coberto pela conferência da planilha de todos os produtos. Com isso, vendas e produção dos 3 produtos conferem; compras a chegar seguem a conferir, e o 5.949 com o consultor.
+
+## Dez produtos vendidos incluídos no catálogo — 04/12/2026 10:13 (disparada pelo dono)
+
+Pela captura: 10 incluídos, sem cadastro 0, faltam 0, sem bloqueio. Os códigos são os mesmos 10 apontados na conferência com a planilha. Falta ver se aparecem como ativos e com o código no quadro de Sugestões.
