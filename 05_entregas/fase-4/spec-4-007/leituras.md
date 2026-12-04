@@ -196,3 +196,7 @@ Planilha da empresa (02/09 a 30/11) contra o arquivo baixado do sistema, só o q
 | M043131 | 9932837949 |
 
 Os dois lados incluem o 5.949, que segue para decisão do consultor.
+
+## Produção do M011002 conferida — captura do dono, 04/12/2026
+
+O quadro mostra produzido 1.017,2 (igual ao apurado pela empresa no Omie em 01/12) e vendido 892 CX com o mesmo detalhamento por CFOP já conferido. Falta ver a produção do M011003 (esperado 848,71).
