@@ -90,6 +90,7 @@ tarefas que já têm um.
   > Conferência 03/12: vendas do M011002 também conferem com o Omie (5.949: 9 CX, mesma decisão).
   > Resultado parcial (03/12): leitura 3 (fornecedores) completa, sem bloqueio. Falta conferir; faltam as leituras 4 a 8.
   > Resultado parcial (04/12): leitura 4 (pedidos de compra, preenche também as entregas) completa, sem bloqueio. Falta conferir; faltam as leituras 6 a 8.
+  > Conferência 04/12: vendas dos 90 dias iguais às da planilha da empresa em todos os produtos (328 linhas). Dez produtos vendidos não estão no catálogo lido.
 - [ ] Conferir no servidor todas as telas e rotas com o usuário de teste @"American Goodies"
   > Com os usuários de teste criados pelo dono, as rotas das fases 3 e 4 são chamadas no servidor, com tudo marcado como demonstração, e as provas de todas as fases rodam. SPEC-4-007 · CA-4-28.
 - [/] Preparar a sessão final: provas de ponta a ponta e roteiro de cada área @"American Goodies"

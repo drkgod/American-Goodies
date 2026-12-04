@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- 2026-12-04 · [MCC/Claude] · **Vendas dos 90 dias conferem para todos os produtos** com a planilha da empresa (328 linhas). Dez produtos vendidos não estão no catálogo lido.
 - 2026-12-04 · [MCC/Claude] · **Leitura dos pedidos de compra completa (30 páginas),** disparada pelo dono, sem bloqueio. Falta conferir.
 - 2026-12-04 · [MCC/Claude] · **Baixar o vendido por CFOP (Skip v0.0.252, ref 5155306)** e aviso de leitura em andamento. Testes do projeto não rodaram.
 

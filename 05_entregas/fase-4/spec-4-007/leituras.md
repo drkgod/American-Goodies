@@ -173,3 +173,26 @@ Página 30 de 30, sem bloqueio; nenhuma linha sem preço, quantidade ou produto 
 ## Botão para baixar o vendido por CFOP — 04/12/2026
 
 v0.0.252 (ref 5155306): CSV com produto, CFOP, situação, unidade, quantidade e pedidos, para comparar com o relatório da empresa (recebido em planilha, 328 linhas). Aviso de leitura em andamento corrigido. Sem chamada ao Omie.
+
+## Vendas dos 90 dias conferidas para todos os produtos — 04/12/2026
+
+Planilha da empresa (02/09 a 30/11) contra o arquivo baixado do sistema, só o que entra no total, por produto, CFOP e unidade:
+
+- 328 linhas de cada lado, 146 produtos; total 15.978 dos dois lados (unidades somadas apenas para o fechamento).
+- **300 linhas idênticas em quantidade e número de pedidos; nenhuma diferença de valor.**
+- 28 linhas (10 produtos) só diferem no código: o sistema mostra o id do Omie porque o produto não está no catálogo lido. Quantidade, pedidos e CFOP batem aos pares (casamento feito pelos números).
+
+| Código no relatório | Id que o sistema mostra |
+|---|---|
+| A07308700 | 9929919648 |
+| M02300100 | 9929908099 |
+| M02300300 | 9929725049 |
+| M02300500 | 9929906200 |
+| M02300600 | 9929905066 |
+| M02300800 | 9929904088 |
+| M02301000 | 9929920560 |
+| M02301100 | 9929921056 |
+| M02301200 | 9929906928 |
+| M043131 | 9932837949 |
+
+Os dois lados incluem o 5.949, que segue para decisão do consultor.
