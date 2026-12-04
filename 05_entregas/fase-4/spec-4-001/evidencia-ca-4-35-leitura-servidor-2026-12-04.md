@@ -3,7 +3,7 @@
 ## O que foi lido
 Os 152 arquivos do servidor do projeto Skip 62774 (`pocketbase/hooks` e `pocketbase/migrations`):
 primeiro os que chamam o Omie ou mexem com senha e conta; depois os demais, em lotes: as 98 rotas
-(`pocketbase/hooks`) e as 54 migrações. A contagem "cerca de 165" dos registros anteriores estava errada. Da pasta `src/` (176 arquivos), 120 lidos até aqui: serviços, acesso, login,
+(`pocketbase/hooks`) e as 54 migrações. A contagem "cerca de 165" dos registros anteriores estava errada. Da pasta `src/` (176 arquivos), 145 verificados até aqui: serviços, acesso, login,
 senha, usuários e regras em `src/lib/pcp` e componentes e todas as telas, sem chave nem senha no código.
 
 ## Resultado
@@ -25,4 +25,6 @@ senha, usuários e regras em `src/lib/pcp` e componentes e todas as telas, sem c
   continuam no histórico do repositório.
 
 ## O que falta
-Ler os 56 arquivos restantes de `src/`. O critério continua aberto.
+Ler os 31 arquivos restantes de `src/`. O critério continua aberto.
+
+Sexto lote: o mapa do banco (`src/lib/pocketbase/schema.json`) foi verificado por busca automática, não linha a linha, sem chave ou senha. Nele, das 50 coleções, só a de usuários tem regra de acesso para quem está logado (as demais passam pelo servidor); essa regra permite à pessoa excluir a própria conta. Não foi testado nem alterado.
