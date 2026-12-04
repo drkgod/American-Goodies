@@ -1,0 +1,8 @@
+ok primeira pagina
+ok segunda completa o mes
+ok mes completo nao consulta de novo
+ok misuse_api_process e bloqueio
+ok espera apos bloqueio
+ok espera 60 s apos falha
+ok bloqueio de outra leitura vale aqui
+7/7

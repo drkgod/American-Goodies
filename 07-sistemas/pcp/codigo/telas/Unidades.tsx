@@ -13,7 +13,14 @@ import {
   salvarUnidade,
   type RespostaUnidades,
 } from '@/services/pcp-faturamento'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import Escolha from '@/components/Escolha'
 import Aviso from '@/components/Aviso'
@@ -33,7 +40,9 @@ const textoDoErro = (e: any): string => {
   if (d?.erro === 'conflito_de_versao') return mensagemDeErro({ status: 409 })
   if (d?.erro === 'unidade_nao_cadastrada') return 'Cadastre a unidade deste cliente antes.'
   if (d?.erro === 'nada_a_revisar') return 'Este nome não está aguardando revisão.'
-  return e?.status ? mensagemDeErro(e) : 'Não foi possível concluir agora. Tente de novo em instantes.'
+  return e?.status
+    ? mensagemDeErro(e)
+    : 'Não foi possível concluir agora. Tente de novo em instantes.'
 }
 
 const Unidades = () => {
@@ -43,6 +52,7 @@ const Unidades = () => {
   const [u, setU] = useState({ cliente: '', unidade: '', nome: '', tipo: 'franquia' })
   const [nc, setNc] = useState({ canal: 'nuvemshop', cliente: '', nome: '' })
   const [pr, setPr] = useState({ chave: '', item: '', preco: '', unidade: '', vig: '' })
+  const [buscaCliente, setBuscaCliente] = useState('')
 
   const carregar = useCallback(() => {
     obterUnidades()
@@ -78,6 +88,18 @@ const Unidades = () => {
 
   const versaoAtual = (cliente: string) =>
     dados?.unidades.find((x) => x.cliente_omie === cliente.trim())?.versao ?? 0
+
+  // Clientes lidos do Omie que ainda não têm unidade (leitura 6).
+  const semUnidade: {
+    codigo: string
+    razao_social: string
+    nome_fantasia: string
+    fornecedor: boolean
+  }[] = (dados as any)?.clientes_sem_unidade ?? []
+  const termo = buscaCliente.trim().toLowerCase()
+  const achados = semUnidade.filter((c) =>
+    `${c.codigo} ${c.razao_social} ${c.nome_fantasia}`.toLowerCase().includes(termo),
+  )
 
   return (
     <div className="container mx-auto py-8 px-4">
@@ -156,6 +178,53 @@ const Unidades = () => {
         </Card>
       )}
 
+      {semUnidade.length > 0 && (
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle className="text-base">
+              Clientes do Omie sem unidade ({semUnidade.length})
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            <Input
+              placeholder="Buscar por nome ou código"
+              value={buscaCliente}
+              onChange={(e) => setBuscaCliente(e.target.value)}
+            />
+            {achados.slice(0, 30).map((c) => (
+              <div key={c.codigo} className="flex flex-wrap items-center gap-2 border-b pb-2">
+                <span className="font-mono">{c.codigo}</span>
+                <span>
+                  {c.razao_social}
+                  {c.nome_fantasia ? ` (${c.nome_fantasia})` : ''}
+                </span>
+                {dados?.pode_editar && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="ml-auto"
+                    onClick={() =>
+                      setU({
+                        cliente: c.codigo,
+                        unidade: '',
+                        nome: c.nome_fantasia,
+                        tipo: 'franquia',
+                      })
+                    }
+                  >
+                    Usar no cadastro
+                  </Button>
+                )}
+              </div>
+            ))}
+            <p className="text-xs text-muted-foreground">
+              Mostrando {Math.min(30, achados.length)} de {achados.length}. “Usar no cadastro”
+              preenche o formulário acima.
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       {dados && dados.unidades.length === 0 && (
         <Card className="mb-6">
           <CardContent className="py-6 text-sm">
@@ -183,7 +252,9 @@ const Unidades = () => {
                   <TableCell className="py-2 pr-3 font-mono">{x.cliente_omie}</TableCell>
                   <TableCell className="py-2 pr-3">{x.unidade}</TableCell>
                   <TableCell className="py-2 pr-3">{x.nome_fantasia_operacional}</TableCell>
-                  <TableCell className="py-2 pr-3">{TIPOS[x.tipo] ?? rotuloEstado(x.tipo)}</TableCell>
+                  <TableCell className="py-2 pr-3">
+                    {TIPOS[x.tipo] ?? rotuloEstado(x.tipo)}
+                  </TableCell>
                   <TableCell className="py-2 pr-3">{x.versao}</TableCell>
                   <TableCell className="py-2">
                     {x.alterado_por}, {formatarData(x.alterado_em)}
@@ -387,15 +458,16 @@ const Unidades = () => {
             </TableHeader>
             <TableBody>
               {dados.tabela.map((p) => (
-                <TableRow key={p.chave + p.item + p.vigencia_inicio + p.versao} className="border-b">
+                <TableRow
+                  key={p.chave + p.item + p.vigencia_inicio + p.versao}
+                  className="border-b"
+                >
                   <TableCell className="py-2 pr-3 font-mono">{p.chave}</TableCell>
                   <TableCell className="py-2 pr-3 font-mono">{p.item}</TableCell>
                   <TableCell className="py-2 pr-3">
                     {moeda(p.preco)} / {p.unidade}
                   </TableCell>
-                  <TableCell className="py-2 pr-3">
-                    {formatarData(p.vigencia_inicio)}
-                  </TableCell>
+                  <TableCell className="py-2 pr-3">{formatarData(p.vigencia_inicio)}</TableCell>
                   <TableCell className="py-2">{p.versao}</TableCell>
                 </TableRow>
               ))}

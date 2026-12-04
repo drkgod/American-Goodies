@@ -42,4 +42,6 @@ ok pedidos: codigo, fornecedor, preco e data
 ok pedidos: preco ausente fica vazio, nunca zero
 ok pedidos: entregas
 ok pedidos: releitura atualiza sem duplicar e mantem a classificacao
-44/44
+ok clientes: sem filtro de marca
+ok clientes: pessoa fisica e contato nao sao guardados
+46/46

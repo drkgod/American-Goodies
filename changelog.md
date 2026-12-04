@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Leituras 6 (clientes) e 8 (vendas por mês) com botão na tela, guarda de bloqueio na leitura por mês e lista de clientes sem unidade (Skip v0.0.257, publicado). Simuladores: 46/46 e 7/7. Nenhuma chamada ao Omie foi feita.
+
 - 2026-12-04 · [MCC/Claude] · **Os 10 produtos vendidos que faltavam entraram no catálogo** (leitura disparada pelo dono, sem bloqueio).
 - 2026-12-04 · [MCC/Claude] · **Incluir produtos vendidos que faltam no catálogo (Skip v0.0.256, ref df92f72),** com o ok do dono. Simulador 11 de 11; sem chamada real; testes do projeto não rodaram.
 - 2026-12-04 · [MCC/Claude] · **Vendas e produção de M011001, M011002 e M011003 conferem** com o Omie (30/11 como corte). Falta conferir compras a chegar; o CFOP 5.949 segue com o consultor.

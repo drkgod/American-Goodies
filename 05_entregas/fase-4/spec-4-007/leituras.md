@@ -208,3 +208,10 @@ Produzido 848,71 no quadro, igual ao apurado no Omie. Vendido 751 CX (5.101 511,
 ## Dez produtos vendidos incluídos no catálogo — 04/12/2026 10:13 (disparada pelo dono)
 
 Pela captura: 10 incluídos, sem cadastro 0, faltam 0, sem bloqueio. Os códigos são os mesmos 10 apontados na conferência com a planilha. Falta ver se aparecem como ativos e com o código no quadro de Sugestões.
+
+## 04/12/2026 — preparo das leituras 6, 7 e 8 (Skip v0.0.257)
+
+- Leitura 6 (clientes): botão no Catálogo; clientes sem unidade aparecem na tela Unidades. Prova no simulador (46/46).
+- Leitura 7 (fontes dos alertas): não consulta o Omie; usa os dados gravados e depende dos parâmetros aprovados.
+- Leitura 8 (vendas por mês): botão em /historico-vendas; para em bloqueio ou falha. Prova no simulador (7/7).
+- Nenhuma das leituras foi executada.

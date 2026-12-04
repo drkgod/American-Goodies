@@ -60,3 +60,9 @@ Fonte: WSDL público do método, só leitura da documentação; nenhuma chamada 
 - **Leitura:** `ListarPedidos` (produtos/pedido/) com `data_faturamento_de` e `data_faturamento_ate` (campos do WSDL público; nenhuma chamada à conta), uma página por chamada (`registros_por_pagina` 20, `apenas_resumo` N para trazer `det`). Fim = `pagina >= total_de_paginas`.
 - **Regra de pedido (mapa de 21/10):** entra só pedido faturado com `infoCadastro.dFat`; saem cancelado, denegado, devolvido e devolvido parcial; item sem código ou sem quantidade válida é ignorado (nunca zero). Mês só conta como lido quando a última página entrou.
 - **Não confirmado numa amostra real (chave bloqueada, CL-PEND-006):** que o filtro `data_faturamento_*` devolva exatamente os pedidos faturados no intervalo; a rota confere a data de cada pedido e ignora os que caírem fora do mês.
+
+## Clientes (geral/clientes/) — leitura 6 da SPEC-4-007 (04/12/2026)
+
+- **Leitura:** `ListarClientes`, lista `clientes_cadastro`, parâmetros `pagina`, `registros_por_pagina` 50 e `apenas_importado_api` N; fim por `total_de_paginas`. É o mesmo método da leitura de fornecedores, sem o filtro de marcador.
+- **Campos guardados:** `codigo_cliente_omie`, `razao_social`, `nome_fantasia`, `cnpj_cpf` (só CNPJ de 14 dígitos), `inativo` e a marcação de fornecedor em `tags`. Sem contato, endereço ou banco; pessoa física não é guardada.
+- **Estado:** ainda não provado na conta para clientes; a primeira página lida é a amostra a conferir. Registrado após a publicação (v0.0.257) e antes de qualquer chamada.

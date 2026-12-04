@@ -172,4 +172,13 @@ respostas = [pag([ped(1, 5)], 'pedidos_pesquisa', 1, 'nTotalPaginas')]
 chamar('pedidos_compra')
 ok(banco.pcp_precos_compra.length === 2 && pr.get('preco_unitario') === 5 && pr.getString('classificacao_compras') === 'insumo', 'pedidos: releitura atualiza sem duplicar e mantem a classificacao')
 
+
+// leitura 6: clientes, só empresa
+handler = leitura; novoBanco(true); enviados = []
+respostas = [pag([{ codigo_cliente_omie: 1, razao_social: 'Empresa', cnpj_cpf: '00.000.000/0001-00', email: 'x', tags: [] }, { codigo_cliente_omie: 2, razao_social: 'Pessoa', cnpj_cpf: '000.000.000-00' }], 'clientes_cadastro', 1)]
+r = chamar('clientes').o
+ok(enviados[0].call === 'ListarClientes' && !enviados[0].param[0].clientesFiltro, 'clientes: sem filtro de marca')
+const cl = banco.pcp_dados.map((x) => x.getString('conteudo')).join()
+ok(r.documentos === 1 && r.fora_da_janela === 1 && cl.indexOf('Pessoa') < 0 && cl.indexOf('email') < 0, 'clientes: pessoa fisica e contato nao sao guardados')
+
 print(total - falhas + '/' + total)
