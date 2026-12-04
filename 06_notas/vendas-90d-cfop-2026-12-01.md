@@ -24,3 +24,7 @@ As 21 CX são exatamente os pedidos de 30/11 (5.101: 7 CX/4 pedidos; 6.101: 14 C
 ## Confirmado (03/12)
 
 A empresa confirmou o 30/11 no Omie: o sistema está certo e as 21 CX eram do relatório. Para o consultor fica só a pergunta: o 5.949 (remessa) deve sair da venda dos 90 dias? No M011001 são 10 CX de 1.449.
+
+## Novembro de 2026 (04/12)
+
+Os 465 do M011001 em novembro, iguais no sistema e no Omie, incluem 4 CX do CFOP 5.949 (remessa). A decisão sobre o 5.949 vale também para as vendas por mês.

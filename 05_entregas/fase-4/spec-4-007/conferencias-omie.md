@@ -22,3 +22,21 @@ Em cada item, responda "bate" ou informe o valor que aparece no Omie. É só con
 ## Produtos
 10. **M011001, M011002 e M011003:** descrição, unidade e saldo em estoque (o do sistema é de 30/11).
 11. **Produtos incluídos em 04/12:** estão ativos? A07308700, M043131, M02300100, M02300300, M02300500, M02300600, M02300800, M02301000, M02301100 e M02301200.
+
+## Resultado (enviado pelo dono em 04/12/2026)
+
+Preços, códigos e nomes de fornecedores e clientes recebidos não foram copiados para o repositório.
+
+| Item | Resultado |
+|---|---|
+| 1. Vendas M011001, novembro | **Bate:** 465 (5.101: 273; 6.101: 178; 6.109: 10; 5.949: 4) |
+| 2. Pedido 1280 | **Bate:** o Omie também mostra 28/07/2002; a data está assim na origem |
+| 3. Pedido 888 | Os dois itens recebidos por completo (50 de 50 KG) |
+| 4. Pedidos 875 e 1066 | **Bate:** itens, quantidades, recebido e previsão |
+| 5. Pedidos antigos | **Bate:** 62 itens não recebidos por completo, em 52 pedidos. 18, 35, 54 e 155 têm saldo a receber. "Aberto ou encerrado" foi deduzido pelo saldo; não há situação em texto |
+| 6. Preços | Informados pelo Omie; **não comparados** com o sistema |
+| 7. Total de fornecedores | **Difere:** Omie 890, sistema 888 (lido em 03/12). Causa não confirmada |
+| 8. Fornecedor de amostra | Ativo no Omie; **não comparado** com o sistema |
+| 9. Três clientes | Ativos no Omie; **não comparados** com o sistema |
+| 10. M011001 a M011003 | Descrição e unidade (CX) **batem**. Saldo **não comparável**: Omie consultado em 04/12, sistema de 30/11 |
+| 11. Dez produtos incluídos | **Conferido:** os 10 existem e estão ativos |

@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Conferências no Omie recebidas do dono: vendas, pedidos de compra, linhas em aberto e produtos incluídos batem; fornecedores diferem em 2; preços, amostras e saldo seguem sem comparação.
+
 - Página de erro com botão "Voltar ao início" e nas cores do sistema (CA-4-10; Skip v0.0.261, publicado e conferido no ar). Testes da SPEC não rodados nesta versão.
 
 - E-mails de funcionários retirados de quatro registros da fase 2 (trocados pela função da conta). O histórico do repositório não foi alterado.

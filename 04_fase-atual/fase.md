@@ -93,6 +93,7 @@ tarefas que já têm um.
   > Conferência 03/12: vendas do M011001 conferem com o Omie (o dia 30/11 faltava no relatório). Resta decidir o CFOP 5.949 (10 CX).
   > Conferência 03/12: vendas do M011002 também conferem com o Omie (5.949: 9 CX, mesma decisão).
   > Resultado parcial (03/12): leitura 3 (fornecedores) completa, sem bloqueio. Falta conferir; faltam as leituras 4 a 8.
+  > Conferência 04/12 no Omie: batem as vendas de novembro do M011001 (465), os pedidos de compra amostrados, as 62 linhas em aberto e os 10 produtos incluídos. Fornecedores diferem (890 no Omie, 888 no sistema); preços, amostras de fornecedor e clientes e saldo não foram comparados. Registro em `05_entregas/fase-4/spec-4-007/conferencias-omie.md`.
   > Resultado parcial (04/12): leitura 4 (pedidos de compra, preenche também as entregas) completa, sem bloqueio. Falta conferir; faltam as leituras 6 a 8.
   > Conferência 04/12: vendas dos 90 dias iguais às da planilha da empresa em todos os produtos (328 linhas). Dez produtos vendidos não estão no catálogo lido.
 - [ ] Conferir no servidor todas as telas e rotas com o usuário de teste @"American Goodies"
