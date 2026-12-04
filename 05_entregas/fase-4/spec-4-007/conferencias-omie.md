@@ -8,9 +8,9 @@ Em cada item, responda "bate" ou informe o valor que aparece no Omie. É só con
 ## Pedidos de compra
 2. **Pedido 1280:** qual é a previsão de entrega? O sistema mostra 28/07/2002.
 3. **Pedido 888:** os itens M043074 (50 KG) e M043084 (50 KG) foram recebidos por completo?
-4. **Dois pedidos em aberto** (números: ______ e ______): conferir itens, quantidade pedida, quantidade recebida e previsão.
-5. **Total em aberto:** quantos pedidos e quantos itens ainda não foram recebidos?
-6. **Preço:** nos dois pedidos do item 4, qual é o preço unitário de cada item?
+4. **Pedidos 875 e 1066:** conferir itens, quantidade pedida, recebida e previsão. O sistema mostra: 875, H043004 com 5.000 PA pedidos e 100 recebidos, e H043015 com 14.000 PA e 280 recebidos, previsão 27/02/2026; 1066, M043017 com 100 PA e nada recebido, previsão 28/05/2026.
+5. **Pedidos antigos:** o sistema mostra 62 linhas em aberto, várias desde 2024. No Omie, os pedidos 18, 35, 54 e 155 ainda estão em aberto ou foram encerrados? Quantos pedidos e itens o Omie mostra como não recebidos no total?
+6. **Preço:** nos pedidos 875 e 1066, qual é o preço unitário de cada item?
 
 ## Fornecedores
 7. **Total:** quantos fornecedores existem? O sistema mostra 888 (lido em 03/12).

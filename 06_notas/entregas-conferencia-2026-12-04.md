@@ -10,3 +10,9 @@ Pontos a conferir:
 ## Andamento
 
 Com o ok do dono, publicado em 04/12 (Skip v0.0.255, ref f4f4a9a): em aberto primeiro e total de linhas em aberto. As linhas recebidas continuam na lista. Sobre 2002: a conversão da data só reordena dia, mês e ano recebidos do Omie, então o ano veio assim na leitura; falta conferir no Omie. Testes do projeto não rodaram.
+
+## Linhas em aberto coladas pelo dono (04/12/2026)
+
+- A tela mostra 62 linhas em aberto. Na primeira página há 50, de 44 pedidos, com previsões de 2024 a 2026, todas atrasadas.
+- A leitura "compras a chegar" de 03/12 tinha 6 pedidos e 10 itens. Hipótese não confirmada: pedidos encerrados no Omie com saldo não recebido aparecem aqui como em aberto. Os critérios das duas leituras são diferentes; conferir no Omie antes de mudar qualquer coisa.
+- Os pedidos 610 aparecem com fornecedor "não informado".
