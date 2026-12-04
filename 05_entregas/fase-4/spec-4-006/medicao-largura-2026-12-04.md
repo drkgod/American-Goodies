@@ -18,3 +18,8 @@ Início, Painel, Catálogo, Sugestões, Sazonalidade, Conferências*, Consolida�
 - Sem acesso para este usuário: Envio ao Omie, Fornecedores, Conversões, Histórico de preços, Requisições, Entregas.
 - Fora do menu deste usuário (não medidas): entre outras, Planejamento, Apontamentos, Recebimentos, Unidades, Preparação de pedidos, Pedidos manuais.
 - Capturas não foram salvas na evidência.
+
+## Segunda medição, com as áreas do usuário de teste ampliadas
+
+- Conferências, Consolidações, Envio ao Omie, Fornecedores, Conversões, Histórico de preços, Requisições, Entregas, Recebimentos, Unidades, Preparação de pedidos e Pedidos manuais: em 360, 768 e 1280 px, abriram sem falha e sem elemento além da borda (fora de tabelas com rolagem própria).
+- Planejamento, Parâmetros e Apontamentos: acesso restrito, não medidas (ver nota sobre as áreas). Parâmetros de alertas e Usuários: não medidas.
