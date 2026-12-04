@@ -200,3 +200,7 @@ Os dois lados incluem o 5.949, que segue para decisão do consultor.
 ## Produção do M011002 conferida — captura do dono, 04/12/2026
 
 O quadro mostra produzido 1.017,2 (igual ao apurado pela empresa no Omie em 01/12) e vendido 892 CX com o mesmo detalhamento por CFOP já conferido. Falta ver a produção do M011003 (esperado 848,71).
+
+## Produção do M011003 conferida — captura do dono, 04/12/2026
+
+Produzido 848,71 no quadro, igual ao apurado no Omie. Vendido 751 CX (5.101 511, 6.101 221, 6.109 10, 5.949 9), já coberto pela conferência da planilha de todos os produtos. Com isso, vendas e produção dos 3 produtos conferem; compras a chegar seguem a conferir, e o 5.949 com o consultor.
