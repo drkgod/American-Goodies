@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Página de erro com botão "Voltar ao início" e nas cores do sistema (CA-4-10; Skip v0.0.261, publicado e conferido no ar). Testes da SPEC não rodados nesta versão.
+
 - E-mails de funcionários retirados de quatro registros da fase 2 (trocados pela função da conta). O histórico do repositório não foi alterado.
 
 - CA-4-35 (parcial): os 152 arquivos do servidor lidos direto (rotas e migrações) e os 176 de `src/`, sem chave ou senha no código; espelho ajustado e sem as listas de contas de pessoas nas migrações 0019 e 0021 a 0025.
