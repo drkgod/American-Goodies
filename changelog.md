@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- 2026-12-04 · [MCC/Claude] · **Entregas mostra as 2225 linhas lidas.** A conferir: previsão em 2002 num pedido e a lista misturar recebidos com o que está em aberto.
 - 2026-12-04 · [MCC/Claude] · **Histórico de preços mostra os pedidos lidos** (captura do dono, conta do comprador): 2225 linhas a classificar, atualização de 04/12 09:18. Falta conferir linhas com o Omie e classificar. A lista identifica o pedido pelo código interno, não pelo número.
 - 2026-12-04 · [MCC/Claude] · **Compras liberada para o comprador** pelo dono em /usuarios; Fornecedores abre com 888 registros do Omie (lidos em 03/12), conforme captura no endereço de preview. Falta conferir a contagem com o Omie.
 - 2026-12-04 · [MCC/Claude] · **Pedido do dono registrado para o consultor:** entrada para a tela de Usuários dentro do sistema.
