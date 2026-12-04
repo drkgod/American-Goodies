@@ -150,9 +150,7 @@ const Usuarios = () => {
         <p>Desativar o acesso não apaga o histórico da pessoa: ela perde a entrada no sistema.</p>
       </ComoFunciona>
 
-      {aviso && (
-        <Aviso nivel="info">{aviso}</Aviso>
-      )}
+      {aviso && <Aviso nivel="info">{aviso}</Aviso>}
 
       {(dados.sem_perfil > 0 || dados.perfis_orfaos > 0) && (
         <Aviso nivel="atencao" topo>
