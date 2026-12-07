@@ -1,5 +1,9 @@
 # Changelog operacional
 
+## 2026-12-07
+
+- Medição no ar de 30 telas em três larguras sem rolagem para o lado e capturas das quatro telas do chão de fábrica; quatro achados registrados em `spec-4-006/medicao-largura-2026-12-07.md`. Nada alterado no sistema.
+
 ## 2026-12-04
 
 - Parâmetros do PCP recebidos, incompletos para aprovação (`06_notas/parametros-pcp-recebidos-2026-12-04.md`). Nada digitado no sistema.
