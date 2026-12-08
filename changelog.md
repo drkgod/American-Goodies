@@ -1,5 +1,9 @@
 # Changelog operacional
 
+## 2026-12-08
+
+- Preparação de pedidos em páginas de 50 com busca, volumes com teclado decimal (sem aceitar fração) e botão de parcela sem corte no tablet (Skip v0.0.263, publicado e conferido no ar).
+
 ## 2026-12-07
 
 - Medição no ar de 30 telas em três larguras sem rolagem para o lado e capturas das quatro telas do chão de fábrica; quatro achados registrados em `spec-4-006/medicao-largura-2026-12-07.md`. Nada alterado no sistema.

@@ -24,3 +24,12 @@ Capturas em `capturas/` (quatro telas, três larguras).
 2. Em 768 px, o texto do botão "Registrar parcela" aparece cortado.
 3. Preparação de pedidos desenha os 5.393 pedidos de uma vez (cerca de 137 mil elementos): lenta para carregar, risco no celular.
 4. Preparação de pedidos informa última leitura em 08/10/2026.
+
+## Correções (08/12/2026, Skip v0.0.263, ref f61919e, publicado e conferido no ar)
+
+- Preparação de pedidos em páginas de 50 (108 páginas, cerca de 1.300 elementos por página), com busca pelo número do pedido. A página 2 abre e a busca por um número traz um só cartão. A leitura no servidor continua demorando mais de 10 segundos.
+- "Volumes contados" com `inputmode="decimal"`. Ao digitar "1,5" o valor aparece, há aviso e "Registrar volumes" fica bloqueado. Nada foi registrado.
+- "Registrar parcela" inteiro em 768 px.
+- Sem mudança: o selo do Skip sobre o botão fixo e a falta do painel "Filtros" na Preparação (há agora só a busca).
+
+O Skip passou na instalação, análise estática, build e integrações; os testes do projeto não rodaram.
