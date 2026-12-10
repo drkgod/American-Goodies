@@ -1,5 +1,9 @@
 # Changelog operacional
 
+## 2026-12-10
+
+- Cadastro dos parâmetros do PCP adiado: o PCP ainda não tem essas informações. As partes que dependem deles ficam pendentes.
+
 ## 2026-12-08
 
 - Preparação de pedidos em páginas de 50 com busca, volumes com teclado decimal (sem aceitar fração) e botão de parcela sem corte no tablet (Skip v0.0.263, publicado e conferido no ar).

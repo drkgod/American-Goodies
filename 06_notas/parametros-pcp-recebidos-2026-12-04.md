@@ -26,3 +26,13 @@ Para o consultor: lote por produto, mínimo semanal, capacidade em teto absoluto
 
 - Margem: 15% sobre a média semanal. Não há campo de margem nas telas de parâmetros.
 - Sazonalidade: recomendação de 3 anos completos em escala comparável; falta confirmar como regra.
+
+## Adiado (10/12/2026, informado pelo dono)
+
+O PCP não tem hoje capacidade por dia, lote, horizonte, recursos, parâmetros de alerta nem regra de histórico e sazonalidade. O cadastro fica para depois. Nada foi preenchido nem presumido; CL-PEND-001 segue pendente.
+
+Enquanto isso:
+- a programação real não é publicada, e Apontamentos e Conferências ficam sem dados reais;
+- os alertas que dependem de parâmetro não são calculados;
+- as sugestões continuam em demonstração e a sazonalidade segue como "histórico insuficiente";
+- na sessão final, esses itens entram como pendências, salvo se os parâmetros chegarem antes.
