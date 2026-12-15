@@ -1,5 +1,9 @@
 # Changelog operacional
 
+## 2026-12-15
+
+- Testes rodados pela primeira vez com Node na versão atual: 426 testes, 410 passaram. Quatro critérios de acabamento (CA-4-15, 17, 20 e 21) falharam e as tarefas seguem abertas; detalhes em `05_entregas/fase-4/regressao-2026-12-15/`.
+
 ## 2026-12-10
 
 - Cadastro dos parâmetros do PCP adiado: o PCP ainda não tem essas informações. As partes que dependem deles ficam pendentes.

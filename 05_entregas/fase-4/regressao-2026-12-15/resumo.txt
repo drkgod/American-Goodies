@@ -1,0 +1,25 @@
+ℹ cancelled 0
+ℹ duration_ms 1097.4
+ℹ fail 16
+ℹ pass 410
+ℹ skipped 0
+ℹ suites 0
+ℹ tests 426
+ℹ todo 0
+✖ CA-4-15: nenhum texto de tela tem padrão proibido fora da lista de exceções
+✖ CA-4-17: todo estado usado pelas telas tem rótulo no dicionário, e o rótulo é limpo
+✖ CA-4-20: sem <table, <select, cores fixas, window.alert/confirm/prompt nem "Carregando" visível
+✖ CA-4-21: todo estado do dicionário tem grupo; estado sem grupo cai no neutro
+✖ T4-neg: fila bloqueada (divergência/ausência) → aprovação negada
+✖ banner permanente de demonstração nas duas telas
+✖ failing tests:
+✖ isolamento: provider e telas sem chamada de rede ou referência a ERP/canal
+✖ navegação: rotas /catalogo e /painel registradas em App.tsx
+✖ provider: estados vazio/indisponivel/falha não fabricam dado
+✖ provider: fixtures exatas da SPEC no estado ok
+✖ tests/pcp/spec-1-001.test.mjs
+✖ tests/pcp/spec-1-002.test.mjs
+✖ tests/pcp/spec-1-003.test.mjs
+✖ tests/pcp/spec-2-002-reprogramacao.test.mjs
+✖ tests/pcp/spec-2-003-ponto.test.mjs
+✖ tests/pcp/spec-2-006-rascunho.test.mjs
