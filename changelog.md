@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+- Corrigidos os quatro critérios de acabamento que os testes apontaram (rótulos e grupos de estado, cores do tema em Conferências, textos sem nome interno): 414 de 426 testes passam; as 12 falhas restantes não são da obra. Skip v0.0.265, publicado; telas ainda não conferidas com sessão aberta.
+
 - Testes rodados pela primeira vez com Node na versão atual: 426 testes, 410 passaram. Quatro critérios de acabamento (CA-4-15, 17, 20 e 21) falharam e as tarefas seguem abertas; detalhes em `05_entregas/fase-4/regressao-2026-12-15/`.
 
 ## 2026-12-10
