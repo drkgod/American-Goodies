@@ -53,3 +53,14 @@ Pedido → sugestão → programação → apontamento → conferência → apro
 - "Pode continuar", "passou" ou "testei" fora da sessão não valem como aceite, e ausência de relato não aprova.
 - Falha sem aceite explícito de risco fica pendente; correção volta para a SPEC de origem, não é feita durante a sessão.
 - Depois da sessão, o executor registra o aceite e as pendências em `validacao-final.md`, grava `etapa: projeto_aguardando_encerramento` e para. O encerramento é do consultor.
+
+## Acréscimo de 30/12/2026: visual novo a mostrar na sessão final
+
+O visual novo da operação (Skip v0.0.289) entra no roteiro. Para cada área, na sessão final, olhar no celular e no computador:
+
+- **Cozinha:** Apontamentos (botões Produzi e Perdi, anel de progresso, "Mais opções" recolhido).
+- **PCP:** painel "Hoje na fábrica" (programado, produzido, perdido, "Precisa de decisão"), Planejamento, Conferências, Consolidações.
+- **Compras e almoxarifado:** Entregas (cartões no celular), Requisições e Recebimentos (só cores, cartões e títulos novos).
+- **Dono:** menu escuro, tela de entrada, Envio ao Omie (com a chave desligada).
+
+Antes da sessão, com a sessão de teste aberta, tirar as capturas dessas telas com dado de demonstração (ou cobrindo nomes e valores) e guardar em `05_entregas/fase-4/spec-4-006/` e `spec-4-002/`. Pendências que o dono deve responder na sessão: indicadores novos do painel, peso por produto, endpoint da TV (ver `06_notas/pedido-visual-cozinha-e-indicadores-2026-12-30.md`).
