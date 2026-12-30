@@ -160,3 +160,9 @@ Aprovado pelo dono e publicado. No celular: campos grandes (um por linha, 48 px 
 ## Aplicado: Assistente, Parâmetros de alerta e ciclos de revisão (30/12/2026, Skip v0.0.299, ref 0055d2e)
 
 Aprovado pelo dono e publicado. No celular: campos grandes (48 px), botão principal largo no Assistente, títulos dos cartões maiores em Parâmetros de alerta, Alertas críticos tratados e Perguntas respondidas com fonte. Não feitos: selos coloridos de gravidade e o balão de pergunta/resposta da demonstração (mexem na estrutura dos blocos com dados reais). Regras, campos, rotas e permissões sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar. Com isto, todas as telas do menu passaram pelo visual novo.
+
+## Aplicado: Sugestões, números dos 90 dias (30/12/2026, Skip v0.0.300, ref 929a472)
+
+Pedido do dono: leitura difícil e sem explicação de uso. Cada produto virou um cartão com nome grande e três quadros (vendido, média por dia, produzido); em ordens abertas e compras a chegar em linha menor. Frase curta "Para que serve / Já dá para usar?" no topo. Os exemplos de demonstração (cookie etc.) ficaram numa seção recolhida "Exemplos de demonstração (não são produtos reais)", no fim da tela. Regras, cálculo e rotas sem mudança. Testes 239/255, mesmas 16 falhas.
+
+Para começar a usar na segunda-feira (04/01/2027), ver `06_notas/prontidao-para-uso-2026-12-30.md`.

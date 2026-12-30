@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import Aviso from '@/components/Aviso'
+import ComoFunciona from '@/components/ComoFunciona'
 import pb from '@/lib/pocketbase/client'
 import { mensagemDeErro, textoSeguro } from '@/lib/pcp/textos'
 import { dataEHora } from '@/lib/pcp/formato'
@@ -149,10 +150,22 @@ const NumerosNoventa = () => {
         <CardTitle className="text-base">Números reais dos últimos 90 dias</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
-        <p className="text-muted-foreground">
-          Lidos do Omie, por produto. A sugestão de cada um está pendente: faltam estoque mínimo,
-          lote, margem e prazo, que o PCP precisa informar.
-        </p>
+        <div className="rounded-2xl border bg-muted/40 p-4 space-y-1">
+          <p>
+            <strong>Para que serve:</strong> vendas, produção e compras dos últimos 90 dias, por
+            produto.
+          </p>
+          <p>
+            <strong>Já dá para usar?</strong> Sim, para consultar e conferir. A sugestão ainda não.
+          </p>
+          <ComoFunciona>
+            <p>
+              Os números são reais, lidos do Omie. A sugestão automática de quanto produzir precisa
+              do estoque mínimo, do lote, da margem e do prazo, que o PCP ainda vai informar.
+            </p>
+            <p>Nada aqui publica programação nem manda ordem ou compra para o Omie.</p>
+          </ComoFunciona>
+        </div>
         <Button variant="outline" onClick={carregar} disabled={carregando}>
           {carregando ? 'Atualizando…' : 'Atualizar os números'}
         </Button>
@@ -216,19 +229,40 @@ const NumerosNoventa = () => {
             </p>
             <ul className="space-y-2">
               {achados.slice(0, MOSTRAR).map((p) => (
-                <li key={p.produto_id} className="rounded-md border px-3 py-2 break-words">
-                  <p className="font-medium">
+                <li
+                  key={p.produto_id}
+                  className="rounded-2xl border bg-card p-4 shadow-subtle break-words"
+                >
+                  <p className="font-cozinha text-xl font-bold leading-tight">
                     {p.codigo
                       ? `${p.codigo} — ${p.descricao}`
                       : 'Produto que não está no catálogo lido'}
                     {p.unidade ? ` (${p.unidade})` : ''}
                   </p>
-                  <p>
-                    Vendido: {quantidades(p.vendido)} · Média por dia: {quantidades(p.media_dia)}
-                  </p>
-                  <p>
-                    Produzido: {p.produzido === null ? 'nada na leitura' : numero(p.produzido)} · Em
-                    ordens abertas:{' '}
+                  <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-xl bg-muted/50 p-2">
+                      <div className="font-cozinha text-xl font-bold leading-tight">
+                        {quantidades(p.vendido)}
+                      </div>
+                      <div className="text-xs text-muted-foreground">vendido</div>
+                    </div>
+                    <div className="rounded-xl bg-muted/50 p-2">
+                      <div className="font-cozinha text-xl font-bold leading-tight">
+                        {quantidades(p.media_dia)}
+                      </div>
+                      <div className="text-xs text-muted-foreground">média por dia</div>
+                    </div>
+                    <div className="rounded-xl bg-muted/50 p-2">
+                      <div className="font-cozinha text-xl font-bold leading-tight">
+                        {p.produzido === null ? '—' : numero(p.produzido)}
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        {p.produzido === null ? 'produzido (nada lido)' : 'produzido'}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Em ordens abertas:{' '}
                     {p.em_aberto === null
                       ? 'nada na leitura'
                       : `${numero(p.em_aberto)} (${p.ordens_abertas} ordens)`}{' '}

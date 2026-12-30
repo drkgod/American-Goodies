@@ -126,11 +126,11 @@ const Sugestoes = () => {
       </ComoFunciona>
 
       <Aviso nivel="info" topo>
-        <strong>Dados de demonstração.</strong> Os casos abaixo são exemplos. Os números reais estão
-        em &quot;Números dos 90 dias&quot;, ainda sem sugestão.
+        <strong>Produtos reais:</strong> veja &quot;Números dos 90 dias&quot;. Sugestão: espera os
+        parâmetros do PCP. Os exemplos de demonstração ficam separados, no fim.
       </Aviso>
 
-      <details className="mb-4 rounded-2xl border bg-card shadow-subtle">
+      <details open className="mb-4 rounded-2xl border bg-card shadow-subtle">
         <summary className="cursor-pointer px-5 py-4 font-cozinha text-xl font-semibold">
           Números dos 90 dias
         </summary>
@@ -147,7 +147,14 @@ const Sugestoes = () => {
         </div>
       </details>
 
-      <div className="space-y-3">
+      <details className="mb-6 rounded-2xl border border-dashed bg-card">
+        <summary className="cursor-pointer px-5 py-4 font-cozinha text-xl font-semibold">
+          Exemplos de demonstração (não são produtos reais)
+        </summary>
+        <p className="px-5 pb-3 text-sm text-muted-foreground">
+          Casos inventados. Não entram em programação, compra nem Omie.
+        </p>
+      <div className="space-y-3 px-4 pb-4">
         {sugestoes.map(({ s, rotulo }) => (
           <Card key={s.id}>
             <CardHeader>
@@ -213,6 +220,7 @@ const Sugestoes = () => {
           </Card>
         ))}
       </div>
+      </details>
 
       {abertaObj && (
         <p className="mt-4 text-xs text-muted-foreground">
