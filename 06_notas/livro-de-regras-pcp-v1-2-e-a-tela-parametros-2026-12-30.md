@@ -27,3 +27,6 @@ Recebido do dono em 30/12/2026 (PDF, 8 páginas). Substitui a folha de 04/12 ond
 
 ## Pendências do livro (seção 10, P1 a P13)
 Premissas a validar pela fábrica; não bloqueiam publicar a primeira programação, mas os valores marcados "Premissa" precisam do aceite do dono ao aprovar.
+
+## Decisão do dono (30/12/2026)
+Capacidade padrão/dia na tela Parâmetros: 49 (o livro traz teto de 50 e 40 programado). Lote 1, horizonte 5. Rascunho para digitar; a aprovação é do PCP/dono.
