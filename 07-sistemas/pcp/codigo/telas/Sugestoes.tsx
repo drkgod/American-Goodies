@@ -125,22 +125,36 @@ const Sugestoes = () => {
         </p>
       </ComoFunciona>
 
-      <LeituraNoventa />
-      <NumerosNoventa />
-
       <Aviso nivel="info" topo>
         <strong>Dados de demonstração.</strong> Os casos abaixo são exemplos. Os números reais estão
-        no quadro acima, ainda sem sugestão.
+        em &quot;Números dos 90 dias&quot;, ainda sem sugestão.
       </Aviso>
+
+      <details className="mb-4 rounded-2xl border bg-card shadow-subtle">
+        <summary className="cursor-pointer px-5 py-4 font-cozinha text-xl font-semibold">
+          Números dos 90 dias
+        </summary>
+        <div className="px-4 pb-4">
+          <NumerosNoventa />
+        </div>
+      </details>
+      <details className="mb-6 rounded-2xl border bg-card shadow-subtle">
+        <summary className="cursor-pointer px-5 py-4 font-cozinha text-xl font-semibold">
+          Atualizar vendas do Omie (leitura)
+        </summary>
+        <div className="px-4 pb-4">
+          <LeituraNoventa />
+        </div>
+      </details>
 
       <div className="space-y-3">
         {sugestoes.map(({ s, rotulo }) => (
           <Card key={s.id}>
             <CardHeader>
-              <CardTitle className="text-base flex items-center justify-between gap-2">
+              <CardTitle className="text-lg flex items-center justify-between gap-2">
                 <span>{rotulo}</span>
                 {s.estado === 'calculada' ? (
-                  <Badge className="bg-success/10 text-success border-success/30">
+                  <Badge className="shrink-0 bg-success/10 text-success border-success/30 font-cozinha text-xl">
                     {s.quantidade} {s.unidade}
                   </Badge>
                 ) : (

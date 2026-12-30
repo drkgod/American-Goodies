@@ -108,3 +108,7 @@ O dono aprovou ("Aprovo") e foi publicado. **Catálogo:** busca no topo, produto
 ## Proposta: Sugestões (30/12/2026, ainda não aplicada)
 
 `sugestoes.html` e `sugestoes-antes-e-depois-360.png`, dados fictícios. A tela já usa cartões; a proposta põe a quantidade sugerida em destaque, deixa "Ver a conta" como link e recolhe as leituras e os números dos 90 dias. Nenhuma regra, cálculo ou rota muda. Esperando o ok do dono.
+
+## Aplicado: Sugestões (30/12/2026, Skip v0.0.293, ref aa6556f)
+
+Aprovado pelo dono e publicado: "Números dos 90 dias" e a leitura de vendas recolhidos em seções fechadas; quantidade sugerida em destaque no cartão. Regras, cálculos e rotas sem mudança. Testes 239/255, mesmas 16 falhas. Ainda não conferido no ar com a conta aberta.
