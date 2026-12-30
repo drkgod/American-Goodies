@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, textoSeguro } from '@/lib/pcp/textos'
 import {
   obterFornecedores,
@@ -88,6 +89,10 @@ const Fornecedores = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Contatos e prazo de entrega de cada fornecedor.
       </p>
+      <UsoDaTela
+        serve="Ver o prazo de entrega de cada fornecedor."
+        pronto="Sim, para consultar. O prazo só vale depois de confirmado."
+      />
       <ComoFunciona>
         <p>
           Cada dado fica no seu campo. O cadastro do Omie não é alterado por esta tela. Cada

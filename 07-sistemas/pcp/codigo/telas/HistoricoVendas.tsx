@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, textoSeguro } from '@/lib/pcp/textos'
 import {
   aprovarRegraSazonalidade,
@@ -50,6 +51,10 @@ const HistoricoVendas = () => {
           Ver as sugestões
         </Link>
       </p>
+      <UsoDaTela
+        serve="Comparar o mês escolhido com o mesmo mês dos anos anteriores."
+        pronto="Sim, para consultar. A sazonalidade só aparece com histórico suficiente."
+      />
       <ComoFunciona>
         <p>
           Cada ciclo mostra a cobertura do histórico. A sazonalidade só aparece quando o histórico

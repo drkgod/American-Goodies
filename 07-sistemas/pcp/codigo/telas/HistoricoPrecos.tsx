@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, rotuloEstado } from '@/lib/pcp/textos'
 import {
   classificarLinhaPreco,
@@ -88,6 +89,10 @@ const HistoricoPrecos = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Preço de compra por insumo e fornecedor, na unidade de estoque.
       </p>
+      <UsoDaTela
+        serve="Ver como o preço de cada insumo mudou entre as compras."
+        pronto="Sim, para consultar, com as compras lidas do Omie."
+      />
       <ComoFunciona>
         <p>
           Os preços vêm dos pedidos de compra do Omie. Frete, serviço e N-D ficam fora do histórico

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, textoSeguro } from '@/lib/pcp/textos'
 import { obterConversoes, salvarConversao, type RespostaConversoes } from '@/services/pcp-compras'
 import {
@@ -83,6 +84,10 @@ const Conversoes = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Fatores que convertem a unidade de compra na unidade de estoque.
       </p>
+      <UsoDaTela
+        serve="Dizer quanto vale cada embalagem de compra em unidade de estoque."
+        pronto="Sim. O preço só é comparado depois que Compras confirma o fator."
+      />
       <ComoFunciona>
         <p>
           A quantidade de compra só vira unidade de estoque por um fator confirmado por Compras (por

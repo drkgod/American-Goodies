@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro } from '@/lib/pcp/textos'
 import { obterEntregas, type EntregaCompra, type RespostaEntregas } from '@/services/pcp-compras'
 import {
@@ -58,6 +59,10 @@ const Entregas = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Pedidos de compra do Omie, com o que está em aberto primeiro. É só leitura.
       </p>
+      <UsoDaTela
+        serve="Ver o que está para chegar dos fornecedores e o que atrasou."
+        pronto="Sim, para consultar. Os pedidos entram quando você clica em ler."
+      />
       <ComoFunciona>
         <p>
           Cada linha mostra pedido, item, data prevista, quantidade pedida, recebida, restante e

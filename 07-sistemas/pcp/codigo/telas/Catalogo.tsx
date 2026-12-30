@@ -12,6 +12,7 @@ import {
 import { obterPiloto, type RespostaPiloto } from '@/services/pcp-piloto'
 import { conciliarProduto } from '@/lib/pcp/conciliacao'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import TesteOmie from '@/components/TesteOmie'
 import LeituraCatalogo from '@/components/LeituraCatalogo'
 import LeituraFornecedores from '@/components/LeituraFornecedores'
@@ -106,6 +107,10 @@ const Catalogo = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Produtos lidos do Omie, com unidade, família e saldo por local.
       </p>
+      <UsoDaTela
+        serve="Consultar os produtos do Omie: código, unidade, família e saldo."
+        pronto="Sim, para consultar. Para atualizar, use as leituras do Omie."
+      />
       <ComoFunciona>
         <p>
           Nada é preenchido sozinho: o que o Omie não informa aparece como “sem informação”. A ficha
