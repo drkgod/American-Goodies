@@ -54,7 +54,7 @@ const Entregas = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Entregas de compra</h1>
+      <h1 className="font-cozinha text-4xl font-bold mb-1">Entregas de compra</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Pedidos de compra do Omie, com o que está em aberto primeiro. É só leitura.
       </p>
@@ -92,7 +92,7 @@ const Entregas = () => {
         const r = dados?.resumo.find((x) => x.fornecedor === fornecedor)
         return (
           <section key={fornecedor} className="mb-6">
-            <h2 className="text-xl font-semibold mb-2">
+            <h2 className="font-cozinha text-xl font-bold uppercase tracking-wide text-muted-foreground mb-2">
               {fornecedor}
               {r && (
                 <span className="ml-2 text-sm font-normal text-muted-foreground">
@@ -100,7 +100,67 @@ const Entregas = () => {
                 </span>
               )}
             </h2>
-            <div className="overflow-x-auto">
+            <div className="space-y-3 md:hidden">
+              {lista.map((x) => {
+                const pct =
+                  x.quantidade_pedida > 0
+                    ? Math.min(x.quantidade_recebida / x.quantidade_pedida, 1)
+                    : 0
+                return (
+                  <div
+                    key={x.pedido_id + x.linha_id}
+                    className="rounded-2xl bg-card p-4 shadow-elevation"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="break-words font-cozinha text-2xl font-bold leading-tight">
+                          Item {x.produto_id}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          Pedido {x.numero ?? x.pedido_id} · previsto {data(x.data_prevista)}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 flex-col items-end gap-1">
+                        {x.cancelado && <Badge variant="outline">cancelado</Badge>}
+                        {x.atrasado && (
+                          <Badge className="bg-destructive/10 text-destructive border-destructive/30">
+                            {x.dias_atraso} dia{x.dias_atraso === 1 ? '' : 's'} de atraso
+                          </Badge>
+                        )}
+                        {x.emergencial && <Badge variant="outline">emergencial</Badge>}
+                        {!x.cancelado && x.restante === 0 && (
+                          <Badge variant="outline">recebido</Badge>
+                        )}
+                      </div>
+                    </div>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <div>
+                        <p className="font-cozinha text-2xl font-bold leading-none">
+                          {quantidade(x.quantidade_pedida, x.unidade)}
+                        </p>
+                        <p className="text-xs text-muted-foreground">pedida</p>
+                      </div>
+                      <div>
+                        <p className="font-cozinha text-2xl font-bold leading-none">
+                          {numero(x.quantidade_recebida)}
+                        </p>
+                        <p className="text-xs text-muted-foreground">recebida</p>
+                      </div>
+                    </div>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
+                      <div
+                        className="h-full rounded-full bg-primary"
+                        style={{ width: `${pct * 100}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Restante: {numero(x.restante)}
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
+            <div className="hidden overflow-x-auto md:block">
               <Table className="w-full text-sm text-left">
                 <TableHeader>
                   <TableRow className="border-b text-xs text-muted-foreground">

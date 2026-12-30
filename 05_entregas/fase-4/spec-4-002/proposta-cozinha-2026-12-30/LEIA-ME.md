@@ -62,3 +62,12 @@ O dono aprovou o desenho do menu e da entrada ("Aprovo").
 - Suíte inteira: 239 de 255, as mesmas 16 falhas de antes.
 - Conferido no site publicado: tela de entrada vista no celular, igual ao desenho; menu conferido pelo pacote (sem sessão de teste para abri-lo).
 - Sem mudança de regra, cálculo, permissão, rota ou gravação no Omie.
+
+## Envio ao Omie e Entregas aplicados (30/12/2026, Skip v0.0.286, ref 722ef94, publicado)
+
+O dono aprovou os dois desenhos ("Aprovo os dois").
+
+- **Envio da produção ao Omie:** cartão por ordem com o produto em destaque, ordem e situação, quantidade e local grandes, botões maiores (largura toda no celular). O cartão do estado do envio ganhou o mesmo estilo. Confirmação antes de autorizar, chave e regras não mudaram. O título continua "Envio da produção ao Omie" (texto fechado pela SPEC-4-003; trocar para "Envio ao Omie" fica para o consultor).
+- **Entregas de compra:** no celular, cada linha vira cartão (item, pedido, previsto, pedida, recebida, barra do recebido, restante, selos de atraso/emergencial/recebido/cancelado); em tela larga continua a tabela.
+- Sem mudança de regra, cálculo, permissão, rota ou gravação no Omie. A chave de escrita continua desligada.
+- Provas: suíte inteira 239 de 255, as mesmas 16 falhas de antes. Código publicado conferido. Telas não vistas com dados reais (sem sessão de teste e sem leitura de compras liberada).

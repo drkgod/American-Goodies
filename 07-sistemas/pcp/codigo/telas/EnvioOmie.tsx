@@ -80,7 +80,7 @@ const EnvioOmie = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Envio da produção ao Omie</h1>
+      <h1 className="font-cozinha text-4xl font-bold mb-1">Envio da produção ao Omie</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         O dono autoriza uma ordem de cada vez, vendo exatamente o que será gravado.
       </p>
@@ -99,7 +99,7 @@ const EnvioOmie = () => {
       {!erro && !dados && <Skeleton className="h-24 w-full" aria-label="Carregando" />}
 
       {dados && (
-        <div className="mb-4 flex items-center gap-2 text-sm">
+        <div className="mb-4 flex items-center gap-2 rounded-2xl bg-card p-3 text-sm shadow-subtle">
           <span className="text-muted-foreground">Envio ao Omie:</span>
           {dados.chave.ligada ? (
             <Badge className="bg-warning/10 text-warning border-warning/30">
@@ -128,32 +128,35 @@ const EnvioOmie = () => {
 
       <div className="space-y-4">
         {dados?.itens.map((i) => (
-          <Card key={i.transacao_id}>
+          <Card key={i.transacao_id} className="rounded-2xl shadow-elevation">
             <CardHeader>
-              <CardTitle className="text-base flex items-center justify-between gap-2">
-                <span>Ordem {i.ordem || i.op_id}</span>
+              <CardTitle className="flex items-start justify-between gap-2">
+                <span className="min-w-0">
+                  <span className="block break-words font-cozinha text-2xl font-bold leading-tight">
+                    {i.produto}
+                  </span>
+                  <span className="block text-sm font-normal text-muted-foreground">
+                    Ordem {i.ordem || i.op_id}
+                  </span>
+                </span>
                 <Selo estado={i.estado} rotulo={ROTULO_ESTADO[i.estado]} />
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <dl className="grid grid-cols-2 gap-2">
                 <div>
-                  <dt className="text-muted-foreground">Produto</dt>
-                  <dd>{i.produto}</dd>
-                </div>
-                <div>
                   <dt className="text-muted-foreground">Quantidade</dt>
-                  <dd>
+                  <dd className="font-cozinha text-2xl font-bold leading-tight">
                     {i.quantidade} {i.unidade}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-muted-foreground">Data de conclusão</dt>
-                  <dd>{i.data}</dd>
+                  <dt className="text-muted-foreground">Local de estoque</dt>
+                  <dd className="font-cozinha text-2xl font-bold leading-tight">{i.local}</dd>
                 </div>
                 <div>
-                  <dt className="text-muted-foreground">Local de estoque</dt>
-                  <dd>{i.local}</dd>
+                  <dt className="text-muted-foreground">Data de conclusão</dt>
+                  <dd>{i.data}</dd>
                 </div>
               </dl>
               <p className="text-xs text-muted-foreground">
@@ -165,7 +168,7 @@ const EnvioOmie = () => {
                   {i.autorizada_em ? ' em ' + dataEHora(i.autorizada_em) : ''}.
                 </p>
               )}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 [&_button]:h-12 [&_button]:rounded-xl [&_button]:text-base [&_button]:font-semibold max-md:[&_button]:w-full">
                 {i.estado === 'preparada' && dados.pode_autorizar && (
                   <Confirmar
                     titulo="Autorizar o envio desta ordem ao Omie?"
