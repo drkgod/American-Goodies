@@ -138,7 +138,7 @@ const Planejamento = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Planejamento</h1>
+      <h1 className="font-cozinha text-4xl font-bold mb-1">Planejamento</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Programação por recurso e dia, com a capacidade e o calendário aprovados.
       </p>
@@ -165,10 +165,10 @@ const Planejamento = () => {
       )}
 
       {situacao.pode && calendario && (
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card>
+        <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
+          <Card className="rounded-2xl shadow-elevation">
             <CardHeader>
-              <CardTitle className="text-base">Calendário aprovado</CardTitle>
+              <CardTitle className="font-cozinha text-xl">Calendário aprovado</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               {calendario.dias.map((d) => (
@@ -193,9 +193,9 @@ const Planejamento = () => {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="rounded-2xl shadow-elevation">
             <CardHeader>
-              <CardTitle className="text-base">Adicionar linha ao rascunho</CardTitle>
+              <CardTitle className="font-cozinha text-xl">Adicionar linha ao rascunho</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="grid grid-cols-2 gap-2">
@@ -245,9 +245,9 @@ const Planejamento = () => {
       )}
 
       {situacao.pode && (
-        <Card className="mt-6">
+        <Card className="mt-6 rounded-2xl shadow-elevation">
           <CardHeader>
-            <CardTitle className="text-base flex items-center justify-between gap-2">
+            <CardTitle className="font-cozinha text-xl flex items-center justify-between gap-2">
               <span>Rascunho — {linhas.length} linha(s)</span>
               {validacao?.pode_publicar && linhas.length > 0 ? (
                 <Badge className="bg-success/10 text-success border-success/30">
@@ -306,9 +306,9 @@ const Planejamento = () => {
       )}
 
       {publicada && (
-        <Card className="mt-6">
+        <Card className="mt-6 rounded-2xl shadow-elevation">
           <CardHeader>
-            <CardTitle className="text-base">
+            <CardTitle className="font-cozinha text-xl">
               Programação publicada — versão {publicada.versao}
             </CardTitle>
           </CardHeader>
@@ -317,7 +317,25 @@ const Planejamento = () => {
               Publicada por {publicada.publicada_por} em {dataEHora(publicada.publicada_em)}. A tela
               relê o servidor a cada 30 segundos.
             </p>
-            <Table className="w-full">
+            <div className="space-y-2 md:hidden">
+              {publicada.ops.map((o) => (
+                <div
+                  key={o.op_id}
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-muted/40 p-3"
+                >
+                  <div className="min-w-0">
+                    <p className="break-words font-cozinha text-xl font-bold leading-tight">
+                      {o.produto}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {o.recurso} · {o.data} · {o.op_id}
+                    </p>
+                  </div>
+                  <p className="shrink-0 font-cozinha text-3xl font-bold">{o.quantidade}</p>
+                </div>
+              ))}
+            </div>
+            <Table className="hidden w-full md:table">
               <TableHeader>
                 <TableRow className="text-left text-muted-foreground">
                   <TableHead className="pb-2">Ordem</TableHead>

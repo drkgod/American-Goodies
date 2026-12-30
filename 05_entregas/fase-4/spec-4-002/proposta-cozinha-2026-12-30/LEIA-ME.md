@@ -39,3 +39,14 @@ O dono aprovou o desenho do painel.
 - Sem regra, cálculo, permissão, rota ou gravação no Omie alterados. O texto "Painel diário" saiu do título; o item de menu continua "Painel".
 - Provas: suíte inteira 239 de 255, as mesmas 16 falhas de antes (não são do painel). Código publicado conferido no pacote do site. Não conferido nas telas (sem programação publicada e sessão de teste expirada).
 - Dúvida para o consultor: o exemplo "conferência com divergência" e "programação aguardando aprovação" do desenho não entraram, porque o painel ainda não calcula esses itens.
+
+## Conferências, Planejamento e Consolidações aplicados (30/12/2026, Skip v0.0.284, ref 8a62875, publicado)
+
+O dono aprovou os três desenhos ("Aprovo os três").
+
+- **Conferências:** título e cartões com a fonte do kit, cartão com a ordem e o produto, campo grande para a quantidade conferida. Botões, fila, revisão do PCP e registros ficam como eram. O título da tela continua "Dupla conferência".
+- **Planejamento:** títulos e cartões no mesmo visual; a programação publicada aparece como cartões no celular (produto, quantidade, recurso, dia) e como tabela em tela larga. O nome continua "Planejamento" no menu e no título, porque o menu tem texto fechado pela SPEC-4-003. Trocar para "Programação" fica para o consultor decidir.
+- **Consolidações:** cada ordem vira cartão com o produto em destaque, a ordem e a situação com cor.
+- **Fora do desenho, por falta de dado na tela:** faixa de dias da semana, barra de capacidade do dia, "final aprovada contra programada" e diferença com botão Revisar. Registrado para o consultor, não inventei.
+- Sem mudança de regra, cálculo, permissão, rota ou gravação no Omie.
+- Provas: suíte inteira 239 de 255, as mesmas 16 falhas de antes. Textos novos conferidos no pacote publicado. Telas não vistas com dados reais (sem programação publicada e sessão de teste expirada).

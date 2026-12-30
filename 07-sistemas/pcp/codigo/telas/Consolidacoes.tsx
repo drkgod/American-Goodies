@@ -40,7 +40,7 @@ const Consolidacoes = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Consolidações</h1>
+      <h1 className="font-cozinha text-4xl font-bold mb-1">Consolidações</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Cada ordem programada com as conferências, a aprovação do PCP e a ordem de conclusão. Só
         leitura.
@@ -68,20 +68,25 @@ const Consolidacoes = () => {
 
       <div className="space-y-3">
         {linhas.map((l) => (
-          <Card key={l.op_id}>
-            <CardHeader>
-              <CardTitle className="text-base flex items-center justify-between gap-2">
-                <span>
-                  {l.op_id} · {l.produto}
+          <Card key={l.op_id} className="rounded-2xl shadow-elevation">
+            <CardHeader className="pb-2">
+              <CardTitle className="flex items-start justify-between gap-2">
+                <span className="min-w-0">
+                  <span className="block break-words font-cozinha text-2xl font-bold leading-tight">
+                    {l.produto}
+                  </span>
+                  <span className="block text-sm font-normal text-muted-foreground">
+                    Ordem {l.op_id}
+                  </span>
                 </span>
                 <Badge
                   variant="outline"
                   className={
                     l.ordem?.estado === 'confirmada'
-                      ? 'border-success/30 text-success'
+                      ? 'shrink-0 border-success/30 bg-success/10 text-success'
                       : l.ordem
-                        ? 'border-warning/30 text-warning'
-                        : 'border-slate-300 text-slate-700'
+                        ? 'shrink-0 border-warning/30 bg-warning/10 text-warning'
+                        : 'shrink-0 border-slate-300 text-slate-700'
                   }
                 >
                   {textoSeguro(l.situacao, 'Em acompanhamento')}

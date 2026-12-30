@@ -171,7 +171,7 @@ const Conferencias = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Dupla conferência</h1>
+      <h1 className="font-cozinha text-4xl font-bold mb-1">Dupla conferência</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Confira o que foi produzido, encaixotado, recebido na expedição e levado para a câmara.
       </p>
@@ -218,10 +218,21 @@ const Conferencias = () => {
             </label>
           </PainelFiltros>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            <Card>
+          {ordens.find((o) => o.op_id === opAtual) && (
+            <div className="mb-4 rounded-2xl bg-card p-4 shadow-elevation">
+              <span className="inline-block rounded-full bg-primary/10 px-3 py-0.5 text-xs font-semibold text-primary">
+                Ordem {opAtual}
+              </span>
+              <p className="mt-2 break-words font-cozinha text-3xl font-bold leading-tight">
+                {ordens.find((o) => o.op_id === opAtual)?.produto}
+              </p>
+            </div>
+          )}
+
+          <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
+            <Card className="rounded-2xl shadow-elevation">
               <CardHeader>
-                <CardTitle className="text-base">Registrar conferência</CardTitle>
+                <CardTitle className="font-cozinha text-xl">Registrar conferência</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <RodapeFixo>
@@ -272,6 +283,7 @@ const Conferencias = () => {
                     inputMode="decimal"
                     step="1"
                     min="0"
+                    className="h-14 rounded-xl font-cozinha text-3xl font-bold"
                     placeholder="Digite a quantidade conferida"
                     value={quantidade}
                     onChange={(e) => setQuantidade(e.target.value)}
@@ -285,9 +297,9 @@ const Conferencias = () => {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="rounded-2xl shadow-elevation">
               <CardHeader>
-                <CardTitle className="text-base flex items-center justify-between gap-2">
+                <CardTitle className="font-cozinha text-xl flex items-center justify-between gap-2">
                   <span>Fila de consolidação</span>
                   {fila?.estado === 'revisavel' ? (
                     <Badge className="bg-success/10 text-success border-success/30">
