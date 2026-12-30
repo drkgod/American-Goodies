@@ -186,7 +186,7 @@ const Entregas = () => {
                       </TableCell>
                       <TableCell className="py-2 pr-3">{numero(x.quantidade_recebida)}</TableCell>
                       <TableCell className="py-2 pr-3">{numero(x.restante)}</TableCell>
-                      <TableCell className="py-2 space-x-1">
+                      <TableCell className="py-2 space-x-1 whitespace-nowrap">
                         {x.cancelado && <Badge variant="outline">cancelado</Badge>}
                         {x.atrasado && (
                           <Badge className="bg-destructive/10 text-destructive border-destructive/30">

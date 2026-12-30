@@ -181,8 +181,9 @@ const Painel = () => {
   ;[
     ['Estoque', estoque?.pendencias],
     ['Pedidos', pedidos?.pendencias],
-    ['Produção', blocos?.producao?.pendencias],
-    ['Compras', blocos?.compras?.pendencias],
+    // Produção e Compras sem leitura já aparecem na linha "Ainda sem leitura"; não repetem como decisão.
+    ['Produção', blocos?.producao?.disponivel === false ? undefined : blocos?.producao?.pendencias],
+    ['Compras', blocos?.compras?.disponivel === false ? undefined : blocos?.compras?.pendencias],
   ].forEach(([area, lista]) =>
     ((lista as string[] | undefined) ?? []).forEach((p, i) =>
       decisoes.push({

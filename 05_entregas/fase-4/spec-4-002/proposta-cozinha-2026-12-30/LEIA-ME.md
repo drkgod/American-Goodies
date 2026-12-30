@@ -81,3 +81,14 @@ O dono pediu para seguir todo o projeto de uma vez ("pode seguir todo o projeto 
 - As telas sem layout próprio (Catálogo, Sugestões, Requisições, Recebimentos, Relatórios, Parâmetros, Usuários e outras) ficam com o visual novo por esses componentes; tabelas largas continuam como estavam. Se o dono quiser cartões no celular em alguma delas, é mais um passo.
 - Provas: suíte inteira 239 de 255, as mesmas 16 falhas de antes. Cartão, títulos e fonte conferidos no pacote publicado.
 - No espelho `07-sistemas/pcp/codigo/telas/` faltam `Agentes.tsx` e `Propostas.tsx` (telas novas que nunca foram espelhadas); só o título delas mudou no Skip.
+
+## Conferido no ar com sessão aberta (30/12/2026, Skip v0.0.290, ref 7626d09)
+
+Com a sessão do dono aberta no navegador, só leitura, nada gravado:
+
+- **Início, menu, Painel, Conferências, Consolidações, Envio ao Omie e Entregas** abriram no visual novo (menu escuro com item aberto destacado, títulos condensados, cartões). Painel mostra "Não há ordens programadas para hoje" e "Nada precisa de decisão agora" (sem programação publicada). Conferências e Consolidações mostram "Ainda não há programação publicada". Envio ao Omie mostra "desligado" e "Nenhuma ordem pronta para autorizar".
+- **Entregas com dado real** (leitura de 04/12, 62 linhas em aberto): no celular (375 px) os cartões aparecem com item, pedido, previsto, pedida, recebida, barra e selo de atraso. Em tela larga, o selo de atraso quebrava em várias linhas; corrigido (v0.0.290).
+- **Painel:** Produção e Compras sem leitura apareciam duas vezes ("pendência" e "Ainda sem leitura"); agora só a linha de "Ainda sem leitura" (v0.0.290).
+- **Não conferidos:** Apontamentos e Planejamento (a conta aberta não tem essas áreas no menu), a cozinha com programação, os números do painel com dados do dia. Dependem de uma conta com essas áreas e de uma programação publicada.
+- **Achado fora do escopo:** na tela inicial a data aparece como "Quarta-Feira, 30 De Dezembro De 2026" (maiúsculas em "Feira" e "De"). Pertence à SPEC-4-004 (linguagem); registrado para o consultor.
+- Capturas de tela não guardadas no repositório: mostram nomes de fornecedor.
