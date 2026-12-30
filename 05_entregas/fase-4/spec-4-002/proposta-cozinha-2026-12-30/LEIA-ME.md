@@ -28,3 +28,14 @@ O dono aprovou o desenho (com o ajuste: a caixa branca não cobre mais o menu ma
 
 - **Depois:** "Hoje na fábrica", com programado, produzido e perdido no topo, a barra de quanto do programado foi feito, e só o que precisa de decisão (conferência com divergência, programação aguardando aprovação, ordens sem apontamento). Estoque, compras e pedidos ficam numa linha "Ver detalhes". Blocos vazios não aparecem.
 - **Depende de decisão:** programado, produzido e perdido do dia vêm das mesmas leituras da cozinha (programação publicada e apontamentos). Quem tem a área Painel mas não a de produção não pode ler isso hoje, e não mudo permissão: nesse caso os três números ficam escondidos. "Ordens sem apontamento" é indicador novo (fase 2 do pedido do dono, vai ao consultor). Os itens "precisa de decisão" mostrados são exemplos; só entram os que o sistema já calcula.
+
+## Painel aplicado no sistema (30/12/2026, Skip v0.0.283, ref 16e1f18, publicado)
+
+O dono aprovou o desenho do painel.
+
+- A tela `Painel` agora abre em "Hoje na fábrica": programado, produzido e perdido do dia (da mesma leitura da cozinha, só as ordens com a data de hoje, horário de São Paulo), barra do programado, "X de Y ordens sem apontamento", e "Precisa de decisão" só com o que o sistema já informa (ordens sem apontamento e as pendências que o painel já trazia). Sem nada a decidir, aparece "Nada precisa de decisão agora."
+- Filtros, estoque, pedidos e pendências foram para "Ver detalhes" (abre sozinho se houver erro). Produção e Compras indisponíveis viraram uma linha: "Ainda sem leitura: Produção e Compras."
+- Quem não tem acesso à leitura da produção não vê os três números (sem mudança de permissão nem rota).
+- Sem regra, cálculo, permissão, rota ou gravação no Omie alterados. O texto "Painel diário" saiu do título; o item de menu continua "Painel".
+- Provas: suíte inteira 239 de 255, as mesmas 16 falhas de antes (não são do painel). Código publicado conferido no pacote do site. Não conferido nas telas (sem programação publicada e sessão de teste expirada).
+- Dúvida para o consultor: o exemplo "conferência com divergência" e "programação aguardando aprovação" do desenho não entraram, porque o painel ainda não calcula esses itens.

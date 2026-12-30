@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { lerEstadoProducao, type EstadoProducao } from '@/services/pcp-producao'
 import {
   obterPainel,
   type RespostaPainel,
@@ -126,15 +128,84 @@ const Painel = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtrosAplicados])
 
+  // Resumo do dia (leitura da produção, a mesma da cozinha). Sem acesso à produção, os números ficam
+  // escondidos: não muda permissão nem mostra zero no lugar de "sem informação".
+  const [producao, setProducao] = useState<EstadoProducao | null>(null)
+  const [detalhes, setDetalhes] = useState(false)
+  useEffect(() => {
+    let vivo = true
+    const ler = () =>
+      lerEstadoProducao()
+        .then((e) => vivo && setProducao(e))
+        .catch(() => vivo && setProducao(null))
+    ler()
+    const timer = window.setInterval(ler, 60000)
+    return () => {
+      vivo = false
+      window.clearInterval(timer)
+    }
+  }, [])
+
+  const hojeISO = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+  const opsHoje = (producao?.programacao?.ops ?? []).filter((o) => String(o.data).slice(0, 10) === hojeISO)
+  const produtoDaOp = new Map(opsHoje.map((o) => [o.op_id, o.produto]))
+  const eventosHoje = (producao?.eventos ?? []).filter((e) => produtoDaOp.has(e.op_id))
+  const programado = opsHoje.reduce((a, o) => a + o.quantidade, 0)
+  const produzido = eventosHoje
+    .filter((e) => e.tipo === 'realizado')
+    .reduce((a, e) => a + e.quantidade, 0)
+  const perdido = eventosHoje
+    .filter(
+      (e) => e.tipo === 'perda' && e.unidade === 'UN' && e.item === produtoDaOp.get(e.op_id),
+    )
+    .reduce((a, e) => a + e.quantidade, 0)
+  const semApontamento = opsHoje.filter((o) => !eventosHoje.some((e) => e.op_id === o.op_id)).length
+  const pct = programado > 0 ? Math.min(produzido / programado, 1) : 0
+  const numero = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 })
+
   const blocos = resposta?.blocos
   const estoque: BlocoEstoque | undefined = blocos?.estoque
   const pedidos: BlocoPedidos | undefined = blocos?.pedidos
 
+  // Só o que pede uma ação: ordens sem apontamento e as pendências que o próprio painel já informa.
+  const decisoes: { chave: string; titulo: string; texto: string; destaque: boolean; para?: string }[] =
+    []
+  if (semApontamento > 0)
+    decisoes.push({
+      chave: 'sem-apontamento',
+      titulo: `${semApontamento} ${semApontamento === 1 ? 'ordem sem apontamento' : 'ordens sem apontamento'} hoje`,
+      texto: 'Cozinha e encaixotamento ainda não registraram.',
+      destaque: true,
+      para: '/apontamentos',
+    })
+  ;[
+    ['Estoque', estoque?.pendencias],
+    ['Pedidos', pedidos?.pendencias],
+    ['Produção', blocos?.producao?.pendencias],
+    ['Compras', blocos?.compras?.pendencias],
+  ].forEach(([area, lista]) =>
+    ((lista as string[] | undefined) ?? []).forEach((p, i) =>
+      decisoes.push({
+        chave: `${area}-${i}`,
+        titulo: `${area}: pendência`,
+        texto: textoSeguro(p, 'Há uma pendência neste bloco.'),
+        destaque: false,
+      }),
+    ),
+  )
+  const indisponiveis = [
+    ['Produção', blocos?.producao],
+    ['Compras', blocos?.compras],
+  ]
+    .filter(([, b]) => b && (b as { disponivel?: boolean }).disponivel === false)
+    .map(([n]) => n as string)
+
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Painel diário</h1>
+      <h1 className="font-cozinha text-4xl font-bold mb-1">Hoje na fábrica</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
-        Estoque, produção, compras e pedidos do dia, com as mesmas regras de filtro.
+        O que foi produzido hoje e o que precisa de decisão. Estoque, compras e pedidos ficam em
+        "Ver detalhes".
       </p>
       <ComoFunciona>
         <p>
@@ -148,6 +219,86 @@ const Painel = () => {
         </p>
       )}
 
+      <div className="mx-auto mb-6 max-w-3xl space-y-3">
+        {producao && opsHoje.length > 0 && (
+          <>
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="rounded-2xl bg-card p-3 shadow-elevation">
+                <p className="font-cozinha text-4xl font-bold leading-none">{numero(programado)}</p>
+                <p className="mt-1 text-xs text-muted-foreground">Programado</p>
+              </div>
+              <div className="rounded-2xl bg-card p-3 shadow-elevation">
+                <p className="font-cozinha text-4xl font-bold leading-none text-success">
+                  {numero(produzido)}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">Produzido</p>
+              </div>
+              <div className="rounded-2xl bg-card p-3 shadow-elevation">
+                <p className="font-cozinha text-4xl font-bold leading-none text-destructive">
+                  {numero(perdido)}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">Perdido</p>
+              </div>
+            </div>
+            <div className="rounded-2xl bg-card p-4 shadow-elevation">
+              <div className="flex justify-between text-sm font-semibold">
+                <span>{Math.round(pct * 100)}% do programado</span>
+                <span>faltam {numero(Math.max(programado - produzido, 0))}</span>
+              </div>
+              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-muted">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${pct * 100}%` }} />
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">
+                {semApontamento} de {opsHoje.length}{' '}
+                {opsHoje.length === 1 ? 'ordem' : 'ordens'} ainda sem apontamento hoje
+              </p>
+            </div>
+          </>
+        )}
+        {producao && opsHoje.length === 0 && (
+          <p className="rounded-2xl bg-card p-4 text-sm text-muted-foreground shadow-subtle">
+            Não há ordens programadas para hoje.
+          </p>
+        )}
+        <h2 className="font-cozinha text-lg font-bold uppercase tracking-wide text-muted-foreground">
+          Precisa de decisão
+        </h2>
+        {decisoes.length === 0 && (
+          <p className="rounded-2xl bg-card p-4 text-sm text-muted-foreground shadow-subtle">
+            Nada precisa de decisão agora.
+          </p>
+        )}
+        {decisoes.map((d) => (
+          <div
+            key={d.chave}
+            className="flex items-center gap-3 rounded-2xl bg-card p-3 shadow-subtle"
+          >
+            <span
+              className={`h-10 w-2.5 shrink-0 rounded-full ${d.destaque ? 'bg-primary' : 'bg-warning'}`}
+              aria-hidden="true"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold leading-tight">{d.titulo}</p>
+              <p className="break-words text-sm text-muted-foreground">{d.texto}</p>
+            </div>
+            {d.para && (
+              <Button asChild variant="outline" size="sm" className="h-10 shrink-0">
+                <Link to={d.para}>Ver</Link>
+              </Button>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <details
+        className="mb-4 rounded-2xl border bg-card p-3"
+        open={detalhes || !!erro || (!!resposta && !resposta.disponivel)}
+        onToggle={(e) => setDetalhes((e.currentTarget as HTMLDetailsElement).open)}
+      >
+        <summary className="cursor-pointer text-base font-semibold">
+          Ver detalhes: estoque, compras e pedidos
+        </summary>
+        <div className="mt-3">
       <Card className="mb-6">
         <CardHeader>
           <CardTitle className="text-base">Filtros</CardTitle>
@@ -281,11 +432,12 @@ const Painel = () => {
             </Card>
           )}
 
-          {/* PRODUÇÃO */}
-          <BlocoIndisponivel titulo="Produção" bloco={blocos.producao} />
-
-          {/* COMPRAS */}
-          <BlocoIndisponivel titulo="Compras" bloco={blocos.compras} />
+          {/* PRODUÇÃO E COMPRAS: bloco vazio não aparece; uma linha diz o que ainda não está ligado */}
+          {indisponiveis.length > 0 && (
+            <p className="text-sm text-muted-foreground md:col-span-2">
+              Ainda sem leitura: {indisponiveis.join(' e ')}.
+            </p>
+          )}
 
           {/* PEDIDOS */}
           {pedidos && !pedidos.autorizado && (
@@ -361,6 +513,8 @@ const Painel = () => {
           )}
         </div>
       )}
+        </div>
+      </details>
     </div>
   )
 }
