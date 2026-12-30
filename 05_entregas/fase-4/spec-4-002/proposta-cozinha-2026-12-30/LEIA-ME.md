@@ -112,3 +112,7 @@ O dono aprovou ("Aprovo") e foi publicado. **Catálogo:** busca no topo, produto
 ## Aplicado: Sugestões (30/12/2026, Skip v0.0.293, ref aa6556f)
 
 Aprovado pelo dono e publicado: "Números dos 90 dias" e a leitura de vendas recolhidos em seções fechadas; quantidade sugerida em destaque no cartão. Regras, cálculos e rotas sem mudança. Testes 239/255, mesmas 16 falhas. Ainda não conferido no ar com a conta aberta.
+
+## Proposta: Preparação de pedidos e Fornecedores (30/12/2026, ainda não aplicada)
+
+`pedidos-fornecedores.html` e `pedidos-fornecedores-antes-e-depois-360.png`, dados fictícios, sem contato real. Pedidos: totais em três quadros (pedidos, aptos, bloqueados), cartão com número do pedido e um único selo de estado, revisão em faixa, subtotal grande. Fornecedores: botão "Novo complemento", prazo em destaque, contato em linha. Regras, campos e rotas sem mudança. Esperando o ok do dono.
