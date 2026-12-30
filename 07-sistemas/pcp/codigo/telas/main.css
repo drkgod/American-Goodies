@@ -12,6 +12,12 @@
     font-family: 'Inter', system-ui, sans-serif;
   }
 
+  /* Títulos de página no kit novo (30/12/2026): fonte condensada em todas as telas */
+  h1 {
+    font-family: 'Barlow Condensed', 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.005em;
+  }
+
   /* Números das tabelas com algarismos de largura fixa (SPEC-4-002) */
   table,
   td,

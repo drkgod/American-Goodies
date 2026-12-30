@@ -42,7 +42,7 @@ const HistoricoVendas = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Histórico de vendas e sazonalidade</h1>
+      <h1 className="text-4xl font-bold mb-1">Histórico de vendas e sazonalidade</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         O mês escolhido ao lado do mesmo mês dos anos anteriores.{' '}
         <Link to="/sugestoes" className="underline">

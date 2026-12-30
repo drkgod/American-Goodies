@@ -107,7 +107,7 @@ const ParametrosAlerta = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Parâmetros de alerta</h1>
+      <h1 className="text-4xl font-bold mb-1">Parâmetros de alerta</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Limites de cada alerta, por produto ou por família.{' '}
         <Link to="/alertas" className="underline">

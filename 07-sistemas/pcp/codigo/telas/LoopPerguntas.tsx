@@ -110,7 +110,7 @@ const LoopPerguntas = () => {
 
   return (
     <div className="container mx-auto py-8 px-4 max-w-4xl">
-      <h1 className="text-3xl font-bold mb-2">Perguntas respondidas com fonte</h1>
+      <h1 className="text-4xl font-bold mb-1">Perguntas respondidas com fonte</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Quantas perguntas prioritárias o assistente respondeu com fonte e período.{' '}
         <Link to="/assistente" className="underline">

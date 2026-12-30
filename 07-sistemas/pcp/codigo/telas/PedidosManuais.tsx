@@ -51,7 +51,7 @@ const PedidosManuais = () => {
   const campo = 'border rounded px-2 py-1 text-sm bg-background w-full'
   return (
     <div className="container mx-auto py-8 px-4 max-w-xl">
-      <h1 className="text-3xl font-bold mb-2">Pedidos manuais</h1>
+      <h1 className="text-4xl font-bold mb-1">Pedidos manuais</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Pedidos que chegam por e-mail ou WhatsApp.
       </p>

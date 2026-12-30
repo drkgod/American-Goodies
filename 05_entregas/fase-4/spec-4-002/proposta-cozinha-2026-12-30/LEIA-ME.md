@@ -71,3 +71,13 @@ O dono aprovou os dois desenhos ("Aprovo os dois").
 - **Entregas de compra:** no celular, cada linha vira cartão (item, pedido, previsto, pedida, recebida, barra do recebido, restante, selos de atraso/emergencial/recebido/cancelado); em tela larga continua a tabela.
 - Sem mudança de regra, cálculo, permissão, rota ou gravação no Omie. A chave de escrita continua desligada.
 - Provas: suíte inteira 239 de 255, as mesmas 16 falhas de antes. Código publicado conferido. Telas não vistas com dados reais (sem sessão de teste e sem leitura de compras liberada).
+
+## Resto do sistema (30/12/2026, Skip v0.0.287 e v0.0.288, ref 45923b8, publicado)
+
+O dono pediu para seguir todo o projeto de uma vez ("pode seguir todo o projeto de uma vez"). Em vez de redesenhar tela por tela, o visual entrou nos componentes comuns:
+
+- **Cartões** (cantos redondos, sombra suave, título na fonte condensada), **botões** (cantos redondos, texto mais firme, tamanho grande maior) e **títulos de página** (fonte condensada e maior) valem para todas as telas.
+- Os 22 títulos restantes foram para o tamanho do kit novo. Sem mudança de texto, regra, cálculo, permissão, rota ou gravação no Omie.
+- As telas sem layout próprio (Catálogo, Sugestões, Requisições, Recebimentos, Relatórios, Parâmetros, Usuários e outras) ficam com o visual novo por esses componentes; tabelas largas continuam como estavam. Se o dono quiser cartões no celular em alguma delas, é mais um passo.
+- Provas: suíte inteira 239 de 255, as mesmas 16 falhas de antes. Cartão, títulos e fonte conferidos no pacote publicado.
+- No espelho `07-sistemas/pcp/codigo/telas/` faltam `Agentes.tsx` e `Propostas.tsx` (telas novas que nunca foram espelhadas); só o título delas mudou no Skip.

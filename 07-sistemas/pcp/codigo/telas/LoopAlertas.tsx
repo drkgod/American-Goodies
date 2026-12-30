@@ -80,7 +80,7 @@ const LoopAlertas = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Alertas críticos tratados</h1>
+      <h1 className="text-4xl font-bold mb-1">Alertas críticos tratados</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Quantos alertas críticos do ciclo foram tratados com ação registrada.{' '}
         <Link to="/alertas" className="underline">

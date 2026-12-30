@@ -41,7 +41,7 @@ const Assistente = () => {
 
   return (
     <div className="container mx-auto py-8 px-4 max-w-3xl">
-      <h1 className="text-3xl font-bold mb-2">Assistente de consulta</h1>
+      <h1 className="text-4xl font-bold mb-1">Assistente de consulta</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Pergunte em português sobre alertas, compras e pedidos da sua área.
       </p>

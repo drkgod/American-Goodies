@@ -242,7 +242,7 @@ const Alertas = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Alertas</h1>
+      <h1 className="text-4xl font-bold mb-1">Alertas</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Os alertas da sua área: assuma para analisar e registre a ação tomada.
       </p>

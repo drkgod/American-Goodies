@@ -84,7 +84,7 @@ const Fornecedores = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Fornecedores</h1>
+      <h1 className="text-4xl font-bold mb-1">Fornecedores</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Contatos e prazo de entrega de cada fornecedor.
       </p>

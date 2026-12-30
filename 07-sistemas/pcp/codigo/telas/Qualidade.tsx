@@ -129,7 +129,7 @@ const Qualidade = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Qualidade dos dados</h1>
+      <h1 className="text-4xl font-bold mb-1">Qualidade dos dados</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         O que cada cálculo pode usar hoje e o que está bloqueado por falta de dado oficial.
       </p>

@@ -144,7 +144,7 @@ const Requisicoes = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2">Requisições de compra</h1>
+      <h1 className="text-4xl font-bold mb-1">Requisições de compra</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         A sugestão não compra: a pessoa decide. Cada requisição é de um fornecedor.
       </p>

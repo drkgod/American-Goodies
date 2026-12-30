@@ -95,7 +95,7 @@ const Exportacao = () => {
 
   return (
     <div className="container mx-auto py-8 px-4 max-w-3xl">
-      <h1 className="text-3xl font-bold mb-2">Exportação dos dados</h1>
+      <h1 className="text-4xl font-bold mb-1">Exportação dos dados</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Baixa os dados do sistema num arquivo só, com uma planilha por assunto e um resumo.
       </p>
