@@ -120,3 +120,7 @@ Aprovado pelo dono e publicado: "Números dos 90 dias" e a leitura de vendas rec
 ## Aplicado: Preparação de pedidos e Fornecedores (30/12/2026, Skip v0.0.294, ref b07694e)
 
 Aprovado pelo dono e publicado. Pedidos: três quadros de totais (pedidos, aptos, bloqueados), número do pedido e item em fonte condensada, revisão em faixa, subtotal em destaque; o texto completo dos totais e os avisos seguem como antes. Fornecedores: título e prazo de entrega em destaque. Regras, campos e rotas sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar com conta aberta (sem acesso a essas áreas).
+
+## Proposta: Histórico de preços e Qualidade dos dados (30/12/2026, ainda não aplicada)
+
+`historico-qualidade.html` e `historico-qualidade-antes-e-depois-360.png`, dados fictícios. Histórico: quatro quadros grandes (último, média, menor, maior) e cada pedido em cartão no celular. Qualidade: quadros de prontos e bloqueados, cartão por produto com as faltas em faixa, lista do que falta cadastrar recolhida. Os quadros de "prontos" e "com bloqueio" somam dados que a tela já tem; nenhuma regra muda. Esperando o ok do dono.
