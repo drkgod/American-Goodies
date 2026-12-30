@@ -152,3 +152,7 @@ Aprovado pelo dono e publicado. Início: título maior, faixa de alertas com nú
 ## Aplicado: Relatórios, Histórico de vendas, Exportação e Pedidos manuais (30/12/2026, Skip v0.0.298, ref 7792c83)
 
 Aprovado pelo dono e publicado. No celular: campos grandes (um por linha, 48 px de altura), botões largos, título dos blocos maior; Exportação com "Baixar o pacote" no topo; Histórico de vendas com a quantidade em fonte condensada grande. Em tela larga nada muda. O quadro com números ao lado de cada bloco do relatório e a faixa do aviso de cuidado da Exportação (da demonstração) não foram feitos: dependem de remodelar blocos que mostram dados reais ainda não vistos. Regras, campos, rotas e permissões sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar.
+
+## Proposta: Assistente, Parâmetros de alerta e ciclos de revisão (30/12/2026, ainda não aplicada)
+
+`assistente-parametros-alerta-ciclos.html` e `assistente-parametros-alerta-ciclos-antes-e-depois-360.png`, dados fictícios. Mesma linha das telas anteriores: campos grandes em coluna, botão principal largo e secundário abaixo, títulos condensados. Assistente: pergunta e botão grandes, resposta com o número em destaque e a fonte em linha menor. Parâmetros de alerta: gravidade por tipo com selos. Alertas críticos tratados (e Perguntas respondidas com fonte, mesmo padrão): formulário em coluna. Nenhuma regra, campo, rota ou permissão muda. Esperando o ok do dono.
