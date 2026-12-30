@@ -50,3 +50,15 @@ O dono aprovou os três desenhos ("Aprovo os três").
 - **Fora do desenho, por falta de dado na tela:** faixa de dias da semana, barra de capacidade do dia, "final aprovada contra programada" e diferença com botão Revisar. Registrado para o consultor, não inventei.
 - Sem mudança de regra, cálculo, permissão, rota ou gravação no Omie.
 - Provas: suíte inteira 239 de 255, as mesmas 16 falhas de antes. Textos novos conferidos no pacote publicado. Telas não vistas com dados reais (sem programação publicada e sessão de teste expirada).
+
+## Menu, entrada e cores do sistema todo (30/12/2026, Skip v0.0.285, ref 97c098d, publicado)
+
+O dono aprovou o desenho do menu e da entrada ("Aprovo").
+
+- **Tema (main.css):** fundo #FBFAF9, texto #3C2615, texto secundário #6B5A4E, linhas #DDD6D0, botão #A9611F (o caramelo #C67A35 puro não passa em 4,5:1 com branco; fica em `--brand` para destaques), verde #2E7044 e vermelho #B3341F para estado, menu #24160C. Vale para todas as telas.
+- **Menu:** itens e grupos com a fonte condensada, item aberto com fundo chocolate e barra caramelo, cabeçalho com o logo claro. Os 25 itens e os textos não mudaram.
+- **Entrada:** topo escuro com o logo claro e o nome, cartão com cantos redondos por cima, campos e botão ENTRAR maiores.
+- **Testes:** os pares de contraste (CA-4-07) seguem passando. Dois testes antigos exigiam o visual da proposta A (cor exata #4F260C e login centralizado); atualizei os dois para o visual aprovado, só no espelho (os testes de acabamento não estão no projeto do Skip). O consultor deve revisar o texto desses dois critérios.
+- Suíte inteira: 239 de 255, as mesmas 16 falhas de antes.
+- Conferido no site publicado: tela de entrada vista no celular, igual ao desenho; menu conferido pelo pacote (sem sessão de teste para abri-lo).
+- Sem mudança de regra, cálculo, permissão, rota ou gravação no Omie.

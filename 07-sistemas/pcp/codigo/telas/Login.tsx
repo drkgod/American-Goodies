@@ -29,15 +29,17 @@ const Login = () => {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-8">
-      <div className="w-full max-w-md">
-        <div className="mb-4 flex flex-col items-center gap-2">
-          <Marca className="h-28 w-44" />
-          <p className="text-center text-2xl font-semibold">PCP American Goodies</p>
-        </div>
-        <Card>
+    <div className="min-h-screen bg-background">
+      <div className="flex flex-col items-center gap-2 bg-sidebar px-4 pb-12 pt-10">
+        <Marca claro className="h-28 w-44" />
+        <p className="text-center font-cozinha text-2xl font-semibold text-sidebar-foreground">
+          PCP American Goodies
+        </p>
+      </div>
+      <div className="mx-auto -mt-6 w-full max-w-md px-4 pb-8">
+        <Card className="rounded-2xl shadow-elevation">
           <CardHeader>
-            <CardTitle>Entrar no sistema</CardTitle>
+            <CardTitle className="font-cozinha text-3xl">Entrar no sistema</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="mb-4 text-sm text-muted-foreground" data-subtitulo>
@@ -71,7 +73,11 @@ const Login = () => {
                   {erro}
                 </p>
               )}
-              <Button type="submit" className="w-full" disabled={enviando}>
+              <Button
+                type="submit"
+                className="h-12 w-full rounded-2xl font-cozinha text-xl uppercase tracking-wide"
+                disabled={enviando}
+              >
                 {enviando ? 'Entrando…' : 'Entrar'}
               </Button>
             </form>

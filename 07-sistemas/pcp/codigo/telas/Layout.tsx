@@ -118,7 +118,12 @@ function Item({ item, pathname }: { item: ItemMenu; pathname: string }) {
       : pathname === item.rota || pathname.startsWith(item.rota + '/')
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={ativo} tooltip={item.rotulo}>
+      <SidebarMenuButton
+        asChild
+        isActive={ativo}
+        tooltip={item.rotulo}
+        className="h-10 rounded-xl font-cozinha text-[17px] font-semibold data-[active=true]:shadow-[inset_3px_0_0_hsl(var(--brand))]"
+      >
         <NavLink to={item.rota} onClick={() => setOpenMobile(false)}>
           <Icone />
           <span>{item.rotulo}</span>
@@ -167,7 +172,10 @@ function Menu({ areas, pathname }: { areas: string[] | null; pathname: string })
             <SidebarGroup className="py-0">
               <CollapsibleTrigger asChild>
                 <SidebarGroupLabel asChild>
-                  <button type="button" className="w-full justify-between hover:bg-sidebar-accent">
+                  <button
+                    type="button"
+                    className="w-full justify-between font-cozinha text-xs font-semibold uppercase tracking-[0.12em] hover:bg-sidebar-accent"
+                  >
                     <span>{grupo}</span>
                     <ChevronDown
                       className={
@@ -236,7 +244,7 @@ export default function Layout() {
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader>
-          <Link to="/" className="flex items-center gap-2 px-2 py-1 text-sm font-semibold">
+          <Link to="/" className="flex items-center gap-2 px-2 py-2 font-cozinha text-lg font-bold">
             <Marca claro className="h-8 w-10 shrink-0" />
             <span className="group-data-[collapsible=icon]:hidden">PCP American Goodies</span>
           </Link>

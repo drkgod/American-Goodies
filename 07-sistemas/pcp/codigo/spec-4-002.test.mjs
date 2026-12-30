@@ -38,9 +38,9 @@ test('CA-4-07: os pares do tema aplicado cumprem 4,5:1', () => {
   assert.deepEqual(falhas, [])
 })
 
-test('CA-4-07: o tema usa o marrom e o laranja da marca (proposta A: menu marrom, botão em laranja escuro)', () => {
-  assert.deepEqual(token('sidebar-background'), [23, 79, 18]) // #4F260C
-  assert.deepEqual(token('primary'), [24, 100, 35]) // laranja escuro do botão (#B34D00)
+test('CA-4-07: o tema usa o chocolate e o caramelo do visual aprovado em 30/12/2026 (menu #24160C, botão #A9611F)', () => {
+  assert.deepEqual(token('sidebar-background'), [25, 52, 9]) // #24160C
+  assert.deepEqual(token('primary'), [28, 69, 39]) // caramelo escuro do botão (#A9611F), contraste com branco
   assert.ok(contraste('primary-foreground', 'primary') >= 4.5)
 })
 
@@ -54,7 +54,7 @@ test('CA-4-08: a aba mostra "PCP American Goodies", o ícone da marca e o idioma
 
 test('CA-4-09: o login é centralizado, mostra a marca e o nome, e cabe em 360 px', () => {
   const s = readFileSync(new URL('../../src/pages/Login.tsx', import.meta.url), 'utf8')
-  assert.match(s, /min-h-screen items-center justify-center/)
+  assert.match(s, /min-h-screen/) // topo escuro com a marca e o cartão do formulário (visual de 30/12/2026)
   assert.match(s, /<Marca/)
   assert.match(s, /PCP American Goodies/)
   assert.match(s, /w-full max-w-md/) // nunca passa da largura da tela

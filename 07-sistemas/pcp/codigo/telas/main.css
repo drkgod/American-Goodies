@@ -23,62 +23,65 @@
     /* Identidade Mr. Cheney / American Goodies, proposta A (SPEC-4-002). Marca: marrom #4F260C, laranja #F07D18,
        amarelo #EDB63F, creme #F6E7C9. O laranja puro não cumpre 4,5:1 com texto branco: o botão usa um tom
        mais escuro (#B34D00) e o laranja original fica nos destaques (--brand). */
-    --background: 36 100% 97%;
-    --foreground: 28 69% 10%;
+    /* Visual novo da operação (30/12/2026): chocolate #3C2615, fundo #FBFAF9, texto secundário #6B5A4E,
+       linhas #DDD6D0, caramelo #C67A35 como destaque (botão em #A9611F por causa do contraste),
+       verde #2E7044 e vermelho #B3341F só para estado. */
+    --background: 30 17% 98%;
+    --foreground: 25 47% 17%;
 
     --card: 0 0% 100%;
-    --card-foreground: 28 69% 10%;
+    --card-foreground: 25 47% 17%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 28 69% 10%;
+    --popover-foreground: 25 47% 17%;
 
-    --primary: 24 100% 35%;
+    --primary: 28 69% 39%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 69% 88%;
-    --secondary-foreground: 23 79% 18%;
+    --secondary: 30 25% 92%;
+    --secondary-foreground: 25 47% 17%;
 
-    --muted: 37 70% 94%;
-    --muted-foreground: 26 30% 32%;
+    --muted: 30 20% 95%;
+    --muted-foreground: 26 15% 36%;
 
-    --accent: 37 70% 94%;
-    --accent-foreground: 28 69% 10%;
+    --accent: 30 20% 95%;
+    --accent-foreground: 25 47% 17%;
 
-    --destructive: 0 72% 42%;
+    --destructive: 9 70% 41%;
     --destructive-foreground: 0 0% 100%;
 
-    --brand: 28 87% 51%;
-    --brand-marrom: 23 79% 18%;
+    --brand: 28 57% 51%;
+    --brand-marrom: 25 47% 17%;
 
     /* Cores de estado (SPEC-4-005): texto sobre fundo claro com contraste de pelo menos 4,5:1 */
-    --success: 142 72% 24%;
+    --success: 141 42% 30%;
     --success-foreground: 0 0% 100%;
     --warning: 26 90% 32%;
     --warning-foreground: 0 0% 100%;
     --info: 224 76% 42%;
     --info-foreground: 0 0% 100%;
 
-    --border: 36 45% 85%;
-    --input: 36 45% 85%;
-    --ring: 24 100% 35%;
+    --border: 24 15% 84%;
+    --input: 24 15% 84%;
+    --ring: 28 69% 39%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 23 79% 18%;
+    --sidebar-background: 25 52% 9%;
 
-    --sidebar-foreground: 40 69% 88%;
+    --sidebar-foreground: 30 30% 85%;
 
-    --sidebar-primary: 24 100% 35%;
+    --sidebar-primary: 28 69% 39%;
 
     --sidebar-primary-foreground: 0 0% 100%;
 
-    --sidebar-accent: 24 100% 35%;
+    --sidebar-accent: 25 47% 17%;
 
     --sidebar-accent-foreground: 0 0% 100%;
 
-    --sidebar-border: 23 60% 28%;
+    --sidebar-border: 25 30% 17%;
 
-    --sidebar-ring: 28 87% 51%;
+    --sidebar-ring: 28 57% 51%;
 
     --chart-1: 34 100% 44%;
     --chart-2: 189 100% 38%;
