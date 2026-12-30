@@ -1,5 +1,9 @@
 # Changelog operacional
 
+## 2026-12-30
+
+- Visual novo da operação aplicado e publicado (Skip v0.0.282 a v0.0.289): tela da cozinha com botões Produzi e Perdi, painel "Hoje na fábrica", Conferências, Planejamento, Consolidações, Envio ao Omie, Entregas, menu escuro, entrada com topo escuro e tema do sistema todo; cartões, botões e títulos novos em todas as telas. Regras, cálculos, permissões, rotas e gravação no Omie não mudaram; chaves de escrita desligadas. Detalhe e antes e depois em `05_entregas/fase-4/spec-4-002/proposta-cozinha-2026-12-30/`.
+
 ## 2026-12-15
 
 - Corrigidos os quatro critérios de acabamento que os testes apontaram (rótulos e grupos de estado, cores do tema em Conferências, textos sem nome interno): 414 de 426 testes passam; as 12 falhas restantes não são da obra. Skip v0.0.265, publicado; telas ainda não conferidas com sessão aberta.

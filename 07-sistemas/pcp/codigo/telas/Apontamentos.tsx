@@ -250,7 +250,7 @@ const Apontamentos = () => {
 
   return (
     <div className="container mx-auto py-8 px-4 max-md:pb-32">
-      <h1 className="text-3xl font-bold mb-2">Apontamentos na origem</h1>
+      <h1 className="text-4xl font-bold mb-1">Apontamentos na origem</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Registre retirada, adicional, devolução, perda declarada e realizado de cada ordem.
       </p>
