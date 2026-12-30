@@ -105,6 +105,23 @@ const Usuarios = () => {
     }
   }
 
+  const abrirEditor = (u: UsuarioPCP) => {
+    setSenhaDe(null)
+    setEditor({
+      id: u.id,
+      nome: u.nome,
+      email: u.email,
+      ativo: u.ativo,
+      areas: u.areas,
+      acoes: u.acoes,
+      pontos: u.pontos,
+    })
+    setTimeout(
+      () => document.getElementById('editor-acesso')?.scrollIntoView({ behavior: 'smooth' }),
+      60,
+    )
+  }
+
   const alternar = (lista: string[], valor: string) =>
     lista.includes(valor) ? lista.filter((x) => x !== valor) : [...lista, valor]
 
@@ -165,7 +182,7 @@ const Usuarios = () => {
 
       <Card className="mb-8">
         <CardHeader>
-          <CardTitle className="text-base">Cadastrar uma pessoa</CardTitle>
+          <CardTitle className="text-2xl">Cadastrar uma pessoa</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -277,11 +294,55 @@ const Usuarios = () => {
         </CardContent>
       </Card>
 
-      <h2 className="text-xl font-semibold mb-2">Quem já tem acesso</h2>
+      <h2 className="font-cozinha text-3xl font-bold mb-2">Quem já tem acesso</h2>
       {pessoas.length === 0 && <p className="text-sm">Nenhuma pessoa cadastrada ainda.</p>}
       {pessoas.length > 0 && (
-        <div className="overflow-x-auto">
-          <Table className="w-full text-sm text-left">
+        <div>
+          <div className="space-y-3 md:hidden">
+            {pessoas.map((u: UsuarioPCP) => (
+              <div key={u.id} className="rounded-2xl border bg-card p-4 shadow-subtle">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-cozinha text-2xl font-bold leading-tight">
+                      {u.nome || '(sem nome)'}
+                    </p>
+                    <p className="break-all text-xs text-muted-foreground">{u.email}</p>
+                    {u.id === dados.sou_eu && (
+                      <Badge variant="outline" className="mt-1">
+                        você
+                      </Badge>
+                    )}
+                  </div>
+                  {!u.perfil_id ? (
+                    <Badge variant="outline">sem perfil</Badge>
+                  ) : u.ativo ? (
+                    <Badge>ativo</Badge>
+                  ) : (
+                    <Badge variant="outline">inativo</Badge>
+                  )}
+                </div>
+                <p className="mt-2 text-sm">
+                  Áreas:{' '}
+                  {u.areas.length === 0 ? '—' : u.areas.map((a) => ROTULO_AREA[a] ?? a).join(', ')}
+                </p>
+                <p className="text-sm">
+                  Pode:{' '}
+                  {u.acoes.length === 0
+                    ? 'só consulta'
+                    : u.acoes.map((a) => ROTULO_ACAO[a] ?? a).join(', ')}
+                </p>
+                <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+                  <span>{u.primeira_senha_trocada ? 'senha definida pela pessoa' : 'senha provisória'}</span>
+                  {u.id !== dados.sou_eu && (
+                    <Button variant="outline" size="sm" onClick={() => abrirEditor(u)}>
+                      Alterar acesso
+                    </Button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <Table className="hidden w-full text-sm text-left md:table">
             <TableHeader>
               <TableRow className="border-b text-xs text-muted-foreground">
                 <TableHead className="py-2 pr-3">Pessoa</TableHead>
@@ -332,7 +393,7 @@ const Usuarios = () => {
         </div>
       )}
 
-      <h2 className="text-xl font-semibold mt-8 mb-2">Alterar o acesso de alguém</h2>
+      <h2 className="font-cozinha text-3xl font-bold mt-8 mb-2">Alterar o acesso de alguém</h2>
       <div className="flex flex-wrap gap-2 mb-3">
         {pessoas
           .filter((u) => u.id !== dados.sou_eu)
@@ -365,9 +426,9 @@ const Usuarios = () => {
       </div>
 
       {editor && (
-        <Card className="mb-4">
+        <Card className="mb-4" id="editor-acesso">
           <CardHeader>
-            <CardTitle className="text-base">{editor.nome || editor.email}</CardTitle>
+            <CardTitle className="text-2xl">{editor.nome || editor.email}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
             <div className="flex flex-wrap items-center gap-2">

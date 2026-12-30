@@ -164,14 +164,17 @@ const Parametros = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base flex items-center justify-between gap-2">
+          <CardTitle className="text-2xl flex flex-wrap items-center justify-between gap-2">
             <span>Valores oficiais</span>
             {podeAprovar ? (
               <Badge className="bg-success/10 text-success border-success/30">
                 Você pode aprovar
               </Badge>
             ) : (
-              <Badge variant="outline" className="border-warning/30 text-warning">
+              <Badge
+                variant="outline"
+                className="whitespace-normal border-warning/30 text-warning"
+              >
                 Você não tem acesso a esta ação. Fale com o gestor.
               </Badge>
             )}

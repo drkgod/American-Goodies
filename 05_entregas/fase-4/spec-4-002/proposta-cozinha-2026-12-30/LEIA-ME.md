@@ -132,3 +132,7 @@ Aprovado pelo dono e publicado. Histórico: quadros grandes (último, média, me
 ## Proposta: Parâmetros de produção e Usuários (30/12/2026, ainda não aplicada)
 
 `parametros-usuarios.html` e `parametros-usuarios-antes-e-depois-360.png`, dados fictícios, sem e-mail real. Parâmetros: campos em coluna, um por linha, com nome acima e botão largo (hoje os três ficam espremidos lado a lado no celular, e o selo de "sem acesso" sobrepõe os rótulos). Usuários: botão "+ Cadastrar uma pessoa" e um cartão por pessoa (nome, estado, áreas, ações, senha), em vez da tabela larga. Nenhuma regra, permissão ou rota muda; nada concede acesso. Esperando o ok do dono.
+
+## Aplicado: Parâmetros de produção e Usuários (30/12/2026, Skip v0.0.296, ref 277e784)
+
+Aprovado pelo dono e publicado. Parâmetros: título do cartão maior e selo de "sem acesso" que quebra linha (os campos já ficavam em coluna no celular). Usuários: no celular, cada pessoa em cartão (nome, e-mail, estado, áreas, o que pode, senha) com botão "Alterar acesso" que abre o editor que já existia; tabela só em tela larga; títulos maiores. Nenhuma regra, permissão, rota ou concessão de acesso mudou. Testes 239/255, mesmas 16 falhas. Não conferido no ar com conta aberta.
