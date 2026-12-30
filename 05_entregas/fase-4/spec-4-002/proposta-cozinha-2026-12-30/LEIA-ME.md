@@ -144,3 +144,7 @@ Aprovado pelo dono e publicado. Parâmetros: título do cartão maior e selo de 
 ## Aplicado: Início, Alertas, Unidades e Conversão de unidades (30/12/2026, Skip v0.0.297, ref 12b9b23)
 
 Aprovado pelo dono e publicado. Início: título maior, faixa de alertas com número grande e borda caramelo, atalhos em cartões com fonte condensada, data com só a primeira letra maiúscula. Alertas: faixa de cor da gravidade em cada alerta, valores em destaque, item sem fonte de código. Unidades e Conversão: cartões no celular (tabela só em tela larga); "Alterar" em Unidades preenche o formulário que já existia. A faixa do botão "+ Nova unidade"/"+ Confirmar um fator" da demonstração não foi feita: os formulários já ficam no topo. Regras, permissões e rotas sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar.
+
+## Proposta: Relatórios, Histórico de vendas, Exportação e Pedidos manuais (30/12/2026, ainda não aplicada)
+
+`relatorios-vendas-exportacao-manuais.html` e `relatorios-vendas-exportacao-manuais-antes-e-depois-360.png`, dados fictícios. Mudança comum: campos grandes (um por linha, nome em cima), botão largo, números em destaque nos blocos. Relatórios e Histórico: bloco com o número grande; Exportação: "Baixar o pacote" como botão principal e o aviso de cuidado com os dados em faixa; Pedidos manuais: formulário em coluna. Nenhuma regra, campo, rota ou permissão muda. Esperando o ok do dono.
