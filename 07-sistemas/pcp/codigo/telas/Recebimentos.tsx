@@ -234,7 +234,7 @@ const Recebimentos = () => {
         {dados?.recebimentos.map((r) => (
           <Card key={r.chave}>
             <CardHeader>
-              <CardTitle className="text-base flex flex-wrap items-center gap-2">
+              <CardTitle className="text-2xl flex flex-wrap items-center gap-2">
                 <span>
                   {r.chave} — {r.fornecedor}
                 </span>
@@ -246,8 +246,11 @@ const Recebimentos = () => {
             <CardContent className="text-sm space-y-1">
               {r.linhas.map((l) => (
                 <div key={l.item}>
-                  <span className="font-mono">{l.item}</span>: {l.quantidadeEstoque}{' '}
-                  {l.unidadeEstoque ?? ''} —{' '}
+                  <span className="font-mono">{l.item}</span>:{' '}
+                  <strong className="font-cozinha text-xl">
+                    {l.quantidadeEstoque} {l.unidadeEstoque ?? ''}
+                  </strong>{' '}
+                  —{' '}
                   {l.ligacoes.length === 0
                     ? 'sem pedido'
                     : l.ligacoes.map((g) => `${g.quantidade} do pedido ${g.pedidoId}`).join(' + ')}
@@ -264,13 +267,18 @@ const Recebimentos = () => {
                 </div>
               ))}
               {r.diferencas.map((d) => (
-                <div key={d.pedidoId + d.item} className="text-destructive">
+                <div
+                  key={d.pedidoId + d.item}
+                  className="rounded-xl bg-destructive/10 px-3 py-2 font-medium text-destructive"
+                >
                   {d.tipo === 'falta' ? 'Falta' : 'Sobra'} de {d.diferenca} no item {d.item} do
                   pedido {d.pedidoId} (pedido {d.pedido}, recebido {d.recebido})
                 </div>
               ))}
               {r.diferencas.length === 0 && (
-                <div className="text-muted-foreground">Sem diferença.</div>
+                <span className="inline-block rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success">
+                  Sem diferença
+                </span>
               )}
               {r.avisos_ja_paga.map((a) => (
                 <div key={a} className="text-warning font-medium">
@@ -282,7 +290,7 @@ const Recebimentos = () => {
         ))}
       </div>
 
-      <h2 className="text-xl font-semibold mb-2">Parcelas e pagamento antecipado</h2>
+      <h2 className="font-cozinha text-3xl font-bold mb-2">Parcelas e pagamento antecipado</h2>
       {dados?.pode_financeiro && (
         <Card className="mb-4">
           <CardContent className="pt-6 space-y-3 text-sm">
@@ -425,7 +433,7 @@ const Recebimentos = () => {
         </div>
       )}
 
-      <h2 className="text-xl font-semibold mb-2">Pré-conferência com nota de demonstração</h2>
+      <h2 className="font-cozinha text-3xl font-bold mb-2">Pré-conferência com nota de demonstração</h2>
       <p className="text-xs text-muted-foreground mb-2">
         Só nota de demonstração. A leitura de nota real e a escrita do recebimento no Omie estão em
         revisão e não existem nesta tela.

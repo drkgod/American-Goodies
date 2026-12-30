@@ -254,12 +254,12 @@ const Requisicoes = () => {
 
       {Object.entries(porFornecedor).map(([fornecedor, lista]) => (
         <section key={fornecedor} className="mb-6">
-          <h2 className="text-xl font-semibold mb-2">{fornecedor}</h2>
+          <h2 className="font-cozinha text-3xl font-bold mb-2">{fornecedor}</h2>
           <div className="space-y-3">
             {lista.map((r) => (
               <Card key={r.id}>
                 <CardHeader>
-                  <CardTitle className="text-base flex flex-wrap items-center gap-2">
+                  <CardTitle className="text-2xl flex flex-wrap items-center gap-2">
                     <span>Necessária até {r.data_necessaria}</span>
                     <Selo estado={r.estado} rotulo={ESTADOS[r.estado]} />
                     {r.emergencial && (
@@ -276,7 +276,7 @@ const Requisicoes = () => {
                     const f = cot[r.id + it.item] ?? { preco: '', prazo: '', cond: '' }
                     return (
                       <div key={it.item} className="border-b pb-3">
-                        <div className="font-mono">
+                        <div className="font-cozinha text-xl font-semibold">
                           {it.item}: {it.quantidadeEstoque} {it.unidadeEstoque}
                           {it.quantidadeCompra !== null
                             ? ` = ${it.quantidadeCompra} ${it.unidadeCompra}`

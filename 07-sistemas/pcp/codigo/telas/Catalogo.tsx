@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   obterCatalogo,
@@ -112,121 +113,9 @@ const Catalogo = () => {
         </p>
       </ComoFunciona>
 
-      <TesteOmie />
-      <LeituraCatalogo />
-      <LeituraVendidos />
-      <LeituraFornecedores />
-      <LeituraPedidosCompra />
-      <LeituraClientes />
-
-      <Card className="mb-6">
-        <CardContent className="flex flex-wrap items-center gap-3 py-4 text-sm">
-          <Button variant="outline" onClick={consultarPiloto} disabled={consultando}>
-            {consultando ? 'Consultando…' : 'Consultar o produto de conferência'}
-          </Button>
-          <span className="text-muted-foreground">
-            Consulta o Omie só quando você clica; espere 1 minuto para repetir.
-          </span>
-        </CardContent>
-      </Card>
-
-      {piloto && piloto.disponivel && pilotoConciliado && (
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle className="text-base">
-              Produto de conferência — {pilotoConciliado.descricao} ({pilotoConciliado.codigo})
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 gap-2 text-sm md:grid-cols-4">
-              <div>
-                <span className="text-muted-foreground">Unidade oficial:</span>{' '}
-                <strong>{pilotoConciliado.unidade_oficial}</strong>
-              </div>
-              <div>
-                <span className="text-muted-foreground">Família:</span>{' '}
-                {piloto.produto?.familia || '—'}
-              </div>
-              <div>
-                <span className="text-muted-foreground">Ativo:</span>{' '}
-                {piloto.produto?.ativo === 'S' ? 'Sim' : 'Não'}
-              </div>
-              <div>
-                <span className="text-muted-foreground">Itens da ficha:</span>{' '}
-                {pilotoConciliado.ficha?.itens.length ?? 0}
-              </div>
-            </div>
-            {pilotoConciliado.bloqueios.length > 0 && (
-              <Aviso nivel="atencao" topo>
-                <p className="font-medium">O que está faltando (nada é preenchido sozinho):</p>
-                <ul className="mt-1 list-disc list-inside">
-                  {pilotoConciliado.bloqueios.map((b) => (
-                    <li key={b}>{textoSeguro(b, 'Falta um dado oficial.')}</li>
-                  ))}
-                </ul>
-              </Aviso>
-            )}
-            {pilotoConciliado.ficha && pilotoConciliado.ficha.itens.length > 0 && (
-              <div className="mt-3">
-                <p className="font-medium mb-1 text-sm">
-                  Ficha técnica (como está no Omie, sem conversão):
-                </p>
-                <Table className="w-full text-sm">
-                  <TableHeader>
-                    <TableRow className="text-left text-muted-foreground">
-                      <TableHead className="pb-1">Insumo</TableHead>
-                      <TableHead className="pb-1">Descrição</TableHead>
-                      <TableHead className="pb-1">Quantidade</TableHead>
-                      <TableHead className="pb-1">Unidade</TableHead>
-                      <TableHead className="pb-1">Perda %</TableHead>
-                      <TableHead className="pb-1">Tipo</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {pilotoConciliado.ficha.itens.map((i) => (
-                      <TableRow key={i.insumo}>
-                        <TableCell className="py-1 font-mono text-xs">{i.insumo}</TableCell>
-                        <TableCell>{i.descricao}</TableCell>
-                        <TableCell>{i.quantidade}</TableCell>
-                        <TableCell>{i.unidade}</TableCell>
-                        <TableCell>{i.perda_pct}</TableCell>
-                        <TableCell className="font-mono text-xs">{i.tipo}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            )}
-            {piloto.locais && piloto.locais.length > 0 && (
-              <p className="mt-3 text-sm text-muted-foreground">
-                Locais de estoque na conta:{' '}
-                {piloto.locais
-                  .map((l) => `${l.descricao} (${l.local_id})${l.padrao ? ' — padrão' : ''}`)
-                  .join('; ')}
-              </p>
-            )}
-            {piloto.unidades_estoque && piloto.unidades_estoque.length > 0 && (
-              <p className="mt-2 text-sm text-warning">
-                Unidades registradas nas linhas de estoque do lote ativo:{' '}
-                {piloto.unidades_estoque.join(', ')}
-                {pilotoConciliado.unidades_estoque_incompativeis.length > 0 &&
-                  ` — incompatíveis com o cadastro (sem conversão): ${pilotoConciliado.unidades_estoque_incompativeis.join(', ')}`}
-              </p>
-            )}
-          </CardContent>
-        </Card>
-      )}
-      {piloto && !piloto.disponivel && (
-        <Aviso nivel="atencao">
-          Produto de conferência indisponível — nada foi inventado. Motivo:{' '}
-          {textoSeguro(piloto.motivo, 'não foi possível consultar agora.')}
-          {piloto.detalhe ? ` (${textoSeguro(piloto.detalhe, '')})` : ''}
-        </Aviso>
-      )}
-
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-base">Buscar produtos (fonte: Omie)</CardTitle>
+          <CardTitle className="text-xl">Buscar produtos</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex gap-2">
@@ -283,7 +172,32 @@ const Catalogo = () => {
           </CardHeader>
           <CardContent>
             {dados.produtos && dados.produtos.length > 0 ? (
-              <Table className="w-full text-sm">
+              <>
+              <div className="space-y-3 md:hidden">
+                {dados.produtos.map((p) => (
+                  <div key={p.produto_id} className="rounded-2xl border bg-card p-4 shadow-subtle">
+                    <p className="font-cozinha text-2xl font-bold leading-tight">{p.descricao}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {p.codigo}
+                      {p.familia ? ` · ${p.familia}` : ''}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                      <span className="flex items-center gap-2 text-sm">
+                        <Badge variant="outline">{p.ativo === 'S' ? 'Ativo' : 'Inativo'}</Badge>
+                        {p.unidade ? (
+                          <span>Unidade: {p.unidade}</span>
+                        ) : (
+                          <span className="text-warning">{semInformacao()}</span>
+                        )}
+                      </span>
+                      <Button variant="outline" size="sm" onClick={() => abrirDetalhe(p.produto_id)}>
+                        Detalhe
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Table className="hidden w-full text-sm md:table">
                 <TableHeader>
                   <TableRow className="text-left text-muted-foreground">
                     <TableHead className="pb-2">ID (Omie)</TableHead>
@@ -319,6 +233,7 @@ const Catalogo = () => {
                   ))}
                 </TableBody>
               </Table>
+              </>
             ) : (
               <p className="text-sm text-muted-foreground">
                 {buscaAplicada
@@ -352,6 +267,62 @@ const Catalogo = () => {
           </CardContent>
         </Card>
       )}
+
+      <details className="mt-6 rounded-2xl border bg-card shadow-subtle">
+        <summary className="cursor-pointer px-5 py-4 font-cozinha text-xl font-semibold">
+          Atualizar dados do Omie (leituras)
+        </summary>
+        <div className="px-4 pb-4 space-y-4">
+          <TesteOmie />
+          <LeituraCatalogo />
+          <LeituraVendidos />
+          <LeituraFornecedores />
+          <LeituraPedidosCompra />
+          <LeituraClientes />
+          <Card>
+            <CardContent className="flex flex-wrap items-center gap-3 py-4 text-sm">
+              <Button variant="outline" onClick={consultarPiloto} disabled={consultando}>
+                {consultando ? 'Consultando…' : 'Consultar o produto de conferência'}
+              </Button>
+              <span className="text-muted-foreground">
+                Consulta o Omie só quando você clica; espere 1 minuto para repetir.
+              </span>
+            </CardContent>
+          </Card>
+          {piloto && piloto.disponivel && pilotoConciliado && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">
+                  Produto de conferência — {pilotoConciliado.descricao} ({pilotoConciliado.codigo})
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm space-y-2">
+                <p>
+                  Unidade oficial: <strong>{pilotoConciliado.unidade_oficial}</strong> · Família:{' '}
+                  {piloto.produto?.familia || '—'} · Ativo: {piloto.produto?.ativo === 'S' ? 'Sim' : 'Não'}{' '}
+                  · Itens da ficha: {pilotoConciliado.ficha?.itens.length ?? 0}
+                </p>
+                {pilotoConciliado.bloqueios.length > 0 && (
+                  <Aviso nivel="atencao" topo>
+                    <p className="font-medium">O que está faltando (nada é preenchido sozinho):</p>
+                    <ul className="mt-1 list-disc list-inside">
+                      {pilotoConciliado.bloqueios.map((b) => (
+                        <li key={b}>{textoSeguro(b, 'Falta um dado oficial.')}</li>
+                      ))}
+                    </ul>
+                  </Aviso>
+                )}
+              </CardContent>
+            </Card>
+          )}
+          {piloto && !piloto.disponivel && (
+            <Aviso nivel="atencao">
+              Produto de conferência indisponível — nada foi inventado. Motivo:{' '}
+              {textoSeguro(piloto.motivo, 'não foi possível consultar agora.')}
+            </Aviso>
+          )}
+        </div>
+      </details>
 
       {detalhe && (
         <Card className="mt-6">
