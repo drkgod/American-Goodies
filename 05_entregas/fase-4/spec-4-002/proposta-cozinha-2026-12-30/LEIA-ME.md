@@ -21,3 +21,10 @@ O dono aprovou o desenho (com o ajuste: a caixa branca não cobre mais o menu ma
 - Provas: spec-4-004 (13), spec-4-005 (12) e spec-4-006 (5) passam. Suíte inteira: 239 de 255; as 16 falhas são as 12 já registradas mais 4 testes de ícones do aplicativo (`public/icons`), que não são desta mudança.
 - Não conferido nas telas: não há programação publicada e a sessão de teste expirou. O pacote publicado foi conferido (textos e fonte presentes).
 - Limitação conhecida: o dado ainda não separa perda de produto de perda de insumo; aqui a perda do produto é a perda declarada cujo item é o próprio produto da ordem (vai ao consultor junto com os indicadores).
+
+## Painel da fábrica: antes e depois (proposta, 30/12/2026)
+
+`painel.html` e `painel-antes-e-depois-360.jpg`. Dados fictícios, nada no sistema no ar.
+
+- **Depois:** "Hoje na fábrica", com programado, produzido e perdido no topo, a barra de quanto do programado foi feito, e só o que precisa de decisão (conferência com divergência, programação aguardando aprovação, ordens sem apontamento). Estoque, compras e pedidos ficam numa linha "Ver detalhes". Blocos vazios não aparecem.
+- **Depende de decisão:** programado, produzido e perdido do dia vêm das mesmas leituras da cozinha (programação publicada e apontamentos). Quem tem a área Painel mas não a de produção não pode ler isso hoje, e não mudo permissão: nesse caso os três números ficam escondidos. "Ordens sem apontamento" é indicador novo (fase 2 do pedido do dono, vai ao consultor). Os itens "precisa de decisão" mostrados são exemplos; só entram os que o sistema já calcula.
