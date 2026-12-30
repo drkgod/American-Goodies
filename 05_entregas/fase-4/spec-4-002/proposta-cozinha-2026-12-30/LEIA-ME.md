@@ -140,3 +140,7 @@ Aprovado pelo dono e publicado. Parâmetros: título do cartão maior e selo de 
 ## Proposta: Início, Alertas, Unidades e Conversão de unidades (30/12/2026, ainda não aplicada)
 
 `inicio-alertas-unidades-conversoes.html` e `inicio-alertas-unidades-conversoes-antes-e-depois-360.png`, dados fictícios. Início: faixa de alertas com o número grande, atalhos em dois blocos por área, data com só a primeira letra maiúscula (hoje sai "Quarta-Feira, 30 De Dezembro De 2026"). Alertas: cartão com faixa de cor da gravidade e o número em destaque. Unidades e Conversão: botão "+ Nova unidade"/"+ Confirmar um fator" e um cartão por registro no celular. Os atalhos do início seguem os 25 itens do menu e os textos fixos; nada de regra, permissão ou rota muda. Esperando o ok do dono.
+
+## Aplicado: Início, Alertas, Unidades e Conversão de unidades (30/12/2026, Skip v0.0.297, ref 12b9b23)
+
+Aprovado pelo dono e publicado. Início: título maior, faixa de alertas com número grande e borda caramelo, atalhos em cartões com fonte condensada, data com só a primeira letra maiúscula. Alertas: faixa de cor da gravidade em cada alerta, valores em destaque, item sem fonte de código. Unidades e Conversão: cartões no celular (tabela só em tela larga); "Alterar" em Unidades preenche o formulário que já existia. A faixa do botão "+ Nova unidade"/"+ Confirmar um fator" da demonstração não foi feita: os formulários já ficam no topo. Regras, permissões e rotas sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar.

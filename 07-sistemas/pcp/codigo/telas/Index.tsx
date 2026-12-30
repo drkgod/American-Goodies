@@ -51,8 +51,8 @@ const Index = () => {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-1">{saudacaoCompleta(agora, user?.name)}</h1>
-      <p className="text-sm text-muted-foreground mb-6 capitalize" data-subtitulo>
+      <h1 className="text-4xl font-bold mb-1">{saudacaoCompleta(agora, user?.name)}</h1>
+      <p className="text-sm text-muted-foreground mb-6 first-letter:uppercase" data-subtitulo>
         {dataPorExtenso(agora)}
       </p>
 
@@ -63,9 +63,9 @@ const Index = () => {
       )}
 
       {temPainel(areas) && (
-        <Card className="mb-6">
+        <Card className="mb-6 border-l-4 border-l-brand">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2 text-xl">
               <Bell className="h-4 w-4" /> Alertas abertos
             </CardTitle>
           </CardHeader>
@@ -76,7 +76,8 @@ const Index = () => {
               <Skeleton className="h-24 w-full" aria-label="Carregando" />
             ) : (
               <p>
-                <strong>{alertas}</strong> {alertas === 1 ? 'alerta aberto' : 'alertas abertos'}.
+                <strong className="font-cozinha text-4xl font-bold">{alertas}</strong>{' '}
+                {alertas === 1 ? 'alerta aberto' : 'alertas abertos'}.
               </p>
             )}
             <Button asChild variant="outline" size="sm" className="mt-3">
@@ -89,13 +90,15 @@ const Index = () => {
       <div className="space-y-6">
         {grupos.map(({ grupo, itens }) => (
           <section key={grupo}>
-            <h2 className="mb-2 text-sm font-medium text-muted-foreground">{grupo}</h2>
+            <h2 className="mb-2 font-cozinha text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              {grupo}
+            </h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {itens.map((i) => (
                 <Link
                   key={i.rota}
                   to={i.rota}
-                  className="rounded-md border px-4 py-3 text-sm hover:bg-accent"
+                  className="rounded-2xl border bg-card px-4 py-4 font-cozinha text-xl font-semibold shadow-subtle hover:bg-accent"
                 >
                   {i.rotulo}
                 </Link>

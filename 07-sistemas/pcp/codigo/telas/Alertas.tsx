@@ -96,7 +96,9 @@ const Cartao = ({
         recarregar()
       })
   return (
-    <div className="rounded-md border p-3 space-y-1 text-sm">
+    <div
+      className={`rounded-xl border border-l-4 p-3 space-y-1 text-sm ${a.gravidade === 'critico' ? 'border-l-destructive' : 'border-l-brand'}`}
+    >
       <div className="flex flex-wrap items-center gap-2">
         <Selo estado={a.estado} rotulo={ESTADO[a.estado]} />
         {a.gravidade === 'critico' ? (
@@ -116,7 +118,7 @@ const Cartao = ({
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
         {Object.entries(a.valores).map(([k, v]) => (
           <span key={k}>
-            {NUMERO[k] ?? k}: <strong>{String(v)}</strong>
+            {NUMERO[k] ?? k}: <strong className="font-cozinha text-lg">{String(v)}</strong>
           </span>
         ))}
       </div>
@@ -323,9 +325,9 @@ const Alertas = () => {
         {[...grupos.values()].map((g) => (
           <Card key={`${g.tipo}|${g.item}`}>
             <CardHeader>
-              <CardTitle className="text-base flex flex-wrap items-center gap-2">
+              <CardTitle className="text-2xl flex flex-wrap items-center gap-2">
                 <Badge variant="outline">{TIPO[g.tipo] ?? g.tipo}</Badge>
-                <span className="font-mono">{g.item}</span>
+                <span>{g.item}</span>
                 <span className="text-xs font-normal text-muted-foreground">
                   {g.alertas.length} {g.alertas.length === 1 ? 'alerta' : 'alertas'}
                 </span>

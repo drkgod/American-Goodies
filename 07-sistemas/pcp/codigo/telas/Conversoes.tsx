@@ -165,8 +165,32 @@ const Conversoes = () => {
         </Card>
       )}
       {dados && dados.itens.length > 0 && (
-        <div className="overflow-x-auto">
-          <Table className="w-full text-sm text-left">
+        <div>
+          <div className="space-y-3 md:hidden">
+            {dados.itens.map((c) => (
+              <div
+                key={c.chave + c.versao}
+                className={`rounded-2xl border bg-card p-4 shadow-subtle ${c.vigente ? '' : 'text-muted-foreground'}`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <p className="font-cozinha text-2xl font-bold leading-tight">{c.item}</p>
+                  <span className="flex items-center gap-1 text-xs">
+                    versão {c.versao} {c.vigente && <Badge variant="outline">vigente</Badge>}
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {c.fornecedor ?? 'geral'} · {c.apresentacao}
+                </p>
+                <p className="mt-2 font-cozinha text-2xl font-bold">
+                  1 {c.unidade_compra} = {c.fator} {c.unidade_estoque}
+                </p>
+                <p className="mt-1 text-xs">
+                  Confirmado por {c.confirmado_por}, {formatarData(c.confirmado_em)}
+                </p>
+              </div>
+            ))}
+          </div>
+          <Table className="hidden w-full text-sm text-left md:table">
             <TableHeader>
               <TableRow className="border-b text-xs text-muted-foreground">
                 <TableHead className="py-2 pr-3">Item</TableHead>

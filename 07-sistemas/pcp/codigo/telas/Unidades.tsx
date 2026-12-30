@@ -234,8 +234,44 @@ const Unidades = () => {
         </Card>
       )}
       {dados && dados.unidades.length > 0 && (
-        <div className="overflow-x-auto mb-6">
-          <Table className="w-full text-sm text-left">
+        <div className="mb-6">
+          <div className="space-y-3 md:hidden">
+            {dados.unidades.map((x) => (
+              <div key={x.cliente_omie} className="rounded-2xl border bg-card p-4 shadow-subtle">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="font-cozinha text-2xl font-bold leading-tight">
+                    {x.nome_fantasia_operacional}
+                  </p>
+                  <Badge variant="outline">{TIPOS[x.tipo] ?? rotuloEstado(x.tipo)}</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Unidade: {x.unidade} · cliente {x.cliente_omie}
+                </p>
+                <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+                  <span>
+                    versão {x.versao} · {x.alterado_por}, {formatarData(x.alterado_em)}
+                  </span>
+                  {dados.pode_editar && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
+                        setU({
+                          cliente: x.cliente_omie,
+                          unidade: x.unidade,
+                          nome: x.nome_fantasia_operacional,
+                          tipo: x.tipo,
+                        })
+                      }
+                    >
+                      Alterar
+                    </Button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <Table className="hidden w-full text-sm text-left md:table">
             <TableHeader>
               <TableRow className="border-b text-xs text-muted-foreground">
                 <TableHead className="py-2 pr-3">Cliente (Omie)</TableHead>
@@ -266,7 +302,7 @@ const Unidades = () => {
         </div>
       )}
 
-      <h2 className="text-xl font-semibold mb-2">
+      <h2 className="font-cozinha text-3xl font-bold mb-2">
         Nomes dos canais{' '}
         {dados && dados.a_revisar > 0 && (
           <Badge variant="outline">{dados.a_revisar} a revisar</Badge>
