@@ -92,3 +92,11 @@ Com a sessão do dono aberta no navegador, só leitura, nada gravado:
 - **Não conferidos:** Apontamentos e Planejamento (a conta aberta não tem essas áreas no menu), a cozinha com programação, os números do painel com dados do dia. Dependem de uma conta com essas áreas e de uma programação publicada.
 - **Achado fora do escopo:** na tela inicial a data aparece como "Quarta-Feira, 30 De Dezembro De 2026" (maiúsculas em "Feira" e "De"). Pertence à SPEC-4-004 (linguagem); registrado para o consultor.
 - Capturas de tela não guardadas no repositório: mostram nomes de fornecedor.
+
+## Proposta: Catálogo, Requisições e Recebimentos (30/12/2026, ainda não aplicada)
+
+Demonstração antes e depois, com dados fictícios, em `catalogo-requisicoes-recebimentos.html` e `catalogo-requisicoes-recebimentos-antes-e-depois-360.png`. Esperando o ok do dono.
+- **Catálogo:** busca no topo, cartão por produto (nome, código, família, unidade, selo) e as leituras do Omie recolhidas em "Atualizar dados do Omie". A parte das leituras já está no Skip v0.0.291 (só no preview, não publicada).
+- **Requisições:** botão "Nova requisição" e um cartão por pedido, com a etapa em selo.
+- **Recebimentos:** cartão por item esperado, com quantidade grande e o botão "Registrar chegada".
+- **Atenção:** as telas de Requisições e Recebimentos são esboço do desenho; os campos e as regras reais não mudam.
