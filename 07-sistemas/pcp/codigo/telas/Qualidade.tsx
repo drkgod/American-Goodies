@@ -140,7 +140,20 @@ const Qualidade = () => {
         </p>
       </ComoFunciona>
 
-      <FaltantesOmie />
+      <div className="mb-4 grid grid-cols-2 gap-2 text-center">
+        <div className="rounded-2xl border bg-card p-3 shadow-subtle">
+          <div className="font-cozinha text-3xl font-bold text-success">
+            {produtos.filter((p) => p.bloqueios.length === 0).length}
+          </div>
+          <div className="text-xs text-muted-foreground">prontos para calcular</div>
+        </div>
+        <div className="rounded-2xl border bg-card p-3 shadow-subtle">
+          <div className="font-cozinha text-3xl font-bold text-destructive">
+            {produtos.filter((p) => p.bloqueios.length > 0).length}
+          </div>
+          <div className="text-xs text-muted-foreground">com bloqueio</div>
+        </div>
+      </div>
 
       <Aviso nivel="info">
         <strong>Dados de demonstração.</strong> Os produtos abaixo são exemplos e não existem no
@@ -151,7 +164,7 @@ const Qualidade = () => {
         {produtos.map((p) => (
           <Card key={p.produto_id}>
             <CardHeader>
-              <CardTitle className="text-base flex items-center justify-between gap-2">
+              <CardTitle className="text-2xl flex items-center justify-between gap-2">
                 <span>
                   {p.descricao} <span className="font-mono text-xs">({p.codigo})</span>
                 </span>
@@ -217,6 +230,15 @@ const Qualidade = () => {
           </Card>
         ))}
       </div>
+
+      <details className="mt-6 rounded-2xl border bg-card shadow-subtle">
+        <summary className="cursor-pointer px-5 py-4 font-cozinha text-xl font-semibold">
+          O que falta cadastrar no Omie
+        </summary>
+        <div className="px-4 pb-4">
+          <FaltantesOmie />
+        </div>
+      </details>
 
       {cookie && (
         <Card className="mt-6">

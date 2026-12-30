@@ -124,3 +124,7 @@ Aprovado pelo dono e publicado. Pedidos: três quadros de totais (pedidos, aptos
 ## Proposta: Histórico de preços e Qualidade dos dados (30/12/2026, ainda não aplicada)
 
 `historico-qualidade.html` e `historico-qualidade-antes-e-depois-360.png`, dados fictícios. Histórico: quatro quadros grandes (último, média, menor, maior) e cada pedido em cartão no celular. Qualidade: quadros de prontos e bloqueados, cartão por produto com as faltas em faixa, lista do que falta cadastrar recolhida. Os quadros de "prontos" e "com bloqueio" somam dados que a tela já tem; nenhuma regra muda. Esperando o ok do dono.
+
+## Aplicado: Histórico de preços e Qualidade dos dados (30/12/2026, Skip v0.0.295, ref 4a198ff)
+
+Aprovado pelo dono e publicado. Histórico: quadros grandes (último, média, menor, maior), cada pedido em cartão no celular (tabela só em tela larga). Qualidade: quadros de prontos e com bloqueio (contagem dos produtos já mostrados), título do produto maior, "O que falta cadastrar no Omie" recolhido. Regras, campos e rotas sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar com conta aberta.

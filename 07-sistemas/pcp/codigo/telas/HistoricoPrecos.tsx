@@ -140,7 +140,7 @@ const HistoricoPrecos = () => {
 
       {dados?.item && (
         <>
-          <h2 className="text-xl font-semibold mb-2">
+          <h2 className="font-cozinha text-3xl font-bold mb-2">
             {dados.item}
             {dados.unidade_estoque ? ` — preço por ${dados.unidade_estoque}` : ''}
           </h2>
@@ -156,9 +156,9 @@ const HistoricoPrecos = () => {
               ).map(([r, v]) => (
                 <Card key={r}>
                   <CardHeader className="pb-1">
-                    <CardTitle className="text-xs text-muted-foreground">{r}</CardTitle>
+                    <CardTitle className="text-sm text-muted-foreground">{r}</CardTitle>
                   </CardHeader>
-                  <CardContent className="text-lg font-semibold">{moeda(v)}</CardContent>
+                  <CardContent className="font-cozinha text-3xl font-bold">{moeda(v)}</CardContent>
                 </Card>
               ))}
             </div>
@@ -179,8 +179,32 @@ const HistoricoPrecos = () => {
             </ul>
           )}
           {dados.registros.length > 0 && (
-            <div className="overflow-x-auto mb-6">
-              <Table className="w-full text-sm text-left">
+            <div className="mb-6">
+              <div className="space-y-3 md:hidden">
+                {fatiar(dados.registros, pagina).map((r) => (
+                  <div key={r.chave} className="rounded-2xl border bg-card p-4 shadow-subtle">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-cozinha text-2xl font-bold leading-tight">
+                        {r.fornecedor ?? '—'}
+                      </p>
+                      <Selo estado={r.estado} rotulo={ROTULO_ESTADO[r.estado]} />
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      {r.data ? formatarData(r.data) : '—'} · pedido {r.pedido_id}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-2">
+                      <span className="text-sm">
+                        {r.quantidade ?? '—'} {r.unidade ?? ''}
+                      </span>
+                      <span className="font-cozinha text-2xl font-bold">
+                        {moeda(r.preco)}
+                        {r.preco !== null && r.unidade ? ` / ${r.unidade}` : ''}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Table className="hidden w-full text-sm text-left md:table">
                 <TableHeader>
                   <TableRow className="border-b text-xs text-muted-foreground">
                     <TableHead className="py-2 pr-3">Data</TableHead>
