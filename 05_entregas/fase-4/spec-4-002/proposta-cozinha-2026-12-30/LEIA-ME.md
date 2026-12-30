@@ -104,3 +104,7 @@ Demonstração antes e depois, com dados fictícios, em `catalogo-requisicoes-re
 ## Aplicado: Catálogo, Requisições e Recebimentos (30/12/2026, Skip v0.0.292, ref 6ee326a)
 
 O dono aprovou ("Aprovo") e foi publicado. **Catálogo:** busca no topo, produtos em cartões no celular (tabela só em tela larga), leituras do Omie recolhidas em "Atualizar dados do Omie". **Requisições e Recebimentos:** títulos e quantidades maiores, diferença em selo (vermelho/verde); campos e regras sem mudança. Conferido no ar o Catálogo no celular (1066 produtos, cartões). Requisições e Recebimentos não conferidos no ar (a conta aberta pode não ter acesso). Testes 239/255, mesmas 16 falhas.
+
+## Proposta: Sugestões (30/12/2026, ainda não aplicada)
+
+`sugestoes.html` e `sugestoes-antes-e-depois-360.png`, dados fictícios. A tela já usa cartões; a proposta põe a quantidade sugerida em destaque, deixa "Ver a conta" como link e recolhe as leituras e os números dos 90 dias. Nenhuma regra, cálculo ou rota muda. Esperando o ok do dono.
