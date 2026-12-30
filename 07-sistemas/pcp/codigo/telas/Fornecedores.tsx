@@ -198,15 +198,17 @@ const Fornecedores = () => {
         {dados?.itens.map((f) => (
           <Card key={f.fornecedor}>
             <CardHeader>
-              <CardTitle className="text-base">
-                Fornecedor <span className="font-mono">{f.fornecedor}</span>{' '}
+              <CardTitle className="text-2xl">
+                Fornecedor <span>{f.fornecedor}</span>{' '}
                 <span className="text-xs text-muted-foreground">versão {f.versao}</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm space-y-2">
               <p>
                 Prazo de entrega:{' '}
-                {f.prazo_entrega_dias === null ? 'não informado' : f.prazo_entrega_dias + ' dias'}
+                <strong className="font-cozinha text-3xl font-bold">
+                  {f.prazo_entrega_dias === null ? 'não informado' : f.prazo_entrega_dias + ' dias'}
+                </strong>
               </p>
               {f.contatos.length === 0 && <p className="text-muted-foreground">Sem contatos.</p>}
               <ul className="space-y-1">

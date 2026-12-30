@@ -116,3 +116,7 @@ Aprovado pelo dono e publicado: "Números dos 90 dias" e a leitura de vendas rec
 ## Proposta: Preparação de pedidos e Fornecedores (30/12/2026, ainda não aplicada)
 
 `pedidos-fornecedores.html` e `pedidos-fornecedores-antes-e-depois-360.png`, dados fictícios, sem contato real. Pedidos: totais em três quadros (pedidos, aptos, bloqueados), cartão com número do pedido e um único selo de estado, revisão em faixa, subtotal grande. Fornecedores: botão "Novo complemento", prazo em destaque, contato em linha. Regras, campos e rotas sem mudança. Esperando o ok do dono.
+
+## Aplicado: Preparação de pedidos e Fornecedores (30/12/2026, Skip v0.0.294, ref b07694e)
+
+Aprovado pelo dono e publicado. Pedidos: três quadros de totais (pedidos, aptos, bloqueados), número do pedido e item em fonte condensada, revisão em faixa, subtotal em destaque; o texto completo dos totais e os avisos seguem como antes. Fornecedores: título e prazo de entrega em destaque. Regras, campos e rotas sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar com conta aberta (sem acesso a essas áreas).

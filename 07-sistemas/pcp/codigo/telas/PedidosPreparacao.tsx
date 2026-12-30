@@ -82,8 +82,8 @@ const Linha = ({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base flex flex-wrap items-center gap-2">
-          <span className="font-mono">Pedido {p.pedido_id}</span>
+        <CardTitle className="text-2xl flex flex-wrap items-center gap-2">
+          <span>Pedido {p.pedido_id}</span>
           <Badge variant="outline">{ORIGEM[p.origem] ?? p.origem}</Badge>
           {p.manual && <Badge variant="outline">manual</Badge>}
           {p.situacao_canal === 'intencao' && <Badge variant="outline">intenção (não pago)</Badge>}
@@ -100,13 +100,13 @@ const Linha = ({
           {p.manual && p.motivo_manual ? ` · motivo do pedido manual: ${p.motivo_manual}` : ''}
         </div>
         {p.motivos_fila.map((m) => (
-          <div key={m} className="text-xs text-warning">
+          <div key={m} className="rounded-xl bg-warning/10 px-3 py-2 text-sm text-warning">
             {textoSeguro(m, 'Este pedido precisa de revisão.')}
           </div>
         ))}
         {p.itens.map((i) => (
           <div key={i.item} className="flex flex-wrap gap-2">
-            <span className="font-mono">{i.item}</span>
+            <span className="font-cozinha text-xl font-semibold">{i.item}</span>
             <span>
               {i.quantidade} × pedido {moeda(i.preco_pedido)} / tabela {moeda(i.preco_tabela)}
             </span>
@@ -118,8 +118,9 @@ const Linha = ({
           </div>
         ))}
         <div>
-          Subtotal recalculado: <strong>{moeda(p.subtotal_recalculado)}</strong> · subtotal do
-          pedido: <strong>{moeda(p.subtotal_pedido)}</strong>
+          Subtotal recalculado:{' '}
+          <strong className="font-cozinha text-xl">{moeda(p.subtotal_recalculado)}</strong> ·
+          subtotal do pedido: <strong>{moeda(p.subtotal_pedido)}</strong>
           {p.diferenca !== null && p.diferenca !== 0 && (
             <span className="text-destructive"> · diferença de {moeda(p.diferenca)}</span>
           )}
@@ -351,6 +352,24 @@ const PedidosPreparacao = () => {
       )}
       {dados?.disponivel && dados.pode && (
         <>
+          <div className="mb-3 grid grid-cols-3 gap-2 text-center">
+            <div className="rounded-2xl border bg-card p-3 shadow-subtle">
+              <div className="font-cozinha text-3xl font-bold">{dados.totais?.pedidos}</div>
+              <div className="text-xs text-muted-foreground">pedidos</div>
+            </div>
+            <div className="rounded-2xl border bg-card p-3 shadow-subtle">
+              <div className="font-cozinha text-3xl font-bold text-success">
+                {dados.totais?.aptos}
+              </div>
+              <div className="text-xs text-muted-foreground">aptos</div>
+            </div>
+            <div className="rounded-2xl border bg-card p-3 shadow-subtle">
+              <div className="font-cozinha text-3xl font-bold text-destructive">
+                {dados.totais?.bloqueados}
+              </div>
+              <div className="text-xs text-muted-foreground">bloqueados</div>
+            </div>
+          </div>
           <p className="mb-2 text-xs text-muted-foreground">
             {dados.totais?.pedidos} pedidos · {dados.totais?.aptos} aptos ·{' '}
             {dados.totais?.bloqueados} bloqueados · {dados.totais?.duplicatas_a_revisar} possíveis
