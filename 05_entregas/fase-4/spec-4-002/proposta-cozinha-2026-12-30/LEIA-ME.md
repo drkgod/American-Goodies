@@ -128,3 +128,7 @@ Aprovado pelo dono e publicado. Pedidos: três quadros de totais (pedidos, aptos
 ## Aplicado: Histórico de preços e Qualidade dos dados (30/12/2026, Skip v0.0.295, ref 4a198ff)
 
 Aprovado pelo dono e publicado. Histórico: quadros grandes (último, média, menor, maior), cada pedido em cartão no celular (tabela só em tela larga). Qualidade: quadros de prontos e com bloqueio (contagem dos produtos já mostrados), título do produto maior, "O que falta cadastrar no Omie" recolhido. Regras, campos e rotas sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar com conta aberta.
+
+## Proposta: Parâmetros de produção e Usuários (30/12/2026, ainda não aplicada)
+
+`parametros-usuarios.html` e `parametros-usuarios-antes-e-depois-360.png`, dados fictícios, sem e-mail real. Parâmetros: campos em coluna, um por linha, com nome acima e botão largo (hoje os três ficam espremidos lado a lado no celular, e o selo de "sem acesso" sobrepõe os rótulos). Usuários: botão "+ Cadastrar uma pessoa" e um cartão por pessoa (nome, estado, áreas, ações, senha), em vez da tabela larga. Nenhuma regra, permissão ou rota muda; nada concede acesso. Esperando o ok do dono.
