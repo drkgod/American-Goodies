@@ -17,7 +17,8 @@ import {
 import Escolha from '@/components/Escolha'
 import Aviso from '@/components/Aviso'
 
-const campo = 'border rounded px-2 py-1 text-sm bg-background'
+const campo =
+  'border rounded-xl px-3 py-2 text-base md:text-sm bg-background max-md:h-12 max-md:w-full'
 const proporcao = (p: number | null, na: boolean) =>
   na ? 'não aplicável' : p === null ? 'pendente' : `${p.toLocaleString('pt-BR')}%`
 
@@ -141,7 +142,7 @@ const LoopPerguntas = () => {
       {d?.somente_minhas && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Minhas perguntas recentes</CardTitle>
+            <CardTitle className="text-2xl">Minhas perguntas recentes</CardTitle>
           </CardHeader>
           <CardContent className="text-sm space-y-2">
             {d.minhas.length === 0 && <div>Você ainda não fez perguntas ao assistente.</div>}
@@ -199,7 +200,7 @@ const LoopPerguntas = () => {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Perguntas prioritárias</CardTitle>
+              <CardTitle className="text-2xl">Perguntas prioritárias</CardTitle>
             </CardHeader>
             <CardContent className="text-sm space-y-2">
               {d.prioritarias.length === 0 && <div>Nenhuma pergunta prioritária cadastrada.</div>}
@@ -251,7 +252,7 @@ const LoopPerguntas = () => {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Perguntas do ciclo</CardTitle>
+              <CardTitle className="text-2xl">Perguntas do ciclo</CardTitle>
             </CardHeader>
             <CardContent className="text-sm space-y-3">
               {d.perguntas.length === 0 && <div>Nenhuma pergunta ao assistente neste ciclo.</div>}

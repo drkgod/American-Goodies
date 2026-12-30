@@ -156,3 +156,7 @@ Aprovado pelo dono e publicado. No celular: campos grandes (um por linha, 48 px 
 ## Proposta: Assistente, Parâmetros de alerta e ciclos de revisão (30/12/2026, ainda não aplicada)
 
 `assistente-parametros-alerta-ciclos.html` e `assistente-parametros-alerta-ciclos-antes-e-depois-360.png`, dados fictícios. Mesma linha das telas anteriores: campos grandes em coluna, botão principal largo e secundário abaixo, títulos condensados. Assistente: pergunta e botão grandes, resposta com o número em destaque e a fonte em linha menor. Parâmetros de alerta: gravidade por tipo com selos. Alertas críticos tratados (e Perguntas respondidas com fonte, mesmo padrão): formulário em coluna. Nenhuma regra, campo, rota ou permissão muda. Esperando o ok do dono.
+
+## Aplicado: Assistente, Parâmetros de alerta e ciclos de revisão (30/12/2026, Skip v0.0.299, ref 0055d2e)
+
+Aprovado pelo dono e publicado. No celular: campos grandes (48 px), botão principal largo no Assistente, títulos dos cartões maiores em Parâmetros de alerta, Alertas críticos tratados e Perguntas respondidas com fonte. Não feitos: selos coloridos de gravidade e o balão de pergunta/resposta da demonstração (mexem na estrutura dos blocos com dados reais). Regras, campos, rotas e permissões sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar. Com isto, todas as telas do menu passaram pelo visual novo.

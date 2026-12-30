@@ -26,7 +26,8 @@ const TIPOS_GRAV = [
   ['divergencia', 'Divergência'],
 ] as const
 
-const campo = 'border rounded px-2 py-1 text-sm bg-background'
+const campo =
+  'border rounded-xl px-3 py-2 text-base md:text-sm bg-background max-md:h-12 max-md:w-full'
 
 const ParametrosAlerta = () => {
   const [dados, setDados] = useState<RespostaParametrosAlerta | null>(null)
@@ -138,7 +139,7 @@ const ParametrosAlerta = () => {
           </p>
           <Card className="mb-4">
             <CardHeader>
-              <CardTitle className="text-base">Gravidade por tipo (na versão aprovada)</CardTitle>
+              <CardTitle className="text-2xl">Gravidade por tipo (na versão aprovada)</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-4 text-sm">
               {TIPOS_GRAV.map(([t, r]) => (
@@ -218,7 +219,7 @@ const ParametrosAlerta = () => {
               >
                 Acrescentar
               </Button>
-              <Button size="sm" onClick={aprovar}>
+              <Button size="sm" className="max-md:h-12" onClick={aprovar}>
                 Aprovar nova versão
               </Button>
             </div>
@@ -230,7 +231,7 @@ const ParametrosAlerta = () => {
           )}
           <Card className="mb-4">
             <CardHeader>
-              <CardTitle className="text-base">Famílias</CardTitle>
+              <CardTitle className="text-2xl">Famílias</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               {Object.entries(dados.familias).map(([f, p]) => (

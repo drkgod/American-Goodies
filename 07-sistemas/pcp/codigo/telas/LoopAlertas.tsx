@@ -14,7 +14,8 @@ import {
 } from '@/services/pcp-loop'
 import Aviso from '@/components/Aviso'
 
-const campo = 'border rounded px-2 py-1 text-sm bg-background'
+const campo =
+  'border rounded-xl px-3 py-2 text-base md:text-sm bg-background max-md:h-12 max-md:w-full'
 const proporcao = (p: number | null, na: boolean) =>
   na ? 'não aplicável' : p === null ? 'pendente' : `${p.toLocaleString('pt-BR')}%`
 
@@ -140,7 +141,7 @@ const LoopAlertas = () => {
           {d.pode_configurar && (
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Condições definidas pelo cliente</CardTitle>
+                <CardTitle className="text-2xl">Condições definidas pelo cliente</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-wrap items-end gap-3 text-sm">
                 <label className="block">
@@ -199,7 +200,7 @@ const LoopAlertas = () => {
           )}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Ciclos com veredito</CardTitle>
+              <CardTitle className="text-2xl">Ciclos com veredito</CardTitle>
             </CardHeader>
             <CardContent className="text-sm space-y-2">
               {d.medicoes.length === 0 && <div>Nenhum ciclo com veredito ainda.</div>}

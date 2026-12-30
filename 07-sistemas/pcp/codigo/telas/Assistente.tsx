@@ -63,14 +63,18 @@ const Assistente = () => {
       <div className="mb-4 flex flex-wrap gap-2">
         <input
           aria-label="Pergunta"
-          className="flex-1 min-w-64 border rounded px-3 py-2 text-sm bg-background"
+          className="flex-1 min-w-64 border rounded-xl px-3 py-2 text-base md:text-sm bg-background max-md:h-12"
           placeholder="Ex.: quantos alertas críticos estão abertos?"
           maxLength={1000}
           value={pergunta}
           onChange={(e) => setPergunta(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && !enviando && enviar()}
         />
-        <Button onClick={enviar} disabled={enviando || pergunta.trim().length < 3}>
+        <Button
+          className="max-md:h-12 max-md:w-full"
+          onClick={enviar}
+          disabled={enviando || pergunta.trim().length < 3}
+        >
           {enviando ? 'Consultando…' : 'Perguntar'}
         </Button>
       </div>
