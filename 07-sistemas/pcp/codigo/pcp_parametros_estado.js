@@ -11,7 +11,7 @@ routerAdd(
     if (!auth) return e.unauthorizedError('Sessão ausente ou expirada.')
     let atual = null
     try {
-      const lista = $app.findRecordsByFilter('pcp_parametros', '', 'versao DESC', 1, 0)
+      const lista = $app.findRecordsByFilter('pcp_parametros', '', '-versao', 1, 0)
       if (lista.length > 0) {
         const r = lista[0]
         let parametros = null

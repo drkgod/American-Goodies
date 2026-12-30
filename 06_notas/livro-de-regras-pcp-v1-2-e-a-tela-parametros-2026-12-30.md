@@ -30,3 +30,6 @@ Premissas a validar pela fábrica; não bloqueiam publicar a primeira programaç
 
 ## Decisão do dono (30/12/2026)
 Capacidade padrão/dia na tela Parâmetros: 49 (o livro traz teto de 50 e 40 programado). Lote 1, horizonte 5. Rascunho para digitar; a aprovação é do PCP/dono.
+
+## Aprovação dos parâmetros: erro e correção (30/12/2026)
+O dono aprovou os parâmetros às 20:21 (servidor respondeu 200, versão 1 gravada). A leitura da versão mais recente usava a ordem 'versao DESC', que o servidor não aceita (o certo é '-versao'); por isso a tela continuou "sem aprovação" e uma nova aprovação tentava gravar a versão 1 de novo e falhava com "versao: Value must be unique". Corrigido nos dois hooks (pcp_parametros_aprovar e pcp_parametros_estado), Skip v0.0.303. Falta publicar para a produção.

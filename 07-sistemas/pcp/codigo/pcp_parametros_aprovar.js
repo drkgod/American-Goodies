@@ -83,7 +83,7 @@ routerAdd(
     $app.runInTransaction((tx) => {
       let atual = null
       try {
-        const lista = tx.findRecordsByFilter('pcp_parametros', '', 'versao DESC', 1, 0)
+        const lista = tx.findRecordsByFilter('pcp_parametros', '', '-versao', 1, 0)
         if (lista.length > 0) atual = lista[0]
       } catch (_) {}
       if (atual && atual.getString('hash_parametros') === hash) {
