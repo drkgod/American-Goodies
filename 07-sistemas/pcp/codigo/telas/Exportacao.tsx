@@ -110,11 +110,11 @@ const Exportacao = () => {
           ser lida de novo.
         </p>
       </ComoFunciona>
-      <div className="mb-4 flex flex-wrap gap-2">
-        <Button variant="outline" onClick={ver}>
+      <div className="mb-4 flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap">
+        <Button variant="outline" className="max-sm:h-12" onClick={ver}>
           Ver o resumo
         </Button>
-        <Button onClick={baixar} disabled={!!progresso}>
+        <Button className="max-sm:h-12" onClick={baixar} disabled={!!progresso}>
           Baixar o pacote
         </Button>
         {ultima && (
@@ -136,7 +136,7 @@ const Exportacao = () => {
       {resumo && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">
+            <CardTitle className="text-2xl">
               Resumo de contagens — {resumo.completo ? 'completo' : 'incompleto'}
             </CardTitle>
           </CardHeader>

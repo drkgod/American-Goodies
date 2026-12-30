@@ -148,3 +148,7 @@ Aprovado pelo dono e publicado. Início: título maior, faixa de alertas com nú
 ## Proposta: Relatórios, Histórico de vendas, Exportação e Pedidos manuais (30/12/2026, ainda não aplicada)
 
 `relatorios-vendas-exportacao-manuais.html` e `relatorios-vendas-exportacao-manuais-antes-e-depois-360.png`, dados fictícios. Mudança comum: campos grandes (um por linha, nome em cima), botão largo, números em destaque nos blocos. Relatórios e Histórico: bloco com o número grande; Exportação: "Baixar o pacote" como botão principal e o aviso de cuidado com os dados em faixa; Pedidos manuais: formulário em coluna. Nenhuma regra, campo, rota ou permissão muda. Esperando o ok do dono.
+
+## Aplicado: Relatórios, Histórico de vendas, Exportação e Pedidos manuais (30/12/2026, Skip v0.0.298, ref 7792c83)
+
+Aprovado pelo dono e publicado. No celular: campos grandes (um por linha, 48 px de altura), botões largos, título dos blocos maior; Exportação com "Baixar o pacote" no topo; Histórico de vendas com a quantidade em fonte condensada grande. Em tela larga nada muda. O quadro com números ao lado de cada bloco do relatório e a faixa do aviso de cuidado da Exportação (da demonstração) não foram feitos: dependem de remodelar blocos que mostram dados reais ainda não vistos. Regras, campos, rotas e permissões sem mudança. Testes 239/255, mesmas 16 falhas. Não conferido no ar.

@@ -21,7 +21,8 @@ const BLOCOS = [
   ['pedidos', 'Pedidos'],
 ] as const
 
-const campo = 'border rounded px-2 py-1 text-sm bg-background'
+const campo =
+  'border rounded-xl px-3 py-2 text-base md:text-sm bg-background max-md:h-12 max-md:w-full'
 const baixar = (nome: string, csv: string) => {
   const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }))
   const a = document.createElement('a')
@@ -224,7 +225,7 @@ const Relatorios = () => {
           diferença de consumo nunca é chamada de perda sem declaração.
         </p>
       </ComoFunciona>
-      <div className="mb-4 flex flex-wrap items-end gap-3 text-sm">
+      <div className="mb-4 flex flex-col gap-3 text-sm md:flex-row md:flex-wrap md:items-end">
         <label className="block">
           De
           <input
@@ -251,7 +252,7 @@ const Relatorios = () => {
             onChange={(e) => setProduto(e.target.value)}
           />
         </label>
-        <Button size="sm" onClick={gerar} disabled={carregando}>
+        <Button size="sm" className="max-md:h-12 max-md:w-full" onClick={gerar} disabled={carregando}>
           {carregando ? 'Gerando…' : 'Gerar relatórios'}
         </Button>
       </div>
@@ -262,7 +263,7 @@ const Relatorios = () => {
           return (
             <Card key={b}>
               <CardHeader>
-                <CardTitle className="text-base">{titulo}</CardTitle>
+                <CardTitle className="text-2xl">{titulo}</CardTitle>
               </CardHeader>
               <CardContent>
                 {r === 'erro' && (

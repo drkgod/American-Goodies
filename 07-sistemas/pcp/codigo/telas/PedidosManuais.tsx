@@ -48,7 +48,7 @@ const PedidosManuais = () => {
       })
   }
 
-  const campo = 'border rounded px-2 py-1 text-sm bg-background w-full'
+  const campo = 'border rounded-xl px-3 py-2 text-base md:text-sm bg-background w-full max-md:h-12'
   return (
     <div className="container mx-auto py-8 px-4 max-w-xl">
       <h1 className="text-4xl font-bold mb-1">Pedidos manuais</h1>
@@ -63,7 +63,7 @@ const PedidosManuais = () => {
       </ComoFunciona>
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Novo pedido manual</CardTitle>
+          <CardTitle className="text-2xl">Novo pedido manual</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
           <label className="block">
@@ -104,7 +104,11 @@ const PedidosManuais = () => {
             Por que é manual (e-mail, WhatsApp…)
             <input className={campo} value={motivo} onChange={(e) => setMotivo(e.target.value)} />
           </label>
-          <Button onClick={enviar} disabled={!cliente || !item || !qtd || !motivo}>
+          <Button
+            className="max-md:h-12 max-md:w-full"
+            onClick={enviar}
+            disabled={!cliente || !item || !qtd || !motivo}
+          >
             Registrar pedido manual
           </Button>
           {msg && (

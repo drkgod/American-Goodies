@@ -15,7 +15,8 @@ import {
 import Aviso from '@/components/Aviso'
 import LeituraHistorico from '@/components/LeituraHistorico'
 
-const campo = 'border rounded px-2 py-1 text-sm bg-background'
+const campo =
+  'border rounded-xl px-3 py-2 text-base md:text-sm bg-background max-md:h-12 max-md:w-full'
 const num = (n: number | null, sufixo = '') =>
   n === null ? 'não lido' : `${n.toLocaleString('pt-BR')}${sufixo}`
 
@@ -60,7 +61,7 @@ const HistoricoVendas = () => {
         </p>
       </ComoFunciona>
       <LeituraHistorico />
-      <div className="mb-4 flex flex-wrap items-end gap-3 text-sm">
+      <div className="mb-4 flex flex-col gap-3 text-sm md:flex-row md:flex-wrap md:items-end">
         <label className="block">
           Produto (código)
           <input
@@ -87,7 +88,12 @@ const HistoricoVendas = () => {
             onChange={(e) => setDataNec(e.target.value)}
           />
         </label>
-        <Button size="sm" disabled={!produto.trim()} onClick={consultar}>
+        <Button
+          size="sm"
+          className="max-md:h-12 max-md:w-full"
+          disabled={!produto.trim()}
+          onClick={consultar}
+        >
           Comparar
         </Button>
       </div>
@@ -111,7 +117,8 @@ const HistoricoVendas = () => {
             </CardHeader>
             <CardContent className="text-sm space-y-2">
               <div>
-                {d.periodo_atual}: <strong>{num(d.atual.quantidade)}</strong>
+                {d.periodo_atual}:{' '}
+                <strong className="font-cozinha text-3xl">{num(d.atual.quantidade)}</strong>
                 {d.variacao_sobre_anos_anteriores_pct !== null && (
                   <span>
                     {' '}
