@@ -42,6 +42,7 @@ import Aviso from '@/components/Aviso'
 import Paginacao, { fatiar } from '@/components/Paginacao'
 import RodapeFixo from '@/components/RodapeFixo'
 import PainelFiltros from '@/components/PainelFiltros'
+import CozinhaOrdem from '@/components/CozinhaOrdem'
 
 // Apontamentos: a cozinha e o encaixotamento gravam no servidor (SPEC-4-001). O identificador do evento
 // nasce aqui e é reaproveitado no reenvio da mesma tentativa, para o servidor reconhecer a repetição.
@@ -155,6 +156,59 @@ const Apontamentos = () => {
     }
   }
 
+  // Cozinha (celular): "Produzi" grava um realizado e "Perdi" uma perda declarada do próprio produto da
+  // ordem, em UN, pelos mesmos registros e regras do formulário completo (em "Mais opções").
+  const [rapido, setRapido] = useState<'realizado' | 'perda' | null>(null)
+  const [maisAberto, setMaisAberto] = useState(false)
+  const [qtdRapida, setQtdRapida] = useState('')
+  const [motivoRapido, setMotivoRapido] = useState('')
+  const [erroRapido, setErroRapido] = useState('')
+  const produto = ordemAtual?.produto ?? ''
+  const produzido = Object.values(resumo.realizado).reduce((a, b) => a + b, 0)
+  const perdido = resumo.itens
+    .filter((c) => c.item === produto && c.unidade === 'UN')
+    .reduce((a, c) => a + c.perda_declarada, 0)
+
+  const abrirRapido = (t: 'realizado' | 'perda') => {
+    setRapido(t)
+    setQtdRapida('')
+    setMotivoRapido('')
+    setErroRapido('')
+  }
+
+  const registrarRapido = async () => {
+    if (!rapido || !opAtual || !pontoAtual || !produto) {
+      setErroRapido('Escolha a ordem e o ponto.')
+      return
+    }
+    const texto = qtdRapida.trim().replace(',', '.')
+    const q = texto === '' ? NaN : Number(texto)
+    if (!Number.isFinite(q)) {
+      setErroRapido('Informe a quantidade.')
+      return
+    }
+    const f = { tipo: rapido, item: produto, quantidade: q, unidade: 'UN', motivo: motivoRapido }
+    const v = validarFormulario(f)
+    if (!v.ok) {
+      setErroRapido(textoSeguro(v.motivo, 'Confira os campos destacados.'))
+      return
+    }
+    const assinatura = assinaturaDoFormulario(opAtual, pontoAtual, f)
+    if (!tentativa.current || tentativa.current.assinatura !== assinatura)
+      tentativa.current = { id: novoEventoId(), assinatura }
+    setRapido(null)
+    await enviar({
+      evento_id: tentativa.current.id,
+      op_id: opAtual,
+      ponto: pontoAtual,
+      tipo: rapido,
+      item: produto,
+      quantidade: q,
+      unidade: 'UN',
+      motivo: motivoRapido.trim() || undefined,
+    })
+  }
+
   const [paginaEv, setPaginaEv] = useState(1)
   const [retif, setRetif] = useState<EventoLido | null>(null)
   const [novaQtd, setNovaQtd] = useState('')
@@ -195,7 +249,7 @@ const Apontamentos = () => {
   }
 
   return (
-    <div className="container mx-auto py-8 px-4">
+    <div className="container mx-auto py-8 px-4 max-md:pb-32">
       <h1 className="text-3xl font-bold mb-2">Apontamentos na origem</h1>
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Registre retirada, adicional, devolução, perda declarada e realizado de cada ordem.
@@ -223,134 +277,194 @@ const Apontamentos = () => {
       )}
 
       {ordens.length > 0 && (
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Registrar evento</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              <PainelFiltros>
-                <div className="grid grid-cols-2 gap-2">
-                  <label className="space-y-1">
-                    <span className="text-muted-foreground">Ordem</span>
-                    <Escolha
-                      value={opAtual}
-                      onChange={setOpId}
-                      opcoes={ordens.map((o) => ({
-                        valor: o.op_id,
-                        rotulo: `${o.op_id} · ${o.produto} · ${o.data}`,
-                      }))}
-                    />
-                  </label>
-                  <label className="space-y-1">
-                    <span className="text-muted-foreground">Ponto</span>
-                    <Escolha
-                      value={pontoAtual}
-                      onChange={setPonto}
-                      opcoes={pontos.map((p) => ({ valor: p, rotulo: p }))}
-                    />
-                  </label>
+        <div className="mx-auto mb-4 max-w-xl space-y-3">
+          {ordens.length > 1 && (
+            <label className="block space-y-1 text-sm">
+              <span className="text-muted-foreground">Ordem</span>
+              <Escolha
+                value={opAtual}
+                onChange={setOpId}
+                opcoes={ordens.map((o) => ({
+                  valor: o.op_id,
+                  rotulo: `${o.produto} · ${o.op_id} · ${o.data}`,
+                }))}
+              />
+            </label>
+          )}
+          {ordemAtual && (
+            <CozinhaOrdem
+              opId={ordemAtual.op_id}
+              data={ordemAtual.data}
+              produto={ordemAtual.produto}
+              programado={ordemAtual.quantidade}
+              produzido={produzido}
+              perdido={perdido}
+            />
+          )}
+          {pontos.length === 0 && (
+            <p className="text-xs text-muted-foreground">Sua conta não tem ponto de apontamento.</p>
+          )}
+          <div
+            data-rodape-fixo
+            className={`grid grid-cols-[5fr_4fr] gap-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:border-t max-md:bg-background max-md:p-3 ${maisAberto ? 'max-md:hidden' : ''}`}
+          >
+            <Button
+              className="h-20 flex-col rounded-2xl font-cozinha text-3xl font-bold uppercase"
+              disabled={enviando || pontos.length === 0 || !ordemAtual}
+              onClick={() => abrirRapido('realizado')}
+            >
+              Produzi
+            </Button>
+            <Button
+              variant="outline"
+              className="h-20 flex-col rounded-2xl border-2 border-destructive bg-destructive/10 font-cozinha text-3xl font-bold uppercase text-destructive hover:bg-destructive/15 hover:text-destructive"
+              disabled={enviando || pontos.length === 0 || !ordemAtual}
+              onClick={() => abrirRapido('perda')}
+            >
+              Perdi
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {ordens.length > 0 && (
+        <details
+          className="mb-4 rounded-2xl border bg-card p-3"
+          open={maisAberto}
+          onToggle={(e) => setMaisAberto((e.currentTarget as HTMLDetailsElement).open)}
+        >
+          <summary className="cursor-pointer text-base font-semibold">
+            Mais opções: retirada, devolução, histórico e insumos
+          </summary>
+          <div className="mt-3 grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Registrar evento</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <PainelFiltros>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="space-y-1">
+                      <span className="text-muted-foreground">Ordem</span>
+                      <Escolha
+                        value={opAtual}
+                        onChange={setOpId}
+                        opcoes={ordens.map((o) => ({
+                          valor: o.op_id,
+                          rotulo: `${o.op_id} · ${o.produto} · ${o.data}`,
+                        }))}
+                      />
+                    </label>
+                    <label className="space-y-1">
+                      <span className="text-muted-foreground">Ponto</span>
+                      <Escolha
+                        value={pontoAtual}
+                        onChange={setPonto}
+                        opcoes={pontos.map((p) => ({ valor: p, rotulo: p }))}
+                      />
+                    </label>
+                  </div>
+                </PainelFiltros>
+                <div className="flex flex-wrap gap-1">
+                  {TIPOS.map((t) => (
+                    <Button
+                      key={t.tipo}
+                      size="sm"
+                      variant={tipo === t.tipo ? 'default' : 'outline'}
+                      onClick={() => setTipo(t.tipo)}
+                    >
+                      {t.rotulo}
+                    </Button>
+                  ))}
                 </div>
-              </PainelFiltros>
-              <div className="flex flex-wrap gap-1">
-                {TIPOS.map((t) => (
-                  <Button
-                    key={t.tipo}
-                    size="sm"
-                    variant={tipo === t.tipo ? 'default' : 'outline'}
-                    onClick={() => setTipo(t.tipo)}
-                  >
-                    {t.rotulo}
-                  </Button>
-                ))}
-              </div>
-              {tipo !== 'realizado' && (
-                <div className="grid grid-cols-2 gap-2">
-                  <label className="space-y-1">
-                    <span className="text-muted-foreground">Item</span>
-                    <Input value={item} onChange={(e) => setItem(e.target.value)} />
-                  </label>
-                  <label className="space-y-1">
-                    <span className="text-muted-foreground">Unidade</span>
-                    <Input value={unidade} onChange={(e) => setUnidade(e.target.value)} />
-                  </label>
-                </div>
-              )}
-              <label className="block space-y-1">
-                <span className="text-muted-foreground">
-                  Quantidade ({tipo === 'realizado' ? 'UN' : unidade})
-                </span>
-                <Input
-                  type="number"
-                  inputMode="decimal"
-                  step="0.1"
-                  value={quantidade}
-                  onChange={(e) => setQuantidade(e.target.value)}
-                />
-              </label>
-              {(tipo === 'realizado' || Number(quantidade) === 0) && (
+                {tipo !== 'realizado' && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="space-y-1">
+                      <span className="text-muted-foreground">Item</span>
+                      <Input value={item} onChange={(e) => setItem(e.target.value)} />
+                    </label>
+                    <label className="space-y-1">
+                      <span className="text-muted-foreground">Unidade</span>
+                      <Input value={unidade} onChange={(e) => setUnidade(e.target.value)} />
+                    </label>
+                  </div>
+                )}
                 <label className="block space-y-1">
                   <span className="text-muted-foreground">
-                    Motivo (obrigatório para realizado 0)
+                    Quantidade ({tipo === 'realizado' ? 'UN' : unidade})
                   </span>
                   <Input
-                    value={motivo}
-                    onChange={(e) => setMotivo(e.target.value)}
-                    placeholder="Ex.: linha parada por manutenção"
+                    type="number"
+                    inputMode="decimal"
+                    step="0.1"
+                    value={quantidade}
+                    onChange={(e) => setQuantidade(e.target.value)}
                   />
                 </label>
-              )}
-              <RodapeFixo>
-                <Button size="sm" onClick={registrar} disabled={enviando || pontos.length === 0}>
-                  Registrar
-                </Button>
-              </RodapeFixo>
-              {pontos.length === 0 && (
-                <p className="text-xs text-muted-foreground">
-                  Sua conta não tem ponto de apontamento.
-                </p>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Resumo da ordem {opAtual}</CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm space-y-2">
-              {Object.keys(resumo.realizado).length > 0 && (
-                <p>
-                  Realizado:{' '}
-                  {Object.entries(resumo.realizado).map(([p, q]) => (
-                    <Badge key={p} variant="outline" className="mr-1">
-                      {p} {q}
-                    </Badge>
-                  ))}
-                </p>
-              )}
-              {resumo.itens.length === 0 && Object.keys(resumo.realizado).length === 0 && (
-                <p className="text-muted-foreground">Nenhum evento registrado nessa ordem.</p>
-              )}
-              {resumo.itens.map((c) => (
-                <div key={`${c.item}|${c.unidade}`} className="rounded-md border px-3 py-2">
-                  <strong>
-                    {c.item} <span className="font-mono text-xs">({c.unidade})</span>
-                  </strong>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Líquido {c.liquido.toFixed(2)} = retiradas {c.retiradas.toFixed(2)} + adicionais{' '}
-                    {c.adicionais.toFixed(2)} − devoluções {c.devolucoes.toFixed(2)}
+                {(tipo === 'realizado' || Number(quantidade) === 0) && (
+                  <label className="block space-y-1">
+                    <span className="text-muted-foreground">
+                      Motivo (obrigatório para realizado 0)
+                    </span>
+                    <Input
+                      value={motivo}
+                      onChange={(e) => setMotivo(e.target.value)}
+                      placeholder="Ex.: linha parada por manutenção"
+                    />
+                  </label>
+                )}
+                <RodapeFixo>
+                  <Button size="sm" onClick={registrar} disabled={enviando || pontos.length === 0}>
+                    Registrar
+                  </Button>
+                </RodapeFixo>
+                {pontos.length === 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    Sua conta não tem ponto de apontamento.
                   </p>
-                  {c.perda_declarada > 0 && (
-                    <p className="text-xs text-warning">
-                      Perda declarada (separada, não somada ao líquido):{' '}
-                      {c.perda_declarada.toFixed(2)}
+                )}
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Resumo da ordem {opAtual}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm space-y-2">
+                {Object.keys(resumo.realizado).length > 0 && (
+                  <p>
+                    Realizado:{' '}
+                    {Object.entries(resumo.realizado).map(([p, q]) => (
+                      <Badge key={p} variant="outline" className="mr-1">
+                        {p} {q}
+                      </Badge>
+                    ))}
+                  </p>
+                )}
+                {resumo.itens.length === 0 && Object.keys(resumo.realizado).length === 0 && (
+                  <p className="text-muted-foreground">Nenhum evento registrado nessa ordem.</p>
+                )}
+                {resumo.itens.map((c) => (
+                  <div key={`${c.item}|${c.unidade}`} className="rounded-md border px-3 py-2">
+                    <strong>
+                      {c.item} <span className="font-mono text-xs">({c.unidade})</span>
+                    </strong>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Líquido {c.liquido.toFixed(2)} = retiradas {c.retiradas.toFixed(2)} +
+                      adicionais {c.adicionais.toFixed(2)} − devoluções {c.devolucoes.toFixed(2)}
                     </p>
-                  )}
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        </div>
+                    {c.perda_declarada > 0 && (
+                      <p className="text-xs text-warning">
+                        Perda declarada (separada, não somada ao líquido):{' '}
+                        {c.perda_declarada.toFixed(2)}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+        </details>
       )}
 
       {resultado && (
@@ -460,6 +574,47 @@ const Apontamentos = () => {
           </CardContent>
         </Card>
       )}
+      <Dialog open={rapido !== null} onOpenChange={(a) => !a && setRapido(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {rapido === 'perda' ? 'Quanto você perdeu?' : 'Quanto você produziu?'}
+            </DialogTitle>
+            <DialogDescription>{produto}, em unidades.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 text-sm">
+            <Input
+              className="h-14 text-2xl"
+              inputMode="decimal"
+              autoFocus
+              aria-label="Quantidade em unidades"
+              value={qtdRapida}
+              onChange={(e) => setQtdRapida(e.target.value)}
+            />
+            {rapido === 'realizado' &&
+              Number(qtdRapida.replace(',', '.')) === 0 &&
+              qtdRapida.trim() !== '' && (
+                <label className="block space-y-1">
+                  <span className="text-muted-foreground">Motivo (obrigatório para zero)</span>
+                  <Input value={motivoRapido} onChange={(e) => setMotivoRapido(e.target.value)} />
+                </label>
+              )}
+            {erroRapido && (
+              <p className="text-sm text-destructive" role="alert">
+                {erroRapido}
+              </p>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" className="h-12" onClick={() => setRapido(null)}>
+              Cancelar
+            </Button>
+            <Button className="h-12" onClick={registrarRapido} disabled={enviando}>
+              {rapido === 'perda' ? 'Registrar perda' : 'Registrar produção'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <Dialog open={retif !== null} onOpenChange={(a) => !a && setRetif(null)}>
         <DialogContent>
           <DialogHeader>

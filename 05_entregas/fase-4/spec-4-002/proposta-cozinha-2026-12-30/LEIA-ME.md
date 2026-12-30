@@ -10,3 +10,14 @@ Tela de demonstração (HTML solto, dados fictícios marcados). **Não está no 
 ## Versão 2 (30/12/2026)
 
 A pedido do dono: cores mais harmoniosas (tons quentes de chocolate, creme e caramelo), layout mais cuidado (cartão do produto com anel de progresso, três números do dia, próxima ordem, botões grandes) e logo em tom claro sobre o menu escuro (aplicado por filtro de cor na página; no sistema real vale um SVG claro do logo).
+
+## Aplicado no sistema (30/12/2026, Skip v0.0.282, ref 3fe4b68, publicado)
+
+O dono aprovou o desenho (com o ajuste: a caixa branca não cobre mais o menu marrom e os blocos ficaram com o mesmo espaço).
+
+- `Apontamentos` agora abre com o cartão da ordem (`CozinhaOrdem`), os números programado, produzido e perdido, e dois botões grandes fixos no rodapé do celular: **Produzi** e **Perdi**.
+- **Produzi** grava um *realizado* e **Perdi** uma *perda declarada* do produto da ordem, em UN, pelo mesmo caminho e pelas mesmas validações do formulário completo (mesmo reenvio sem duplicar). Retirada, devolução, histórico e insumos ficaram em "Mais opções". Nenhuma regra, rota, permissão ou gravação no Omie mudou.
+- Fonte Barlow Condensed só nos números e títulos da cozinha (`font-cozinha`); cores pelo tema existente (sem cor fixa).
+- Provas: spec-4-004 (13), spec-4-005 (12) e spec-4-006 (5) passam. Suíte inteira: 239 de 255; as 16 falhas são as 12 já registradas mais 4 testes de ícones do aplicativo (`public/icons`), que não são desta mudança.
+- Não conferido nas telas: não há programação publicada e a sessão de teste expirou. O pacote publicado foi conferido (textos e fonte presentes).
+- Limitação conhecida: o dado ainda não separa perda de produto de perda de insumo; aqui a perda do produto é a perda declarada cujo item é o próprio produto da ordem (vai ao consultor junto com os indicadores).
