@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, semInformacao, textoSeguro } from '@/lib/pcp/textos'
 import {
   obterRelatorio,
@@ -215,6 +216,10 @@ const Relatorios = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Produção, consumo, compras e pedidos de um período, lado a lado.
       </p>
+      <UsoDaTela
+        serve="Comparar produção, consumo, compras e pedidos de um período."
+        pronto="Sim. Bloco sem registro mostra “sem dados no período”."
+      />
       <ComoFunciona>
         <p>
           Cada bloco mostra período, fonte, hora da atualização e lacunas, e só aparece para quem

@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { textoSeguro } from '@/lib/pcp/textos'
 import { avaliarLinha, validarRascunho, type LinhaProgramacao } from '@/lib/pcp/planejamento'
 import {
@@ -142,6 +143,10 @@ const Planejamento = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Programação por recurso e dia, com a capacidade e o calendário aprovados.
       </p>
+      <UsoDaTela
+        serve="Montar e publicar a programação por recurso e dia."
+        pronto="Ainda não: falta aprovar os parâmetros do PCP."
+      />
       <ComoFunciona>
         <p>
           A programação publicada fica guardada no servidor e todos veem a mesma versão. A tela

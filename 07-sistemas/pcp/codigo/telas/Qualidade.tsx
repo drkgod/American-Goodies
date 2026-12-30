@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { textoSeguro } from '@/lib/pcp/textos'
 import {
   produtosDemonstracao,
@@ -133,6 +134,10 @@ const Qualidade = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         O que cada cálculo pode usar hoje e o que está bloqueado por falta de dado oficial.
       </p>
+      <UsoDaTela
+        serve="Mostrar o que cada cálculo pode usar hoje e o que falta de dado."
+        pronto="Sim, para consultar. Os produtos de exemplo são demonstração."
+      />
       <ComoFunciona>
         <p>
           Nada é presumido: dado desconhecido aparece como “desconhecido”. Um cálculo fica bloqueado

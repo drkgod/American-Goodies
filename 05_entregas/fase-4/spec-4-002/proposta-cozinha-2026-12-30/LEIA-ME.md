@@ -170,3 +170,7 @@ Para começar a usar na segunda-feira (04/01/2027), ver `06_notas/prontidao-para
 ## Aplicado: "Para que serve / Já dá para usar?" (30/12/2026, Skip v0.0.301, ref 0779913)
 
 Componente novo `UsoDaTela` (duas linhas curtas, no topo, abaixo do subtítulo) em Catálogo, Fornecedores, Conversão de unidades, Histórico de preços, Histórico de vendas e Entregas. Textos de até 140 caracteres; o detalhe continua no "Como funciona". Só texto de apoio: nenhuma regra, rota ou permissão muda. Testes 239/255, mesmas 16 falhas. Não conferido no ar. Sugestões já tinha o texto (v0.0.300). Telas ainda sem essas linhas: Requisições, Recebimentos, Pedidos, Qualidade, Relatórios, Exportação, Planejamento, Apontamentos e demais.
+
+## Aplicado: "Para que serve / Já dá para usar?" nas telas restantes (30/12/2026, Skip v0.0.302, ref 1b1e9a2)
+
+Requisições, Recebimentos, Pedidos (preparação), Qualidade, Relatórios, Exportação, Planejamento e Apontamentos. Planejamento e Apontamentos dizem "Ainda não" (parâmetros do PCP e usuários, CL-PEND-001 e CL-PEND-016). Textos de apoio, sem mudança de regra, rota ou permissão. Testes 239/255, mesmas 16 falhas. Não conferido no ar. Fora dessas linhas: telas de ciclo de revisão, Alertas, Unidades, Parâmetros, Usuários e Assistente.

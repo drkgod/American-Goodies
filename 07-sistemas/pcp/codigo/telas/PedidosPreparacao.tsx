@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, textoSeguro } from '@/lib/pcp/textos'
 import {
   contarVolumes,
@@ -329,6 +330,10 @@ const PedidosPreparacao = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Cada pedido com unidade, tabela, origem, frete e volumes, marcado como apto ou bloqueado.
       </p>
+      <UsoDaTela
+        serve="Ver cada pedido de venda e se está apto ou bloqueado."
+        pronto="Sim, para consultar. O envio ao Omie está desligado."
+      />
       <ComoFunciona>
         <p>O frete é escolhido pedido a pedido e os volumes são os contados pela expedição.</p>
         <p>

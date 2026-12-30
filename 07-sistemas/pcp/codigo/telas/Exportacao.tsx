@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/use-auth'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, textoSeguro } from '@/lib/pcp/textos'
 import {
   montarZip,
@@ -99,6 +100,10 @@ const Exportacao = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Baixa os dados do sistema num arquivo só, com uma planilha por assunto e um resumo.
       </p>
+      <UsoDaTela
+        serve="Baixar os dados do sistema num arquivo só, com resumo."
+        pronto="Sim. O arquivo tem dados de clientes: guarde com cuidado."
+      />
       <ComoFunciona>
         <p>
           O arquivo é identificado como dados da American Goodies. Não leva senha, chave nem

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, textoSeguro } from '@/lib/pcp/textos'
 import {
   marcarPagoAntecipado,
@@ -114,6 +115,10 @@ const Recebimentos = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         O almoxarifado registra o que chegou e liga cada linha aos pedidos aprovados.
       </p>
+      <UsoDaTela
+        serve="Registrar o que chegou e ligar cada linha ao pedido aprovado."
+        pronto="Sim, para registrar. A gravação no Omie está desligada."
+      />
       <ComoFunciona>
         <p>A soma das ligações precisa bater com a linha. Falta e sobra aparecem na tela.</p>
         <p>

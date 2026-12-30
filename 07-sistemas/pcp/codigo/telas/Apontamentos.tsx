@@ -14,6 +14,7 @@ import {
 } from '@/lib/pcp/apontamento-servidor'
 import { obterPerfil } from '@/services/pcp-access'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { textoSeguro } from '@/lib/pcp/textos'
 import { toast } from 'sonner'
 import {
@@ -254,6 +255,10 @@ const Apontamentos = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         Registre retirada, adicional, devolução, perda declarada e realizado de cada ordem.
       </p>
+      <UsoDaTela
+        serve="Registrar retirada, devolução, perda e realizado de cada ordem."
+        pronto="Ainda não: precisa de programação publicada e de usuários."
+      />
       <ComoFunciona>
         <p>
           Cada registro guarda autor, ordem, unidade e ponto. Os registros ficam no servidor e não

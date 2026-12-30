@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import ComoFunciona from '@/components/ComoFunciona'
+import UsoDaTela from '@/components/UsoDaTela'
 import { mensagemDeErro, rotuloEstado, textoSeguro } from '@/lib/pcp/textos'
 import {
   criarRequisicao,
@@ -148,6 +149,10 @@ const Requisicoes = () => {
       <p className="text-sm text-muted-foreground mb-3" data-subtitulo>
         A sugestão não compra: a pessoa decide. Cada requisição é de um fornecedor.
       </p>
+      <UsoDaTela
+        serve="Registrar o que precisa ser comprado, uma requisição por fornecedor."
+        pronto="Sim. Ela não compra nem envia nada ao Omie."
+      />
       <ComoFunciona>
         <p>
           Os itens recebem cotações, comparadas com o último preço do histórico. Só a compra
